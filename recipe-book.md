@@ -56,13 +56,20 @@ print(f"{country:12s} -> {capital:10s} | prob={prob:.1%} | logit={logit:.2f}")
 # :.2f  = show 2 decimal places (14.8123 -> 14.81)
 ```
 
-### 1.5 Type Hints (Just Readable Labels)
+### 1.5 Type Hints & PEP 8 Function Style
 You will often see `: torch.Tensor` or `-> float` in function headers:
 ```python
-def get_logit(prompt: str, target: str) -> float:
+def get_logit_lens(prompt: str, target_word: str, incl_mid: bool = True):
+    """Return (labels, logits_by_layer) for target_word at the final token."""
     ...
+    return labels, layer_logits
 ```
-Python ignores these at runtime. They are just notes telling humans (and autocomplete) what type goes in and comes out.
+Key PEP 8 rules for writing clean functions:
+- **`snake_case`** names for functions and arguments (`get_logit_lens`, not `GetLogitLens`).
+- **4 spaces** for indentation.
+- **Spaces around `=`:** use spaces for normal assignment (`x = 5`), **no spaces** for default/keyword args (`incl_mid=True`), except when there is a type hint (`incl_mid: bool = True`).
+- **2 blank lines** before/after top-level functions in `.py` files (1 blank line is fine in notebooks).
+- **Type hints** are ignored by Python at runtime; they are just readable labels for humans and autocomplete.
 
 ---
 
@@ -167,3 +174,37 @@ utils.test_prompt("The capital of France is", " Paris", model)
 - **Direct Logit Attribution (DLA):** Split the final logit into each Attention and MLP layer's direct dot product with `W_U` (who wrote the answer?).
 - **DLA Caveats:** Misses indirect effects (early heads feeding later MLPs), freezes final LayerNorm scale, and does not prove causal necessity (backup circuits).
 - **Red-Teaming:** Always test prompt rephrasings and subtract a baseline (`logit(correct) - mean(logit(other capitals))`) so generic category boosts cancel out.
+
+### Caching, Logit Lens & Plotting Recipes
+```python
+# 1. Run model and save all internal activations into a cache dictionary
+logits, cache = model.run_with_cache(prompt)
+
+# 2. Stack cumulative residual stream snapshots across all layers at the last token
+# Shape: [25, 1, 768] for GPT-2 Small (0_pre, 0_mid, ..., 11_mid, final_post)
+accum_resid, labels = cache.accumulated_resid(
+    layer=-1, incl_mid=True, pos_slice=-1, return_labels=True
+)
+
+# 3. Apply frozen final LayerNorm scale (keeps the map strictly linear!)
+# Gotcha: always match pos_slice=-1 with accumulated_resid so shapes align!
+scaled_resid = cache.apply_ln_to_stack(accum_resid, layer=-1, pos_slice=-1)
+
+# 4. Pull out target token's unembedding vector [768] and dot product across layers
+target_dir = model.W_U[:, target_id]
+layer_logits = einops.einsum(
+    scaled_resid, target_dir, "layer batch d_model, d_model -> layer batch"
+)
+
+# 5. Plotting tip: matplotlib renders PNGs natively on GitHub (Plotly HTML is blank on GitHub!)
+# Also: click "Variables" in VS Code's notebook toolbar to see live tensor shapes!
+plot_line(labels, layer_logits[:, 0], title="Logit Lens", ylabel="Logit")
+
+# 6. Direct Logit Attribution (DLA): swap accumulated_resid -> decompose_resid
+# Splits final residual stream into 26 individual outputs (embed, pos_embed, 0_attn_out, 0_mlp_out, ...)
+decomposed_resid, dla_labels = cache.decompose_resid(layer=-1, pos_slice=-1, return_labels=True)
+```
+
+### Batching vs. Looping
+- Passing a list of prompts at once gives `batch = N`, but mixed token lengths require padding (right-padding makes index `-1` hit a pad token!).
+- For small datasets (~25 to 50 prompts) of varying lengths, looping with `batch = 1` is fast and avoids padding bugs.
