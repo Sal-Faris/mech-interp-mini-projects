@@ -71,6 +71,20 @@ Key PEP 8 rules for writing clean functions:
 - **2 blank lines** before/after top-level functions in `.py` files (1 blank line is fine in notebooks).
 - **Type hints** are ignored by Python at runtime; they are just readable labels for humans and autocomplete.
 
+### 1.6 Sorting with `lambda` & Dictionary Comprehensions (Run Model Once!)
+- **`key=lambda x: x[2]`** tells `.sort()` to sort a list of tuples by index `2`:
+  ```python
+  pos_heads.sort(key=lambda x: x[2], reverse=True)  # largest score first
+  ```
+- **Dictionary comprehension + run model once:** Instead of calling `model.run_with_cache` separately for every head, store results in a `dict` of lists in a single pass:
+  ```python
+  head_patterns = {(l, h): [] for l, h, _ in all_heads}
+  for country, capital in pairs:
+      _, cache = model.run_with_cache(prompt)
+      for l, h, _ in all_heads:
+          head_patterns[(l, h)].append(cache["pattern", l][0, h, -1])
+  ```
+
 ---
 
 ## 2. PyTorch Tensors (Why ML Code Skips `for` Loops)
@@ -203,6 +217,14 @@ plot_line(labels, layer_logits[:, 0], title="Logit Lens", ylabel="Logit")
 # 6. Direct Logit Attribution (DLA): swap accumulated_resid -> decompose_resid
 # Splits final residual stream into 26 individual outputs (embed, pos_embed, 0_attn_out, 0_mlp_out, ...)
 decomposed_resid, dla_labels = cache.decompose_resid(layer=-1, pos_slice=-1, return_labels=True)
+
+# 7. Per-head DLA (all 144 heads in GPT-2 Small) + Attention Patterns
+head_stack, head_labels = cache.stack_head_results(layer=-1, pos_slice=-1, return_labels=True)  # [144, 1, 768]
+# After einsum -> [144], reshape to [12 layers, 12 heads]: head_dla.reshape(12, 12)
+
+# Attention weights from the final token (-1) to all earlier tokens in the prompt:
+# cache["pattern", layer] has shape [batch, n_heads, dest_pos, src_pos]
+attn_weights = cache["pattern", 9][0, 8, -1]  # Layer 9, Head 8, from final token
 ```
 
 ### Batching vs. Looping
