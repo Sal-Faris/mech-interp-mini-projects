@@ -38,7 +38,10 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 │   ├── negative_controls.py    # Random-input & untrained-model Layer 7 negative controls
 │   ├── sensitivity_sweep.py    # Overcompleteness (G=512), block-size (b=2/3/4), & 3-seed sweep
 │   ├── manifold_viz_and_probes.py # Fourier Manifold Feature Viz + GPT-2 calendar & task-loss ablation
-│   └── verify_system.py        # Fast 5-check automated sanity/regression verification suite
+│   ├── adaptive_bsf.py         # Dynamic SVD Rank-Pruning Adaptive-Rank BSF (b_g in {1, 2, 3})
+│   ├── chart_compiler.py       # Typed bidirectional chart compiler (S1/Curve/Sheet) & geodesic steering
+│   ├── manifold_circuits.py    # Tangent-space pushforward Jacobian manifold-to-manifold circuit tracer
+│   └── verify_system.py        # Fast 6-check automated sanity/regression verification suite
 └── outputs/
     ├── gate1a_toy_report.json
     ├── gate1a_toy_clouds.png

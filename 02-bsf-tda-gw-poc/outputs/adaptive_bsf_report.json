@@ -1,0 +1,187 @@
+{
+  "calibration": {
+    "n_exact_rank": 3,
+    "n_total": 8,
+    "bsf_metrics": {
+      "r2": 0.9149,
+      "max_ortho_error": 1.0728836059570312e-06,
+      "var_thresh": 0.06,
+      "active_blocks_by_rank": {
+        "1D": 7,
+        "2D": 3,
+        "3D": 1
+      },
+      "total_active_dims_used": 16,
+      "mean_rank_per_active_block": 1.455
+    },
+    "shapes": [
+      {
+        "shape": "line_1d",
+        "true_rank": 1,
+        "best_block": 8,
+        "pruned_rank": 1,
+        "capture": 0.997,
+        "exact_self_sort": true
+      },
+      {
+        "shape": "line_1d_b",
+        "true_rank": 1,
+        "best_block": 4,
+        "pruned_rank": 2,
+        "capture": 0.9988,
+        "exact_self_sort": false
+      },
+      {
+        "shape": "line_1d_c",
+        "true_rank": 1,
+        "best_block": 6,
+        "pruned_rank": 1,
+        "capture": 0.9971,
+        "exact_self_sort": true
+      },
+      {
+        "shape": "circle_sym",
+        "true_rank": 2,
+        "best_block": 9,
+        "pruned_rank": 3,
+        "capture": 0.4992,
+        "exact_self_sort": false
+      },
+      {
+        "shape": "sheet_2d",
+        "true_rank": 2,
+        "best_block": 14,
+        "pruned_rank": 1,
+        "capture": 0.5097,
+        "exact_self_sort": false
+      },
+      {
+        "shape": "arc_open",
+        "true_rank": 2,
+        "best_block": 3,
+        "pruned_rank": 2,
+        "capture": 0.9915,
+        "exact_self_sort": true
+      },
+      {
+        "shape": "helix_3d",
+        "true_rank": 3,
+        "best_block": 15,
+        "pruned_rank": 2,
+        "capture": 0.635,
+        "exact_self_sort": false
+      },
+      {
+        "shape": "blobs_4",
+        "true_rank": 3,
+        "best_block": 9,
+        "pruned_rank": 3,
+        "capture": 0.5063,
+        "exact_self_sort": false
+      }
+    ]
+  },
+  "real_models": {
+    "dinov2_l11": {
+      "bsf_metrics": {
+        "r2": 0.8516,
+        "max_ortho_error": 1.9073486328125e-06,
+        "var_thresh": 0.14,
+        "active_blocks_by_rank": {
+          "1D": 12,
+          "2D": 45,
+          "3D": 198
+        },
+        "total_active_dims_used": 696,
+        "mean_rank_per_active_block": 2.729
+      },
+      "by_rank_tier": {
+        "1D": {
+          "n_eligible": 12,
+          "class_counts": {
+            "Linear Slider": 12
+          }
+        },
+        "2D": {
+          "n_eligible": 45,
+          "class_counts": {
+            "Closed Ring (S1)": 0,
+            "Helix / 3D Curve": 0,
+            "Curved Arc": 7,
+            "Branching / Starburst": 5,
+            "2D Sheet / Disk": 10,
+            "Discrete Clusters": 5,
+            "Linear Slider": 1,
+            "Packed Linear (LRH)": 15,
+            "Unstructured / Null-Matched": 2
+          }
+        },
+        "3D": {
+          "n_eligible": 198,
+          "class_counts": {
+            "Closed Ring (S1)": 0,
+            "Helix / 3D Curve": 0,
+            "Curved Arc": 1,
+            "Branching / Starburst": 4,
+            "2D Sheet / Disk": 5,
+            "Discrete Clusters": 0,
+            "Linear Slider": 0,
+            "Packed Linear (LRH)": 170,
+            "Unstructured / Null-Matched": 18
+          }
+        }
+      }
+    },
+    "gpt2_l7": {
+      "bsf_metrics": {
+        "r2": 0.54,
+        "max_ortho_error": 2.9802322387695312e-06,
+        "var_thresh": 0.14,
+        "active_blocks_by_rank": {
+          "1D": 11,
+          "2D": 67,
+          "3D": 178
+        },
+        "total_active_dims_used": 679,
+        "mean_rank_per_active_block": 2.652
+      },
+      "by_rank_tier": {
+        "1D": {
+          "n_eligible": 11,
+          "class_counts": {
+            "Linear Slider": 11
+          }
+        },
+        "2D": {
+          "n_eligible": 67,
+          "class_counts": {
+            "Closed Ring (S1)": 0,
+            "Helix / 3D Curve": 0,
+            "Curved Arc": 22,
+            "Branching / Starburst": 10,
+            "2D Sheet / Disk": 5,
+            "Discrete Clusters": 12,
+            "Linear Slider": 4,
+            "Packed Linear (LRH)": 14,
+            "Unstructured / Null-Matched": 0
+          }
+        },
+        "3D": {
+          "n_eligible": 178,
+          "class_counts": {
+            "Closed Ring (S1)": 0,
+            "Helix / 3D Curve": 0,
+            "Curved Arc": 4,
+            "Branching / Starburst": 19,
+            "2D Sheet / Disk": 0,
+            "Discrete Clusters": 1,
+            "Linear Slider": 0,
+            "Packed Linear (LRH)": 142,
+            "Unstructured / Null-Matched": 12
+          }
+        }
+      }
+    }
+  },
+  "runtime_sec": 5614.62
+}

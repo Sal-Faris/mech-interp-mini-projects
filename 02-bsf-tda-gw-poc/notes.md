@@ -380,3 +380,33 @@ On cached DINOv2 (`N=3,000`):
      - **`Unstructured / Null-Matched`:** **`dLoss = +0.01671` (`10.97×` rand; `3.10×` per unit energy!)** — decisively NOT dead noise or slack!
      - **`Packed Linear (LRH)`:** `dLoss = +0.01107` (`7.26×` rand; `2.58×` per unit energy)
      - **`Nonlinear Manifolds`:** `dLoss = +0.01316` (`8.64×` rand; **`3.74×` per unit energy — highest task-loss importance per unit variance of any class!**)
+
+---
+
+## 14. The Second Half of the Atlas: Adaptive-Rank BSF, Chart Compiler & Manifold Circuits
+
+Building directly on the Dimension-Packing Law (Section 13D), we built and verified the first working prototypes of all three remaining pillars of the long-term **Sparse Geometric Atlas** vision:
+
+### A. Dynamic SVD Rank-Pruning Adaptive-Rank BSF (`src/adaptive_bsf.py`, `outputs/adaptive_bsf_summary.png`)
+- **Lesson learned from our first prototype:** A naive static AIC rank penalty (`-gamma*(b_g - 1)`) starved 2D/3D blocks at random Epoch-1 initialization (`1/8` synthetic self-sorting).
+- **Clean solution (`DynamicAdaptiveBSF`):** Unmix cleanly at 3D first, then at scheduled pruning checkpoints (55% & 80% of epochs) rotate each active block into its PCA basis and permanently prune axes carrying `< var_thresh` of variance (`3D -> 2D` or `1D`), maintaining exact Polar SVD orthonormality (`< 3e-6`) on active axes.
+- **Real-model automatic self-sorting (`G=256`, `var_thresh=0.14`):**
+  - **DINOv2 Layer 11:** Pruned 62 blocks (`12 × 1D`, `45 × 2D`, `198 × 3D`; `696/768` dims), **actually *improving* $R^2$ (`0.8489 → 0.8518`)!** The **2D Pruned Tier** became **60% nonlinear manifolds** (`7/8` Curved Arcs, `5/5` Discrete Clusters, `10` 2D Sheets), while the **3D Tier** became **86% `Packed Linear (LRH)`**.
+  - **GPT-2 Layer 7:** Pruned 78 blocks (`11 × 1D`, `67 × 2D`, `178 × 3D`; `679/768` dims, 0 dead blocks). The **2D Pruned Tier** became **73.1% pure nonlinear manifolds** (`22/26` = **85%** of all Curved Arcs, `12/13` = **92%** of Discrete Clusters, `0` null blocks!), while the **3D Tier** became **80% `Packed Linear (LRH)`**.
+
+### B. Geometric Chart Compiler & Continuous Precision Geodesic Steering (`src/chart_compiler.py`, `outputs/chart_compiler_summary.png`)
+Instead of stopping at a shape label, `compile_block_chart` compiles each discovered manifold into a lightweight bidirectional typed coordinate chart (`encode`, `decode`, and exact analytical unit `tangent`):
+- **Compiled Chart $R^2$ across 6 headline manifolds:**
+  - `DINOv2 L3 Blk 41` (`S1_Fourier`, Color Wheel): **`R^2 = 0.8661`**, `Order Coh = 0.9669`
+  - `CLIP L7 Blk 151` (`S1_Fourier`, Closed Ring): **`R^2 = 0.8588`**, `Order Coh = 0.9751`
+  - `CLIP L7 Blk 98` (`I1_GeodesicPoly`, OCR Arc): **`R^2 = 0.9106`**, `Order Coh = 0.9668`
+  - `GPT-2 L3 Blk 46` (`I1_GeodesicPoly`, Pronoun $\to$ Name): **`R^2 = 0.8793`**, `Order Coh = 0.9702`
+  - `GPT-2 L7 Blk 158` (`I1_GeodesicPoly`, `to → not → might`): **`R^2 = 0.7025`**, `Order Coh = 0.8714`
+  - `DINOv2 L11 Blk 6` (`D2_PolySurface`, 2D Simplex): **`R^2 = 0.9516`**
+- **Precision Geodesic Steering Demo A (DINOv2 Color Wheel `L3 Blk 41`):** Rotating real patches smoothly around the compiled Fourier circle from `0° → 360°` produces a **textbook symmetric periodic Layer 11 response curve**: `0.000` at `0°` $\to$ **exact peak `9.198` at `180°` (opposite color!)** $\to$ `0.000` at `360°`.
+- **Precision Geodesic Steering Demo B (GPT-2 Grammatical Dial `L7 Blk 158`):** Turning the single compiled intrinsic coordinate $t \in [0, 1]$ smoothly **doubles modal/adverbial next-token probability mass monotonically (`2.52% → 2.77% → 3.03% → 3.33% → 4.23% → 5.03%`)** across all 50,257 vocabulary tokens, while infinitive base-verb probabilities trace the exact grammatical U-curve (`5.63% → 3.09% → 5.94%`, high at both `"to"` and `"might/could"` and dipping at `"not/of"`!).
+
+### C. Tangent-Space Manifold-to-Manifold Circuit Tracing (`src/manifold_circuits.py`, `outputs/manifold_circuits_diagram.png`)
+Pushing the exact analytical tangent vectors $\frac{d\gamma}{d\theta} D_g$ from compiled Layer-3 charts forward through frozen Transformers via central-difference pushforward Jacobians and projecting onto all 256 downstream Layer-7 and Layer-11 BSF subspaces uncovered real cross-layer nonlinear circuits:
+- **Vision Circuit (`DINOv2 L3 Blk 41` Color Wheel $S^1$ $\to$ L7 & L11):** Total tangent gain **`1.88×` random** at both L7 and L11; strongest driven block `L7 Blk 52` (**`4.50×` selectivity** over equal-norm random direction) feeding into `L11 Blk 106 [Linear Slider]` and `L11 Blk 114` (`3.12×` selectivity).
+- **Language Circuit (`GPT-2 L3 Blk 46` Pronoun $\to$ Name Arc $\to$ L7 & L11):** **31.7% of all Layer-7 Jacobian energy concentrates into just 10/256 blocks** (**8×** above uniform!); strongest driven targets are `L7 Blk 106` (**`8.14×` selectivity**) and `L7 Blk 198 [Branching]` (`4.4×`), cascading into `L11 Blk 189` (**`6.35×` selectivity**), `L11 Blk 204 [Curved Arc]` (`3.0×`), and `L11 Blk 202 [2D Sheet]` (`2.1×`).

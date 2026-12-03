@@ -30,8 +30,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from src.adaptive_bsf import DynamicAdaptiveBSF
 from src.bsf_train import GrassmannianBSF, encode_blocks, train_bsf
 from src.calib_atlas import CALIB_SHAPES, sample_shape_3d
+from src.chart_compiler import compile_block_chart
 from src.geom_scanner import (
     CLASS_COLORS,
     CLASS_ORDER,
@@ -164,6 +166,36 @@ def check_5_subspace_affinity() -> None:
     print("  [PASS] 5. Grassmannian subspace affinity matrix (symmetric, diag=1, bounded [0,1])")
 
 
+def check_6_chart_compiler_and_adaptive_bsf() -> None:
+    rng = np.random.default_rng(123)
+    # CircleChart round-trip + analytical tangent check
+    t = rng.uniform(0.0, 2.0 * np.pi, size=200)
+    ring = np.column_stack([np.cos(t), np.sin(t), 0.1 * np.sin(2.0 * t)]).astype(np.float32)
+    c_chart, c_stats = compile_block_chart(ring, "Closed Ring (S1)")
+    assert c_stats["chart_r2"] > 0.98, f"CircleChart R^2 too low: {c_stats['chart_r2']}"
+    tan = c_chart.tangent(0.5)
+    assert abs(float(np.linalg.norm(tan)) - 1.0) < 1e-4, "CircleChart tangent not unit norm"
+
+    # CurveChart round-trip check
+    s = np.linspace(0.0, np.pi, 200)
+    arc = np.column_stack([np.cos(s), np.sin(s), 0.2 * s]).astype(np.float32)
+    a_chart, a_stats = compile_block_chart(arc, "Curved Arc")
+    assert a_stats["chart_r2"] > 0.95, f"CurveChart R^2 too low: {a_stats['chart_r2']}"
+
+    # DynamicAdaptiveBSF retraction & pruning check
+    x = rng.normal(0.0, 1.0, size=(512, 24)).astype(np.float32)
+    x[:, 1:] *= 0.05  # Force strong 1D dominance on all blocks
+    model = DynamicAdaptiveBSF(d_in=24, n_groups=6, max_rank=3, l0=2)
+    assert model.max_ortho_error() < 1e-5, "DynamicAdaptiveBSF init ortho error too high"
+    p_info = model.prune_ranks_by_svd_(torch.as_tensor(x), var_thresh=0.10, min_active=20)
+    assert model.max_ortho_error() < 1e-5, "DynamicAdaptiveBSF post-prune ortho error too high"
+    assert p_info["pruned_blocks"] >= 1, "DynamicAdaptiveBSF failed to prune redundant axes"
+    print(
+        f"  [PASS] 6. Chart Compiler (ring R^2={c_stats['chart_r2']:.3f}, arc R^2={a_stats['chart_r2']:.3f}) "
+        f"& DynamicAdaptiveBSF pruning (ortho={model.max_ortho_error():.2e})"
+    )
+
+
 def main() -> None:
     t0 = time.time()
     print("\n" + "=" * 78)
@@ -174,7 +206,8 @@ def main() -> None:
     check_3_unpaired_gw()
     check_4_registry_and_dataset_adapter()
     check_5_subspace_affinity()
-    print(f"\n>>> ALL 5 SYSTEM CHECKS PASSED in {time.time() - t0:.1f}s! <<<\n")
+    check_6_chart_compiler_and_adaptive_bsf()
+    print(f"\n>>> ALL 6 SYSTEM CHECKS PASSED in {time.time() - t0:.1f}s! <<<\n")
 
 
 if __name__ == "__main__":
