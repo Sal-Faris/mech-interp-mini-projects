@@ -13,8 +13,9 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 ```text
 02-bsf-tda-gw-poc/
 ├── run_poc.py          # Phase 1: Toy math gate (1A) + Synthetic DINOv2 PoC (1B)
-├── run_atlas.py        # Blind Natural-Image Geometric Atlas (DINOv2, CLIP, SigLIP; resumable)
-├── notes.md            # Beginner-friendly walkthrough + all Phase 1 & Atlas findings
+├── run_atlas.py        # Blind Natural-Image Geometric Atlas (DINOv2, CLIP, ViT-Sup, SigLIP)
+├── run_llm_atlas.py    # Blind Natural-Language Geometric Atlas (GPT-2, Pythia-160M)
+├── notes.md            # Beginner-friendly walkthrough + all Phase 1 & Cross-Modal Atlas findings
 ├── requirements.txt    # Python dependencies
 ├── src/
 │   ├── toy_check.py    # Phase 1A: Pure-math sanity check (6 superposed 3D manifolds)
@@ -27,10 +28,11 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 │   ├── geom_scanner.py # Calibrated 9-class geometric + directional non-Gaussianity (LRH) scanner
 │   ├── calib_atlas.py  # Step 0 calibration benchmark verifying scanner on 10 known shapes
 │   ├── natural_data.py # Swap-ready dataset loader ('imagenette' or 'folder:<path>')
-│   ├── compare_models.py    # Head-to-head DINOv2 vs. CLIP periodic tables + cross-model GW
-│   ├── rescore_and_audit.py # Fast re-scoring of cached checkpoints + L7 causal LRH vs. Null audit
-│   ├── split_audit.py       # Sibling-block overlap (Omega_gh) & merged-manifold reassembly audit
-│   └── verify_system.py     # Fast 5-check automated sanity/regression verification suite
+│   ├── compare_models.py      # Head-to-head DINOv2 vs. CLIP periodic tables + cross-model GW
+│   ├── compare_cross_modal.py # 4-Model Cross-Modal Atlas comparison (DINOv2, CLIP, ViT-Sup, GPT-2)
+│   ├── rescore_and_audit.py   # Fast re-scoring of cached checkpoints + L7 causal LRH vs. Null audit
+│   ├── split_audit.py         # Sibling-block overlap (Omega_gh) & merged-manifold reassembly audit
+│   └── verify_system.py       # Fast 5-check automated sanity/regression verification suite
 └── outputs/
     ├── gate1a_toy_report.json
     ├── gate1a_toy_clouds.png
@@ -43,8 +45,12 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
     ├── step0_scanner_calibration.json / .png
     ├── atlas_dinov2_v2_g256/  # DINOv2 9-class census, depth chart, & patch galleries
     ├── atlas_clip_v2_g256/    # CLIP 9-class census, depth chart, & patch galleries
+    ├── atlas_vit_sup_v2_g256/ # Supervised ViT-B/16 census, depth chart, & patch galleries
+    ├── atlas_gpt2_v2_g256/    # GPT-2 Small census, depth chart, & token-context galleries
     ├── dinov2_vs_clip_comparison.png
     ├── dinov2_vs_clip_gw_report.json
+    ├── cross_modal_4model_atlas.png
+    ├── cross_modal_summary.json
     ├── packed_linear_audit.json
     ├── split_audit_report.json
     └── cache/          # Ignored by git: cached activations (.npy) & BSF checkpoints (.pt)
@@ -63,11 +69,14 @@ python -m src.verify_system
 python run_poc.py --phase1a-only
 python run_poc.py
 
-# 3. Run the Blind Natural-Image Geometric Atlas (resumable per layer!)
-python run_atlas.py --model dinov2 --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
-python run_atlas.py --model clip   --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
+# 3. Run the Blind Natural-Image & Language Geometric Atlases (resumable per layer!)
+python run_atlas.py --model dinov2  --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
+python run_atlas.py --model clip    --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
+python run_atlas.py --model vit_sup --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
+python run_llm_atlas.py --model gpt2 --n-sequences 1600 --n-groups 256 --l0 6 --tag v2_g256
 
-# 4. Run cross-model comparison, Packed Linear causal audit, & split-reassembly audit
+# 4. Run cross-modal comparison, Packed Linear causal audit, & split-reassembly audit
+python -m src.compare_cross_modal
 python -m src.compare_models
 python -m src.rescore_and_audit
 python -m src.split_audit

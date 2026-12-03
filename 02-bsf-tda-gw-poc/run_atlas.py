@@ -52,6 +52,12 @@ MODEL_SPECS: Dict[str, Dict[str, Any]] = {
         "grid_size": 14,
         "layers": [3, 7, 11],
     },
+    "vit_sup": {
+        "hf_id": "google/vit-base-patch16-224",
+        "patch_size": 16,   # 224 / 16 = 14x14 = 196 patches (supervised ImageNet-1k)
+        "grid_size": 14,
+        "layers": [3, 7, 11],
+    },
     "siglip": {
         "hf_id": "google/siglip-base-patch16-224",
         "patch_size": 16,   # 224 / 16 = 14x14 = 196 patches (no CLS prefix token)
@@ -94,7 +100,9 @@ def _load_vision_model(model_key: str, device: str):
 
 
 def _get_encoder_layers(vision_model) -> List[Any]:
-    """Return list of transformer encoder blocks for both DINOv2 and CLIP."""
+    """Return list of transformer encoder blocks across DINOv2, CLIP, ViT, and SigLIP."""
+    if hasattr(vision_model, "layers"):
+        return list(vision_model.layers)
     if hasattr(vision_model, "encoder") and hasattr(vision_model.encoder, "layer"):
         return list(vision_model.encoder.layer)
     if hasattr(vision_model, "encoder") and hasattr(vision_model.encoder, "layers"):
@@ -208,17 +216,19 @@ def extract_multilayer_vision(
             torch.cuda.empty_cache()
         gc.collect()
 
-        # Normalize each newly extracted layer: subtract per-position mean, scale RMS to sqrt(d)
+        # Normalize each newly extracted layer IN-PLACE (1/3 the peak RAM!)
         for L in missing_layers:
-            raw_f32 = raw_buffers[L].astype(np.float32)
-            mu_pos = raw_f32.mean(axis=0, dtype=np.float64).astype(np.float32)
-            centered = raw_f32 - mu_pos[None, :, :]
-            mean_sq_norm = float(np.mean(np.sum(centered.astype(np.float64) ** 2, axis=-1)))
+            buf = raw_buffers.pop(L)
+            arr = buf.astype(np.float32)
+            del buf
+            mu_pos = arr.mean(axis=0, dtype=np.float64).astype(np.float32)
+            arr -= mu_pos[None, :, :]
+            mean_sq_norm = float(np.mean(np.sum(arr * arr, axis=-1, dtype=np.float64)))
             global_rms = math.sqrt(mean_sq_norm) / math.sqrt(float(d_hidden))
-            norm_arr = (centered / global_rms).astype(np.float32)
+            arr /= np.float32(global_rms)
 
             norm_path, stats_path = layer_files[L]
-            np.save(norm_path, norm_arr)
+            np.save(norm_path, arr)
             np.savez(
                 stats_path,
                 mu_pos=mu_pos,
@@ -226,11 +236,12 @@ def extract_multilayer_vision(
                 patch_indices=sel_indices,
             )
             print(
-                f"  [Atlas:{model_key}] Cached Layer {L:2d}: shape={norm_arr.shape}, "
+                f"  [Atlas:{model_key}] Cached Layer {L:2d}: shape={arr.shape}, "
                 f"global_rms={global_rms:.4f}",
                 flush=True,
             )
-            del raw_f32, centered, norm_arr
+            del arr
+            gc.collect()
         del raw_buffers
         gc.collect()
     else:
