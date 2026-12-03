@@ -1,0 +1,128 @@
+{
+  "layer": 7,
+  "baselines": {
+    "dinov2_l7_real": {
+      "bsf_r2": 0.4966,
+      "n_eligible": 256,
+      "nonlinear_pct": 12.89,
+      "linear_plus_lrh_pct": 74.22,
+      "unstructured_null_pct": 12.89,
+      "class_counts": {
+        "Closed Ring (S1)": 0,
+        "Helix / 3D Curve": 0,
+        "Curved Arc": 9,
+        "Branching / Starburst": 15,
+        "2D Sheet / Disk": 9,
+        "Discrete Clusters": 0,
+        "Linear Slider": 1,
+        "Packed Linear (LRH)": 189,
+        "Unstructured / Null-Matched": 33
+      }
+    },
+    "gpt2_l7_real": {
+      "bsf_r2": 0.5986,
+      "n_eligible": 256,
+      "nonlinear_pct": 38.28,
+      "linear_plus_lrh_pct": 59.77,
+      "unstructured_null_pct": 1.95,
+      "class_counts": {
+        "Closed Ring (S1)": 0,
+        "Helix / 3D Curve": 1,
+        "Curved Arc": 17,
+        "Branching / Starburst": 64,
+        "2D Sheet / Disk": 12,
+        "Discrete Clusters": 4,
+        "Linear Slider": 0,
+        "Packed Linear (LRH)": 153,
+        "Unstructured / Null-Matched": 5
+      }
+    }
+  },
+  "controls": {
+    "dinov2_white_noise": {
+      "name": "dinov2_white_noise",
+      "bsf_r2": 0.5268,
+      "dead_blocks": 0,
+      "n_eligible": 256,
+      "high_overlap_pairs_gt_0.5": 0,
+      "nonlinear_pct": 37.11,
+      "linear_plus_lrh_pct": 58.98,
+      "unstructured_null_pct": 3.91,
+      "class_counts": {
+        "Closed Ring (S1)": 2,
+        "Helix / 3D Curve": 0,
+        "Curved Arc": 2,
+        "Branching / Starburst": 91,
+        "2D Sheet / Disk": 0,
+        "Discrete Clusters": 0,
+        "Linear Slider": 0,
+        "Packed Linear (LRH)": 151,
+        "Unstructured / Null-Matched": 10
+      }
+    },
+    "untrained_vit_real": {
+      "name": "untrained_vit_real",
+      "bsf_r2": 0.8947,
+      "dead_blocks": 2,
+      "n_eligible": 234,
+      "high_overlap_pairs_gt_0.5": 0,
+      "nonlinear_pct": 25.64,
+      "linear_plus_lrh_pct": 68.38,
+      "unstructured_null_pct": 5.98,
+      "class_counts": {
+        "Closed Ring (S1)": 0,
+        "Helix / 3D Curve": 0,
+        "Curved Arc": 6,
+        "Branching / Starburst": 52,
+        "2D Sheet / Disk": 2,
+        "Discrete Clusters": 0,
+        "Linear Slider": 0,
+        "Packed Linear (LRH)": 160,
+        "Unstructured / Null-Matched": 14
+      }
+    },
+    "gpt2_random_tokens": {
+      "name": "gpt2_random_tokens",
+      "bsf_r2": 0.52,
+      "dead_blocks": 0,
+      "n_eligible": 256,
+      "high_overlap_pairs_gt_0.5": 0,
+      "nonlinear_pct": 16.8,
+      "linear_plus_lrh_pct": 77.73,
+      "unstructured_null_pct": 5.47,
+      "class_counts": {
+        "Closed Ring (S1)": 0,
+        "Helix / 3D Curve": 1,
+        "Curved Arc": 4,
+        "Branching / Starburst": 29,
+        "2D Sheet / Disk": 9,
+        "Discrete Clusters": 0,
+        "Linear Slider": 0,
+        "Packed Linear (LRH)": 199,
+        "Unstructured / Null-Matched": 14
+      }
+    },
+    "untrained_gpt2_real": {
+      "name": "untrained_gpt2_real",
+      "bsf_r2": 0.5051,
+      "dead_blocks": 0,
+      "n_eligible": 256,
+      "high_overlap_pairs_gt_0.5": 0,
+      "nonlinear_pct": 38.28,
+      "linear_plus_lrh_pct": 60.94,
+      "unstructured_null_pct": 0.78,
+      "class_counts": {
+        "Closed Ring (S1)": 0,
+        "Helix / 3D Curve": 0,
+        "Curved Arc": 1,
+        "Branching / Starburst": 61,
+        "2D Sheet / Disk": 0,
+        "Discrete Clusters": 36,
+        "Linear Slider": 0,
+        "Packed Linear (LRH)": 156,
+        "Unstructured / Null-Matched": 2
+      }
+    }
+  },
+  "runtime_sec": 1465.13
+}

@@ -15,7 +15,8 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 ├── run_poc.py          # Phase 1: Toy math gate (1A) + Synthetic DINOv2 PoC (1B)
 ├── run_atlas.py        # Blind Natural-Image Geometric Atlas (DINOv2, CLIP, ViT-Sup, SigLIP)
 ├── run_llm_atlas.py    # Blind Natural-Language Geometric Atlas (GPT-2, Pythia-160M)
-├── notes.md            # Beginner-friendly walkthrough + all Phase 1 & Cross-Modal Atlas findings
+├── colab_stage3.ipynb  # Turnkey Colab Pro Stage 3 launcher (COCO val2017, FineWeb, G=512-1024, 12L)
+├── notes.md            # Beginner-friendly walkthrough + all Phase 1, Stage 2, & Stress-Test findings
 ├── requirements.txt    # Python dependencies
 ├── src/
 │   ├── toy_check.py    # Phase 1A: Pure-math sanity check (6 superposed 3D manifolds)
@@ -28,11 +29,16 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 │   ├── geom_scanner.py # Calibrated 9-class geometric + directional non-Gaussianity (LRH) scanner
 │   ├── calib_atlas.py  # Step 0 calibration benchmark verifying scanner on 10 known shapes
 │   ├── natural_data.py # Swap-ready dataset loader ('imagenette' or 'folder:<path>')
-│   ├── compare_models.py      # Head-to-head DINOv2 vs. CLIP periodic tables + cross-model GW
-│   ├── compare_cross_modal.py # 4-Model Cross-Modal Atlas comparison (DINOv2, CLIP, ViT-Sup, GPT-2)
-│   ├── rescore_and_audit.py   # Fast re-scoring of cached checkpoints + L7 causal LRH vs. Null audit
-│   ├── split_audit.py         # Sibling-block overlap (Omega_gh) & merged-manifold reassembly audit
-│   └── verify_system.py       # Fast 5-check automated sanity/regression verification suite
+│   ├── compare_models.py       # Head-to-head DINOv2 vs. CLIP periodic tables + cross-model GW
+│   ├── compare_cross_modal.py  # 4-Model Cross-Modal Atlas comparison (DINOv2, CLIP, ViT-Sup, GPT-2)
+│   ├── rescore_and_audit.py    # Fast re-scoring of cached checkpoints + L7 causal LRH vs. Null audit
+│   ├── split_audit.py          # Sibling-block overlap (Omega_gh) & merged-manifold reassembly audit
+│   ├── causal_isonorm_audit.py # Full-population iso-norm Curve-vs-Chord + CLIP/GPT-2 logit readouts
+│   ├── fastica_lrh_audit.py    # 3-component FastICA semantic validation of Packed Linear (LRH) blocks
+│   ├── negative_controls.py    # Random-input & untrained-model Layer 7 negative controls
+│   ├── sensitivity_sweep.py    # Overcompleteness (G=512), block-size (b=2/3/4), & 3-seed sweep
+│   ├── manifold_viz_and_probes.py # Fourier Manifold Feature Viz + GPT-2 calendar & task-loss ablation
+│   └── verify_system.py        # Fast 5-check automated sanity/regression verification suite
 └── outputs/
     ├── gate1a_toy_report.json
     ├── gate1a_toy_clouds.png

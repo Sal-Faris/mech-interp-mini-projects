@@ -1,0 +1,610 @@
+{
+  "layer": 11,
+  "n_per_model": 8,
+  "models": {
+    "dinov2": {
+      "n_sampled": 8,
+      "n_pass_multi_axis_lrh": 3,
+      "pass_pct": 37.5,
+      "mean_max_top5_jaccard": 0.0603,
+      "mean_strong_axes": 1.5,
+      "blocks": [
+        {
+          "axis_skews": [
+            1.757,
+            1.686,
+            0.964
+          ],
+          "axis_kurts": [
+            4.161,
+            2.747,
+            0.934
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.0101,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0101,
+          "mean_pair_top5_jaccard": 0.0034,
+          "n_strong_sparse_axes": 3,
+          "passes_multi_axis_lrh": true,
+          "block_id": 220,
+          "n_active": 1986,
+          "axis_nongauss_z": 63.3
+        },
+        {
+          "axis_skews": [
+            1.646,
+            1.701,
+            0.42
+          ],
+          "axis_kurts": [
+            4.14,
+            3.16,
+            -0.004
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.0,
+            0.1059
+          ],
+          "max_pair_top5_jaccard": 0.1059,
+          "mean_pair_top5_jaccard": 0.0353,
+          "n_strong_sparse_axes": 2,
+          "passes_multi_axis_lrh": true,
+          "block_id": 64,
+          "n_active": 2804,
+          "axis_nongauss_z": 59.0
+        },
+        {
+          "axis_skews": [
+            1.921,
+            0.175,
+            0.258
+          ],
+          "axis_kurts": [
+            8.403,
+            2.214,
+            -0.305
+          ],
+          "pair_top5_jaccards": [
+            0.0161,
+            0.0,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0161,
+          "mean_pair_top5_jaccard": 0.0054,
+          "n_strong_sparse_axes": 2,
+          "passes_multi_axis_lrh": true,
+          "block_id": 50,
+          "n_active": 3154,
+          "axis_nongauss_z": 41.8
+        },
+        {
+          "axis_skews": [
+            1.522,
+            0.285,
+            0.115
+          ],
+          "axis_kurts": [
+            2.769,
+            -0.538,
+            -0.63
+          ],
+          "pair_top5_jaccards": [
+            0.0505,
+            0.1005,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.1005,
+          "mean_pair_top5_jaccard": 0.0503,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 52,
+          "n_active": 2065,
+          "axis_nongauss_z": 25.0
+        },
+        {
+          "axis_skews": [
+            1.878,
+            0.551,
+            0.653
+          ],
+          "axis_kurts": [
+            7.286,
+            1.191,
+            -0.336
+          ],
+          "pair_top5_jaccards": [
+            0.0259,
+            0.0,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0259,
+          "mean_pair_top5_jaccard": 0.0086,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 225,
+          "n_active": 2378,
+          "axis_nongauss_z": 29.1
+        },
+        {
+          "axis_skews": [
+            1.051,
+            0.591,
+            0.182
+          ],
+          "axis_kurts": [
+            1.754,
+            1.453,
+            -0.608
+          ],
+          "pair_top5_jaccards": [
+            0.0176,
+            0.0254,
+            0.0745
+          ],
+          "max_pair_top5_jaccard": 0.0745,
+          "mean_pair_top5_jaccard": 0.0392,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 243,
+          "n_active": 4021,
+          "axis_nongauss_z": 13.6
+        },
+        {
+          "axis_skews": [
+            1.156,
+            0.408,
+            0.38
+          ],
+          "axis_kurts": [
+            1.631,
+            1.123,
+            -0.172
+          ],
+          "pair_top5_jaccards": [
+            0.0115,
+            0.0232,
+            0.1088
+          ],
+          "max_pair_top5_jaccard": 0.1088,
+          "mean_pair_top5_jaccard": 0.0478,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 112,
+          "n_active": 5292,
+          "axis_nongauss_z": 18.3
+        },
+        {
+          "axis_skews": [
+            1.002,
+            0.793,
+            0.748
+          ],
+          "axis_kurts": [
+            1.802,
+            1.127,
+            0.345
+          ],
+          "pair_top5_jaccards": [
+            0.0198,
+            0.0405,
+            0.0315
+          ],
+          "max_pair_top5_jaccard": 0.0405,
+          "mean_pair_top5_jaccard": 0.0306,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 61,
+          "n_active": 3600,
+          "axis_nongauss_z": 17.5
+        }
+      ]
+    },
+    "clip": {
+      "n_sampled": 8,
+      "n_pass_multi_axis_lrh": 4,
+      "pass_pct": 50.0,
+      "mean_max_top5_jaccard": 0.0408,
+      "mean_strong_axes": 1.5,
+      "blocks": [
+        {
+          "axis_skews": [
+            1.515,
+            1.282,
+            0.663
+          ],
+          "axis_kurts": [
+            2.392,
+            1.712,
+            2.51
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.049,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.049,
+          "mean_pair_top5_jaccard": 0.0163,
+          "n_strong_sparse_axes": 3,
+          "passes_multi_axis_lrh": true,
+          "block_id": 61,
+          "n_active": 4272,
+          "axis_nongauss_z": 33.6
+        },
+        {
+          "axis_skews": [
+            2.046,
+            1.88,
+            0.061
+          ],
+          "axis_kurts": [
+            5.365,
+            5.044,
+            0.945
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.0118,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0118,
+          "mean_pair_top5_jaccard": 0.0039,
+          "n_strong_sparse_axes": 2,
+          "passes_multi_axis_lrh": true,
+          "block_id": 36,
+          "n_active": 844,
+          "axis_nongauss_z": 42.4
+        },
+        {
+          "axis_skews": [
+            1.2,
+            1.029,
+            0.728
+          ],
+          "axis_kurts": [
+            3.063,
+            0.965,
+            0.335
+          ],
+          "pair_top5_jaccards": [
+            0.0045,
+            0.0008,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0045,
+          "mean_pair_top5_jaccard": 0.0018,
+          "n_strong_sparse_axes": 2,
+          "passes_multi_axis_lrh": true,
+          "block_id": 243,
+          "n_active": 13270,
+          "axis_nongauss_z": 20.6
+        },
+        {
+          "axis_skews": [
+            0.722,
+            0.237,
+            0.11
+          ],
+          "axis_kurts": [
+            0.755,
+            -0.322,
+            -0.865
+          ],
+          "pair_top5_jaccards": [
+            0.0303,
+            0.0,
+            0.0968
+          ],
+          "max_pair_top5_jaccard": 0.0968,
+          "mean_pair_top5_jaccard": 0.0424,
+          "n_strong_sparse_axes": 0,
+          "passes_multi_axis_lrh": false,
+          "block_id": 15,
+          "n_active": 667,
+          "axis_nongauss_z": 9.6
+        },
+        {
+          "axis_skews": [
+            0.828,
+            0.569,
+            0.054
+          ],
+          "axis_kurts": [
+            0.846,
+            0.742,
+            -0.509
+          ],
+          "pair_top5_jaccards": [
+            0.0397,
+            0.048,
+            0.0782
+          ],
+          "max_pair_top5_jaccard": 0.0782,
+          "mean_pair_top5_jaccard": 0.0553,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 44,
+          "n_active": 2601,
+          "axis_nongauss_z": 11.8
+        },
+        {
+          "axis_skews": [
+            1.117,
+            0.535,
+            0.061
+          ],
+          "axis_kurts": [
+            2.702,
+            0.038,
+            -0.679
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.0,
+            0.0333
+          ],
+          "max_pair_top5_jaccard": 0.0333,
+          "mean_pair_top5_jaccard": 0.0111,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 197,
+          "n_active": 607,
+          "axis_nongauss_z": 12.3
+        },
+        {
+          "axis_skews": [
+            1.49,
+            0.585,
+            0.048
+          ],
+          "axis_kurts": [
+            3.967,
+            0.824,
+            -0.235
+          ],
+          "pair_top5_jaccards": [
+            0.0047,
+            0.0,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0047,
+          "mean_pair_top5_jaccard": 0.0016,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 17,
+          "n_active": 2145,
+          "axis_nongauss_z": 23.4
+        },
+        {
+          "axis_skews": [
+            0.92,
+            1.062,
+            0.258
+          ],
+          "axis_kurts": [
+            1.347,
+            1.055,
+            -0.171
+          ],
+          "pair_top5_jaccards": [
+            0.0485,
+            0.0259,
+            0.0171
+          ],
+          "max_pair_top5_jaccard": 0.0485,
+          "mean_pair_top5_jaccard": 0.0305,
+          "n_strong_sparse_axes": 2,
+          "passes_multi_axis_lrh": true,
+          "block_id": 254,
+          "n_active": 2364,
+          "axis_nongauss_z": 18.1
+        }
+      ]
+    },
+    "gpt2": {
+      "n_sampled": 8,
+      "n_pass_multi_axis_lrh": 2,
+      "pass_pct": 25.0,
+      "mean_max_top5_jaccard": 0.0433,
+      "mean_strong_axes": 1.12,
+      "blocks": [
+        {
+          "axis_skews": [
+            1.657,
+            0.588,
+            0.173
+          ],
+          "axis_kurts": [
+            2.364,
+            0.873,
+            -0.277
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.0033,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0033,
+          "mean_pair_top5_jaccard": 0.0011,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 228,
+          "n_active": 9228,
+          "axis_nongauss_z": 50.5
+        },
+        {
+          "axis_skews": [
+            0.639,
+            0.054,
+            0.221
+          ],
+          "axis_kurts": [
+            4.471,
+            -0.403,
+            -0.817
+          ],
+          "pair_top5_jaccards": [
+            0.0351,
+            0.0224,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0351,
+          "mean_pair_top5_jaccard": 0.0192,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 206,
+          "n_active": 10037,
+          "axis_nongauss_z": 23.1
+        },
+        {
+          "axis_skews": [
+            1.383,
+            0.897,
+            0.395
+          ],
+          "axis_kurts": [
+            2.976,
+            1.214,
+            -0.225
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_pair_top5_jaccard": 0.0,
+          "mean_pair_top5_jaccard": 0.0,
+          "n_strong_sparse_axes": 2,
+          "passes_multi_axis_lrh": true,
+          "block_id": 39,
+          "n_active": 3022,
+          "axis_nongauss_z": 52.2
+        },
+        {
+          "axis_skews": [
+            0.822,
+            0.382,
+            0.264
+          ],
+          "axis_kurts": [
+            1.302,
+            0.636,
+            -1.252
+          ],
+          "pair_top5_jaccards": [
+            0.0453,
+            0.0012,
+            0.0993
+          ],
+          "max_pair_top5_jaccard": 0.0993,
+          "mean_pair_top5_jaccard": 0.0486,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 176,
+          "n_active": 8075,
+          "axis_nongauss_z": 27.7
+        },
+        {
+          "axis_skews": [
+            0.756,
+            0.409,
+            0.324
+          ],
+          "axis_kurts": [
+            2.268,
+            1.246,
+            -0.886
+          ],
+          "pair_top5_jaccards": [
+            0.0,
+            0.0,
+            0.0138
+          ],
+          "max_pair_top5_jaccard": 0.0138,
+          "mean_pair_top5_jaccard": 0.0046,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 254,
+          "n_active": 2932,
+          "axis_nongauss_z": 12.2
+        },
+        {
+          "axis_skews": [
+            0.848,
+            0.818,
+            0.364
+          ],
+          "axis_kurts": [
+            2.081,
+            1.464,
+            -0.89
+          ],
+          "pair_top5_jaccards": [
+            0.0742,
+            0.0112,
+            0.0169
+          ],
+          "max_pair_top5_jaccard": 0.0742,
+          "mean_pair_top5_jaccard": 0.0341,
+          "n_strong_sparse_axes": 2,
+          "passes_multi_axis_lrh": true,
+          "block_id": 100,
+          "n_active": 3604,
+          "axis_nongauss_z": 14.4
+        },
+        {
+          "axis_skews": [
+            1.039,
+            0.387,
+            0.293
+          ],
+          "axis_kurts": [
+            1.708,
+            0.722,
+            -0.589
+          ],
+          "pair_top5_jaccards": [
+            0.0177,
+            0.0607,
+            0.0691
+          ],
+          "max_pair_top5_jaccard": 0.0691,
+          "mean_pair_top5_jaccard": 0.0492,
+          "n_strong_sparse_axes": 1,
+          "passes_multi_axis_lrh": false,
+          "block_id": 19,
+          "n_active": 4001,
+          "axis_nongauss_z": 6.8
+        },
+        {
+          "axis_skews": [
+            0.736,
+            0.53,
+            0.011
+          ],
+          "axis_kurts": [
+            0.798,
+            0.804,
+            -0.737
+          ],
+          "pair_top5_jaccards": [
+            0.0169,
+            0.0513,
+            0.0409
+          ],
+          "max_pair_top5_jaccard": 0.0513,
+          "mean_pair_top5_jaccard": 0.0364,
+          "n_strong_sparse_axes": 0,
+          "passes_multi_axis_lrh": false,
+          "block_id": 182,
+          "n_active": 8384,
+          "axis_nongauss_z": 16.0
+        }
+      ]
+    }
+  },
+  "runtime_sec": 23.82
+}
