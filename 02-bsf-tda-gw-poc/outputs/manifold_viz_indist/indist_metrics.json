@@ -1,0 +1,146 @@
+[
+  {
+    "model": "vit_sup",
+    "layer": 7,
+    "block_id": 57,
+    "geom_class": "Curved Arc",
+    "file": "vit_sup_L7_blk57_indist.png",
+    "real_ood_baseline": 1.0,
+    "anchor_photo_ood": 1.73,
+    "unconstrained_fourier_ood": 2.05,
+    "counterfactual_mean_err": 0.14,
+    "counterfactual_mean_ood": 1.34,
+    "counterfactual_mean_orth_drift": 0.366,
+    "maco_mean_err": 0.043,
+    "maco_mean_ood": 1.12,
+    "cf_errs": [
+      0.106,
+      0.052,
+      0.131,
+      0.213,
+      0.164,
+      0.177
+    ],
+    "cf_oods": [
+      1.39,
+      1.32,
+      1.34,
+      1.38,
+      1.28,
+      1.34
+    ],
+    "maco_errs": [
+      0.083,
+      0.047,
+      0.027,
+      0.029,
+      0.041,
+      0.03
+    ],
+    "maco_oods": [
+      1.11,
+      1.08,
+      0.97,
+      1.25,
+      1.17,
+      1.16
+    ],
+    "elapsed_s": 1032.7
+  },
+  {
+    "model": "clip",
+    "layer": 7,
+    "block_id": 151,
+    "geom_class": "Closed Ring (S1)",
+    "file": "clip_L7_blk151_indist.png",
+    "real_ood_baseline": 1.0,
+    "anchor_photo_ood": 0.85,
+    "unconstrained_fourier_ood": 1.44,
+    "counterfactual_mean_err": 0.05,
+    "counterfactual_mean_ood": 0.81,
+    "counterfactual_mean_orth_drift": 0.468,
+    "maco_mean_err": 0.045,
+    "maco_mean_ood": 1.03,
+    "cf_errs": [
+      0.098,
+      0.04,
+      0.045,
+      0.028,
+      0.045,
+      0.042
+    ],
+    "cf_oods": [
+      0.78,
+      0.79,
+      0.78,
+      0.85,
+      0.88,
+      0.77
+    ],
+    "maco_errs": [
+      0.066,
+      0.066,
+      0.04,
+      0.033,
+      0.025,
+      0.041
+    ],
+    "maco_oods": [
+      1.06,
+      1.03,
+      0.95,
+      0.98,
+      1.23,
+      0.95
+    ],
+    "elapsed_s": 191.8
+  },
+  {
+    "model": "clip",
+    "layer": 11,
+    "block_id": 235,
+    "geom_class": "Helix / 3D Curve",
+    "file": "clip_L11_blk235_indist.png",
+    "real_ood_baseline": 1.0,
+    "anchor_photo_ood": 1.25,
+    "unconstrained_fourier_ood": 1.43,
+    "counterfactual_mean_err": 0.061,
+    "counterfactual_mean_ood": 1.17,
+    "counterfactual_mean_orth_drift": 0.458,
+    "maco_mean_err": 0.049,
+    "maco_mean_ood": 1.09,
+    "cf_errs": [
+      0.081,
+      0.046,
+      0.036,
+      0.048,
+      0.049,
+      0.109
+    ],
+    "cf_oods": [
+      1.32,
+      1.14,
+      1.17,
+      1.11,
+      1.19,
+      1.09
+    ],
+    "maco_errs": [
+      0.053,
+      0.05,
+      0.059,
+      0.04,
+      0.044,
+      0.051
+    ],
+    "maco_oods": [
+      1.19,
+      1.26,
+      1.05,
+      1.13,
+      0.74,
+      1.15
+    ],
+    "elapsed_s": 204.8
+  }
+]
