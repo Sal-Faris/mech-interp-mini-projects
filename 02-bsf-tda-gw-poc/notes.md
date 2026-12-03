@@ -143,3 +143,142 @@ Now that we know the exact failure modes (no guessing!), three surgical follow-u
    - With `n_groups = 192`, BSF has plenty of spare blocks to split orientation by shape (`star5-horizontal`, `square-vertical`, etc.). A tighter bottleneck (`n_groups = 32–48`) forces orientation to share a single global 3D block across all 4 shapes—just like Block 36 did for Hue!
 
 *(Once you update your NVIDIA driver to 621.40 and reboot, running any of these sweeps on your GTX 1650 GPU will take ~1–2 minutes instead of ~20 minutes!)*
+
+
+---
+
+## 7. Blind Natural-Image Geometric Atlas — Step 0 Calibration & DINOv2 Depth Census
+
+Following the Phase 1B diagnostic (which showed that pure $H_1$ missed flat 2D sheets like the Hue disk and open curved arcs), we built a lean, null-calibrated **4-metric geometric scanner** (`src/geom_scanner.py`) and ran it blindly across **1,500 unlabeled natural photos (Imagenette-320)** in `facebook/dinov2-base` (Layers 3, 7, 11).
+
+### Step 0: 7-Shape Calibration Benchmark (`src/calib_atlas.py`) — **7/7 PASSED**
+- Key empirical fix discovered during calibration: **Levina-Bickel MLE** inflated $d_{\text{int}}$ to `~2.5` even on a straight 1D line because nearest neighbors measure the 3D Gaussian noise tube. Replacing it with **Local PCA participation ratio** (`k=20`) + **95th-percentile Geodesic Stretch** (null-calibrated) + **null-calibrated $H_0/H_1$ & radial kurtosis** achieved **7/7 exact classification** in 43s on the GTX 1650 (`outputs/step0_scanner_calibration.png`).
+- Also confirmed empirically why `b=3` beat `b=4` on 3D shapes: `b=4` left 2 spare axes in `circle_sym` that swallowed `line_1d` into a cylinder, whereas `b=3` kept all 7 shapes cleanly unmixed (`cap = 0.982–0.996`).
+
+### Blind Natural-Image Periodic Table Across DINOv2 Depth (`run_atlas.py`)
+Model: `GrassmannianBSF(d=768, n_groups=96, group_size=3, l0=4, epochs=120)` on `96,000` stride-2 patches from 1,500 Imagenette-320 photos (`0/96` dead blocks at every layer, `max_ortho_err <= 1.3e-6`):
+
+| Layer | BSF $R^2$ | Closed Rings ($S^1$) | Curved Arcs | 2D Sheets / Disks | Discrete Clusters | Linear Sliders | Gaussian / Top-K Null |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Layer 3** | 0.437 | 0 (0.0%) | **26 (27.1%)** | 2 (2.1%) | 1 (1.0%) | 0 (0.0%) | 67 (69.8%) |
+| **Layer 7** | 0.413 | 0 (0.0%) | **11 (11.5%)** | **5 (5.2%)** | 0 (0.0%) | 0 (0.0%) | 80 (83.3%) |
+| **Layer 11** | **0.837** | 0 (0.0%) | **10 (10.4%)** | **5 (5.2%)** | 0 (0.0%) | **2 (2.1%)** | 79 (82.3%) |
+
+**Key Structural Findings:**
+1. **Curved Open Arcs dominate natural vision—not closed $S^1$ rings:** Across all 288 active blocks (3 layers), **47 blocks** are statistically significant **Curved Arcs** and **12 blocks** are **2D Sheets/Disks**, while **0** are strict closed $S^1$ loops! A loop-only $H_1$ scanner would have come back completely empty-handed on natural images.
+2. **Clear Geometric Phase Transition Across Depth (`outputs/atlas_dinov2_depth_table.png`):** Early Layer 3 has **2.6× more Curved Arcs (`27.1%`)** than middle/late layers (`11.5% -> 10.4%`), while 2D semantic sheets double (`2.1% -> 5.2%`), Linear Sliders emerge at Layer 11 (`2.1%`), and BSF reconstruction $R^2$ doubles (`0.437 -> 0.837`) as representations compress into a lower-dimensional semantic space.
+
+### Causal "Curve vs. Chord" Verification (Layer 3 & Layer 7 $\to$ Layer 11)
+Tested before visual inspection on the top 5 Curved Arc blocks at Layer 3 and Layer 7 (identical-norm step along the curve vs. chord cut into the hollow interior vs. random orthogonal direction):
+- **All 10/10 tested Curved Arcs** drove **1.44×–2.10× larger Layer 11 shifts** than identical-norm random directions.
+- **5/5 Layer 7 Curved Arcs** steered Layer 11 closer to the real target patch when moving **along the curve** than when cutting **straight across the chord** — e.g.:
+  - `L7 Block 72`: `dCos(curve) = +0.0137` vs `dCos(chord) = +0.0051` (**2.7× better**)
+  - `L7 Block 81`: `dCos(curve) = +0.0112` vs `dCos(chord) = +0.0048` (**2.3× better**)
+  - `L7 Block 84`: `dCos(curve) = +0.0071` vs `dCos(chord) = -0.0005` (positive vs. negative!)
+- At Layer 3, `L3 Block 42` steered positively along the curve (`+0.0052`) vs. negatively across the chord (`-0.0051`, `1.99×` random shift).
+
+### Surprising Unsupervised Visual Discoveries (`outputs/atlas_galleries/`)
+Inspecting the cropped 42×42 patch filmstrips *after* blind classification & causal verification revealed genuinely semantic, unprompted manifolds:
+- **`L3 Block 42` (Curved Arc, $Z_{\text{stretch}} = 19.6$, causally verified):** **Brightness / Shadow-to-Highlight Horseshoe** — smoothly bends from bright white/silver highlights (`#1–#3`) through dark edges (`#4–#6`) to deep pitch-black shadow (`#7–#12`).
+- **`L7 Block 81` (Curved Arc, $Z_{\text{stretch}} = 28.9$, $N=4{,}389$, causally verified):** **Smooth Background $\to$ Architectural Masonry / Church Facades U-Curve** — bends cleanly from featureless ground/roofs (`#1–#3`) into stone arches, towers, and windows (`#5–#12`).
+- **`L7 Block 46` (2D Sheet / Disk, $N=2{,}740$):** **Dog Face $\leftrightarrow$ Human Face Continuous Manifold!** (Imagenette has *no* "human" class—humans only appear incidentally in backgrounds—yet the blind scanner surfaced a single 3D subspace smoothly bridging dog noses/tongues/eyes to human eyes/foreheads/faces!)
+- **`L11 Block 44` (Curved Arc, $Z_{\text{stretch}} = 16.1$, $N=2{,}956$):** **Background Grass/Wall $\to$ Human Clothing / Fabric / Plaid Boomerang Curve** (again, an unprompted semantic category!).
+- **`L11 Block 95` (2D Sheet / Disk, $N=2{,}053$):** **Gas-Pump Hoses / Thin Dark Vertical Cables & Tubes.**
+- **`L3 Block 51` (Discrete Clusters, $H_0$ $Z = 13.6$):** Cleanly splits pure solid-white backgrounds from high-contrast dark-on-white edges.
+
+
+---
+
+## 8. Sharpened v2 Infrastructure (`G=256`, `l0=6`, 3,000 Real Photos, 8-Shape Taxonomy)
+
+Upgrading from `G=96` (undercomplete: 288 dims) on 1,500 photos to **`G=256, l0=6`** (matched capacity: 768 dims) on **3,000 real Imagenette photos** (zero artificial augmentation bias), plus adding the **Off-Backbone Branch Ratio (`branch_ratio`)** and **3×4 2D `(PC1, PC2)` Patch Grids**, sharpened delineation across every single layer (`outputs/atlas_dinov2_v2_g256/`):
+
+### Side-by-Side Comparison: `v1 (G=96, N=1,500)` vs `v2 (G=256, N=3,000)`
+
+| Layer | v1 $R^2$ | **v2 $R^2$** | v1 Nontrivial | **v2 Nontrivial Breakdown** | Best Causal Curve-vs-Chord (v2) |
+|---|---:|---:|---:|---|---|
+| **Layer 3** | 0.437 | **0.508** | 30.2% (29/96) | **37.8%** (`1` Ring, `26` Arcs, `49` Y-Branches, `16` 2D Sheets, `4` Clusters) | `L3 Blk 145`: `2.63×` rand, curve `+0.0137` vs chord `+0.0090` |
+| **Layer 7** | 0.413 | **0.497** | 16.7% (16/96) | **13.3%** (`9` Arcs, `15` Y-Branches, `9` 2D Sheets, `1` Slider) | `L7 Blk 88`: `1.74×` rand, curve `+0.0188` vs chord `+0.0081` (**2.3×**) |
+| **Layer 11** | 0.837 | **0.874** | 17.7% (17/96) | **22.0%** (`7` Arcs, `12` Y-Branches, **`34` 2D Sheets (13.4%)**, `3` Sliders) | *(Target evaluation layer)* |
+
+### Headline v2 Discoveries
+- **First Blind Closed $S^1$ Ring on Unlabeled Natural Photos (`L3 Block 41`, $H_1$ $Z = +76.2$, $N = 8{,}205$ patches, `2.09×` causal L11 shift!):** A huge, unmistakable hollow 3D loop of **oriented edges & color/luminance boundaries** that only emerged once Layer 3 had matched dictionary capacity (`G=256`) and 3,000 real photos (`outputs/atlas_dinov2_v2_g256/galleries/L3_closed_ring_s1_rank1_blk41.png`).
+- **Replicated Depth Phase Transition:** Early Layer 3 is rich in curved/branching local geometry (`29.9%` Rings + Arcs + Y-Branches), while late Layer 11 compresses to **`R^2 = 0.874`** and shifts heavily into **2D Semantic Sheets/Simplices (`13.4%`, 34 blocks)** — e.g. `L11 Block 6` (`kurtZ = 103.8`), a sharp 2D triangular simplex separating church steeples/sky, green foliage/chainsaws, and smooth gray pavement.
+- **Model-Agnostic Infrastructure Ready:** `run_atlas.py --model clip` is wired up to run the exact same pipeline on `openai/clip-vit-base-patch16` using the exact same 3,000 cached natural photos.
+
+
+---
+
+## 9. Cross-Model Blind Atlas: DINOv2-base vs. CLIP ViT-B/16 (Exact Same 3,000 Photos, `G=256`)
+
+Running the exact same `v2_g256` pipeline on `openai/clip-vit-base-patch16` (`outputs/atlas_clip_v2_g256/`) and comparing head-to-head via `src/compare_models.py` (`outputs/dinov2_vs_clip_comparison.png`, `outputs/dinov2_vs_clip_gw_report.json`) uncovered **four clear empirical laws**:
+
+### Law 1 — Universal U-Shaped Geometric Trajectory Across Depth (Both Models!)
+Despite completely different training objectives (self-supervised vision vs. contrastive image-text), **both DINOv2 and CLIP follow the exact same U-shaped nontrivial geometry curve across depth**:
+- **Layer 3 (Early):** High nontrivial geometry (**DINOv2 `37.8%`**, **CLIP `41.0%`**), dominated by **Branching/Starbursts** (`19.3%` / `30.5%`), **Curved Arcs** (`10.2%` / `8.6%`), and **1 causally verified Closed $S^1$ Ring in each model** (`DINOv2 L3 Blk 41`, `CLIP L3 Blk 24`).
+- **Layer 7 (Mid Mixing Dip):** Nontrivial geometry drops sharply in both models (**DINOv2 `13.3%`**, **CLIP `18.7%`**).
+- **Layer 11 (Late Semantic Rebound):** Nontrivial geometry rebounds in both models (**DINOv2 `22.0%`**, **CLIP `31.6%`**).
+
+### Law 2 — Training Objective Reshapes *When* Compression Happens and *Which* Geometry Re-Emerges
+1. **CLIP compresses 4 layers earlier than DINOv2:**
+   - DINOv2 BSF $R^2$: `L3 = 0.508` $\to$ **`L7 = 0.497`** $\to$ `L11 = 0.874`
+   - CLIP BSF $R^2$: `L3 = 0.460` $\to$ **`L7 = 0.869`** $\to$ `L11 = 0.805`
+2. **At Layer 11, DINOv2 favors orthogonal 2D sheets while CLIP shifts toward linear sliders, clusters, & crowded subspaces:**
+   - **2D Sheets / Disks:** DINOv2 **`13.4%`** (34 blocks) vs. CLIP `9.2%` (21 blocks)
+   - **Linear Sliders:** CLIP **`4.4%`** (10 blocks — **3.7× more!**) vs. DINOv2 `1.2%` (3 blocks)
+   - **Discrete Clusters:** CLIP **`1.3%`** (3 blocks) vs. DINOv2 `0.0%` (0 blocks)
+   - **Curved Arcs + Helix:** CLIP **`8.7%`** (19 arcs + 1 3D helix `L11 Blk 235`) vs. DINOv2 `2.8%` (7 arcs)
+   - **Subspace crowding ($\Omega_{gh} > 0.5$):** DINOv2 L11 has only **`2`** overlapping block pairs vs. CLIP L11's **`122`** pairs (heavy superposition near the text-alignment bottleneck).
+
+### Law 3 — Causal Curve-vs-Chord Selectivity Holds Across Both Models (100% at CLIP Layer 7!)
+- **CLIP Layer 7 (`6/6` = 100% wins!):** Every single tested curved/ring/branching block steered Layer 11 closer to the target patch along the curve than across the chord — highlighted by **`CLIP L7 Blk 151` (Closed Ring $S^1$)**: `dCos(curve) = +0.0197` vs `dCos(chord) = +0.0063` (**3.1× better!**), plus **`CLIP L7 Blk 51` (Branching)** (`+0.0098` vs `-0.0083`) and **`CLIP L7 Blk 148` (Curved Arc)** (`+0.0069` vs `-0.0077`).
+- **CLIP Layer 3:** `L3 Blk 24` (Closed Ring) steered positively along the ring (`+0.0090`) vs. negatively across the chord (`-0.0014`, `2.13×` random shift); `L3 Blk 96` reached **`3.38×`** random shift.
+- **Objective-Specific Concept Discovery:** CLIP Layer 7 (`L7 Blk 98`, Curved Arc, `Z = 31.3`, causally verified) built a sharp curved manifold leading directly into **printed text / OCR signs** (`"DIESEL"`, `"LE"`, Chinese signage)—a concept self-supervised DINOv2 never isolated!
+
+### Law 4 — What Unpaired Cross-Model GW *Can* and *Cannot* Match (`outputs/dinov2_vs_clip_gw_report.json`)
+- **What it CAN match blindly (zero labels, zero pairing):**
+  - At **Layer 3**, unpaired Geodesic GW ranked **`#1` (`GeoGW = 0.0280`)** as `DINOv2 Blk 41 [Closed Ring]` $\leftrightarrow$ `CLIP Blk 24 [Closed Ring]`, and **`#2` (`GeoGW = 0.0314`)** as `DINOv2 Blk 107 [2D Sheet]` $\leftrightarrow$ `CLIP Blk 108 [2D Sheet]` (which also had the highest post-hoc image correlation `r = +0.142` at Layer 3!).
+  - At **Layer 11**, unpaired GW ranked **`#1` (`GeoGW = 0.0234`)** as `2D Sheet` $\leftrightarrow$ `2D Sheet`, and the strongest shared-concept pair across the 3,000 photos (`DINOv2 Blk 8` $\leftrightarrow$ `CLIP Blk 246`, **`r = +0.448`**!) independently landed in the **same geometric family (`2D Sheet` $\leftrightarrow$ `2D Sheet`)** in both models.
+- **Crucial honest limit discovered:** Pure 3D manifold shape alone accurately matches **geometric family** across models (`Ring` $\leftrightarrow$ `Ring`, `2D Sheet` $\leftrightarrow$ `2D Sheet`), *but* cannot uniquely identify *which* semantic 2D sheet matches *which* (`CLIP Blk 181` had `GeoGW = 0.0234` with `r = -0.003` vs `CLIP Blk 246`'s `GeoGW = 0.0408` with `r = +0.448`), because multiple unrelated semantic concepts share nearly isometric 2D sheet metrics!
+
+---
+
+## 10. Cracking the "Gaussian" Bucket: Packed Linear Features (LRH) vs. True Null + Split Audit
+
+Earlier, 60%–85% of active 3D BSF blocks landed in the catch-all `"Gaussian / Top-K Artifact"` bucket. We hypothesized that **most of those blocks were NOT Gaussian noise**, but rather **2–3 independent sparse 1D linear features (Linear Representation Hypothesis — LRH)** packed together into one 3D subspace to minimize MSE!
+
+### Step A — Null-Calibrated Directional Non-Gaussianity (`src/geom_scanner.py`)
+- After whitening the active block cloud (keeping only meaningful axes with $s_i > 0.15 \, s_0$ so flat 2D clouds never amplify tiny 3rd-axis noise), we scan **Hyvärinen's bounded two-term negentropy** $J(u)$ across **128 deterministic Fibonacci-hemisphere directions** and compare against 15 radial-shell null trials of the **exact same sample size**, plus require directional anisotropy `max(J) / median(J) >= 1.50` so isotropic Top-K radial shells can never false-positive.
+- **Calibration Proof (`src/calib_atlas.py`, `src/verify_system.py`):**
+  - **10/10** on pure ground-truth shapes: `packed_3x1d_lrh` scores `NG = 0.581, Z = +90.5, aniso = 2.52`, while `disk_topk_trap` (`Z = -0.4`) and `gaussian_3d_blob` (`Z = +0.1`) — AND even a brutal 80%-truncated 3D Top-K Gaussian shell — are cleanly rejected as `Unstructured / Null-Matched`!
+  - In superposed 3D BSF in $\mathbb{R}^{96}$, `packed_3x1d_lrh` hit `Z = +83.1` vs `disk_topk_trap` (`0.0`) and `gaussian_3d_blob` (`+0.1`).
+
+### Step B — Re-Scoring Both Models + Layer 7 Causal Spot-Check (`src/rescore_and_audit.py`, `outputs/packed_linear_audit.json`)
+Re-scoring all 6 cached layers (~1,500 blocks across DINOv2 & CLIP, zero retraining!) cracked the mystery wide open:
+
+| Layer | Model | Nonlinear Manifolds (Rings, Helices, Arcs, Branches, 2D Sheets, Clusters) | Linear (Sliders + Packed Linear LRH) | Truly Unstructured / Null-Matched |
+|---|---|---:|---:|---:|
+| **L3** | **DINOv2** | **37.8%** | **57.9%** (147 blks) | **4.3%** (11 blks) |
+| **L3** | **CLIP** | **41.0%** | **55.1%** (141 blks) | **3.9%** (10 blks) |
+| **L7** | **DINOv2** | **12.9%** | **74.2%** (190 blks) | **12.9%** (33 blks) |
+| **L7** | **CLIP** | **17.9%** | **73.4%** (185 blks) | **8.7%** (22 blks) |
+| **L11** | **DINOv2** | **20.9%** | **77.2%** (196 blks) | **2.0%** (5 blks) |
+| **L11** | **CLIP** | **27.2%** | **66.7%** (152 blks) | **6.1%** (14 blks) |
+
+- **Headline discovery:** **85%–97% of the old "Gaussian" bucket is actually `Packed Linear (LRH)`** (with directional non-Gaussianity up to **`Z = +205.6`, anisotropy `15×–20×`**!). The Linear Representation Hypothesis genuinely forms the **55%–77% majority backbone** of both Vision Transformers, coexisting alongside a **13%–41% minority of true nonlinear manifolds**!
+- **Honest Causal Audit at Layer 7 $\to$ Layer 11:** Both `Packed Linear (LRH)` (`1.54×` rand in DINOv2, `1.31×` in CLIP) AND the tiny remaining `Unstructured / Null-Matched` residual (`1.59×` rand in DINOv2, `1.35×` in CLIP; high-frequency dense subspaces with `N = 4,000–9,200` patches) carry real downstream causal signal — confirming those residual 2%–13% Gaussian-like clouds are **dense superposed / higher-D subspaces** (Gaussianized by the Central Limit Theorem), not dead noise.
+
+### Step C — Sibling-Block Splitting & Reassembly Audit (`src/split_audit.py`, `outputs/split_audit_report.json`)
+- **DINOv2 L3/L7 and CLIP L3/L7:** Zero overlapping block pairs with Grassmannian affinity $\Omega_{gh} \ge 0.50$ (`max_Omega = 0.384–0.441`).
+- **DINOv2 L11:** Only 2 pairs (`[17, 76]` are redundant `Linear Slider` duplicates with `Jaccard = 0.948, img_corr = +0.971`).
+- **CLIP L11 (`122` overlapping pairs):** Reassembly of the top sibling clusters into their merged 3D PCA span found **zero hidden shattered rings** (`H1_Z = -2.46 to +1.01`). Instead, most overlap comes from rare/dead blocks crowding near CLIP's compressed low-rank semantic bottleneck, while active overlapping pairs (`Packed Linear + Packed Linear` or `Packed Linear + Branching`) retain the same geometric family when merged.
+
+---
+
+## 11. Swap-Ready Infrastructure: How to Scale Up Later
+
+The codebase is intentionally modular so moving from our small-scale 3,000-photo GTX 1650 experiments to a large-scale run requires **zero code rewrites** — just CLI flags:
+- **Swap Dataset (`src/natural_data.py`):** Pass `--dataset folder:<path>` to point at ImageNet-1k (`val/`), COCO (`val2017/`), Places365, or any custom folder (auto-detects class subdirectories for balanced sampling).
+- **Sweep All Layers & Dense Patches (`run_atlas.py`):** Pass `--layers 1 2 3 4 5 6 7 8 9 10 11` and optionally `--all-patches` (4× denser spatial grid). Every layer is checkpointed to disk immediately upon completion, so interrupted long GPU runs resume cleanly.
+- **Add New Vision Models (`MODEL_SPECS` in `run_atlas.py`):** `dinov2`, `clip`, and `siglip` (`google/siglip-base-patch16-224`) are already registered; adding `dinov3` or any ViT takes 5 lines in `MODEL_SPECS`.
+- **Sanity-Check Before Big Runs (`src/verify_system.py`):** Run `python -m src.verify_system` (~25s) to verify polar retraction orthonormality, 10/10 scanner calibration, unpaired GW coherence, folder dataset loading, and subspace affinity bounds.

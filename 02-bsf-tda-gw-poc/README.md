@@ -12,8 +12,9 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 
 ```text
 02-bsf-tda-gw-poc/
-├── run_poc.py          # End-to-end Phase 1A + Phase 1B runner
-├── notes.md            # Beginner-friendly walkthrough + Phase 1A/1B findings
+├── run_poc.py          # Phase 1: Toy math gate (1A) + Synthetic DINOv2 PoC (1B)
+├── run_atlas.py        # Blind Natural-Image Geometric Atlas (DINOv2, CLIP, SigLIP; resumable)
+├── notes.md            # Beginner-friendly walkthrough + all Phase 1 & Atlas findings
 ├── requirements.txt    # Python dependencies
 ├── src/
 │   ├── toy_check.py    # Phase 1A: Pure-math sanity check (6 superposed 3D manifolds)
@@ -22,7 +23,14 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 │   ├── bsf_train.py    # Phase 1B Step 3: Local GrassmannianBSF + polar retraction
 │   ├── tda_filter.py   # Phase 1B Step 4: Outlier trim, FPS, Ripser PH, radial-shell null, probes
 │   ├── gw_eval.py      # Phase 1B Step 5: Multi-start Euclidean + geodesic GW & circular align
-│   └── diagnose_1b.py  # Deep diagnostic script for DINOv2 variance, splitting, & image-mean hue
+│   ├── diagnose_1b.py  # Deep diagnostic script for DINOv2 variance, splitting, & image-mean hue
+│   ├── geom_scanner.py # Calibrated 9-class geometric + directional non-Gaussianity (LRH) scanner
+│   ├── calib_atlas.py  # Step 0 calibration benchmark verifying scanner on 10 known shapes
+│   ├── natural_data.py # Swap-ready dataset loader ('imagenette' or 'folder:<path>')
+│   ├── compare_models.py    # Head-to-head DINOv2 vs. CLIP periodic tables + cross-model GW
+│   ├── rescore_and_audit.py # Fast re-scoring of cached checkpoints + L7 causal LRH vs. Null audit
+│   ├── split_audit.py       # Sibling-block overlap (Omega_gh) & merged-manifold reassembly audit
+│   └── verify_system.py     # Fast 5-check automated sanity/regression verification suite
 └── outputs/
     ├── gate1a_toy_report.json
     ├── gate1a_toy_clouds.png
@@ -32,7 +40,14 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
     ├── gate1b_gw_matrix.json
     ├── gate1b_gw_coupling.png
     ├── gate1b_diagnostic_hue_and_top.png
-    └── cache/          # Cached DINOv2 shards, norm_stats.npz, and BSF checkpoints
+    ├── step0_scanner_calibration.json / .png
+    ├── atlas_dinov2_v2_g256/  # DINOv2 9-class census, depth chart, & patch galleries
+    ├── atlas_clip_v2_g256/    # CLIP 9-class census, depth chart, & patch galleries
+    ├── dinov2_vs_clip_comparison.png
+    ├── dinov2_vs_clip_gw_report.json
+    ├── packed_linear_audit.json
+    ├── split_audit_report.json
+    └── cache/          # Ignored by git: cached activations (.npy) & BSF checkpoints (.pt)
 ```
 
 ## Quick Start
@@ -41,14 +56,25 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 # Activate the local virtual environment
 .\.venv\Scripts\Activate.ps1
 
-# Run only Phase 1A (30-second math gate)
-python run_poc.py --phase1a-only
+# 1. Run the fast automated system verification suite (5 checks, ~25s)
+python -m src.verify_system
 
-# Run Phase 1A + Phase 1B end-to-end
+# 2. Run Phase 1A (30-second math gate) or full Phase 1A + 1B
+python run_poc.py --phase1a-only
 python run_poc.py
 
-# Run Phase 1B diagnostic breakdown (on cached activations & BSF checkpoint)
-python -m src.diagnose_1b
+# 3. Run the Blind Natural-Image Geometric Atlas (resumable per layer!)
+python run_atlas.py --model dinov2 --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
+python run_atlas.py --model clip   --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
+
+# 4. Run cross-model comparison, Packed Linear causal audit, & split-reassembly audit
+python -m src.compare_models
+python -m src.rescore_and_audit
+python -m src.split_audit
+
+# 5. Swap-ready scaling examples (any folder, all layers, dense patches, SigLIP)
+python run_atlas.py --model dinov2 --dataset folder:D:\datasets\imagenet\val --layers 1 2 3 4 5 6 7 8 9 10 11 --n-images 10000 --all-patches --tag imagenet_full
+python run_atlas.py --model siglip --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
 ```
 
 ## Phase 1 Summary

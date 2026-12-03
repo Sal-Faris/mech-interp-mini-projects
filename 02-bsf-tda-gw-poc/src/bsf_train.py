@@ -345,20 +345,15 @@ def encode_blocks(
     model: GrassmannianBSF,
     activations: np.ndarray,
     batch_size: int = 2048,
+    return_u: bool = True,
 ) -> Dict[str, np.ndarray]:
-    """Encode a dataset into sparse block codes z_g, projections u_g, and masks.
-
-    Returns a dictionary of NumPy arrays:
-        - "z": (N, n_groups, group_size) float32 scaled sparse block codes
-        - "u": (N, n_groups, group_size) float32 unscaled sparse projections
-        - "active_mask": (N, n_groups) bool mask of Top-K active blocks
-    """
+    """Encode a dataset into sparse block codes z_g, optional projections u_g, and masks."""
     model.eval()
     device = next(model.parameters()).device
     n_samples = activations.shape[0]
 
     z_out = np.zeros((n_samples, model.n_groups, model.group_size), dtype=np.float32)
-    u_out = np.zeros((n_samples, model.n_groups, model.group_size), dtype=np.float32)
+    u_out = np.zeros((n_samples, model.n_groups, model.group_size), dtype=np.float32) if return_u else None
     mask_out = np.zeros((n_samples, model.n_groups), dtype=bool)
 
     for start in range(0, n_samples, batch_size):
@@ -366,7 +361,11 @@ def encode_blocks(
         xb = torch.as_tensor(activations[start:end], dtype=torch.float32, device=device)
         z, u_active, active_mask, _ = model.encode(xb)
         z_out[start:end] = z.cpu().numpy()
-        u_out[start:end] = u_active.cpu().numpy()
+        if u_out is not None:
+            u_out[start:end] = u_active.cpu().numpy()
         mask_out[start:end] = active_mask.cpu().numpy()
 
-    return {"z": z_out, "u": u_out, "active_mask": mask_out}
+    out: Dict[str, np.ndarray] = {"z": z_out, "active_mask": mask_out}
+    if u_out is not None:
+        out["u"] = u_out
+    return out

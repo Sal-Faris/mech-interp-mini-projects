@@ -1,0 +1,375 @@
+{
+  "tag": "v2_g256",
+  "models": {
+    "dinov2": {
+      "3": {
+        "n_pairs_gt_thresh": 0,
+        "omega_threshold": 0.5,
+        "max_omega": 0.4299,
+        "n_sibling_clusters_gt_merge_thresh": 0,
+        "top_overlapping_pairs": [],
+        "merged_cluster_reassembly": []
+      },
+      "7": {
+        "n_pairs_gt_thresh": 0,
+        "omega_threshold": 0.5,
+        "max_omega": 0.3838,
+        "n_sibling_clusters_gt_merge_thresh": 0,
+        "top_overlapping_pairs": [],
+        "merged_cluster_reassembly": []
+      },
+      "11": {
+        "n_pairs_gt_thresh": 2,
+        "omega_threshold": 0.5,
+        "max_omega": 0.7044,
+        "n_sibling_clusters_gt_merge_thresh": 2,
+        "top_overlapping_pairs": [
+          {
+            "block_a": 17,
+            "class_a": "Linear Slider",
+            "block_b": 76,
+            "class_b": "Linear Slider",
+            "omega": 0.7044,
+            "patch_jaccard": 0.9478,
+            "image_corr": 0.9709,
+            "n_active_a": 2052,
+            "n_active_b": 2165
+          },
+          {
+            "block_a": 155,
+            "class_a": "unknown",
+            "block_b": 226,
+            "class_b": "unknown",
+            "omega": 0.6643,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          }
+        ],
+        "merged_cluster_reassembly": [
+          {
+            "blocks": [
+              17,
+              76
+            ],
+            "member_classes": [
+              "Linear Slider",
+              "Linear Slider"
+            ],
+            "n_union_active": 2165,
+            "combined_span_rank": 6,
+            "top3_var_explained": 0.9998,
+            "merged_class": "Linear Slider",
+            "d_ext": 1.005,
+            "geo_stretch": 1.079,
+            "stretch_z": -0.38,
+            "branch_ratio": 0.025,
+            "h1_l1": 0.0224,
+            "h1_z": -1.34,
+            "axis_nongauss_z": 0.0
+          }
+        ]
+      }
+    },
+    "clip": {
+      "3": {
+        "n_pairs_gt_thresh": 0,
+        "omega_threshold": 0.5,
+        "max_omega": 0.4152,
+        "n_sibling_clusters_gt_merge_thresh": 0,
+        "top_overlapping_pairs": [],
+        "merged_cluster_reassembly": []
+      },
+      "7": {
+        "n_pairs_gt_thresh": 0,
+        "omega_threshold": 0.5,
+        "max_omega": 0.4412,
+        "n_sibling_clusters_gt_merge_thresh": 0,
+        "top_overlapping_pairs": [],
+        "merged_cluster_reassembly": []
+      },
+      "11": {
+        "n_pairs_gt_thresh": 122,
+        "omega_threshold": 0.5,
+        "max_omega": 0.7407,
+        "n_sibling_clusters_gt_merge_thresh": 6,
+        "top_overlapping_pairs": [
+          {
+            "block_a": 241,
+            "class_a": "unknown",
+            "block_b": 251,
+            "class_b": "unknown",
+            "omega": 0.7407,
+            "patch_jaccard": 0.2385,
+            "image_corr": 0.4796,
+            "n_active_a": 37,
+            "n_active_b": 98
+          },
+          {
+            "block_a": 58,
+            "class_a": "Linear Slider",
+            "block_b": 129,
+            "class_b": "unknown",
+            "omega": 0.7057,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 6153,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 22,
+            "class_a": "unknown",
+            "block_b": 90,
+            "class_b": "unknown",
+            "omega": 0.6913,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 58,
+            "class_a": "Linear Slider",
+            "block_b": 213,
+            "class_b": "unknown",
+            "omega": 0.6882,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 6153,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 129,
+            "class_a": "unknown",
+            "block_b": 241,
+            "class_b": "unknown",
+            "omega": 0.6814,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 37
+          },
+          {
+            "block_a": 53,
+            "class_a": "unknown",
+            "block_b": 58,
+            "class_b": "Linear Slider",
+            "omega": 0.6799,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 6153
+          },
+          {
+            "block_a": 58,
+            "class_a": "Linear Slider",
+            "block_b": 241,
+            "class_b": "unknown",
+            "omega": 0.6791,
+            "patch_jaccard": 0.006,
+            "image_corr": 0.0537,
+            "n_active_a": 6153,
+            "n_active_b": 37
+          },
+          {
+            "block_a": 22,
+            "class_a": "unknown",
+            "block_b": 213,
+            "class_b": "unknown",
+            "omega": 0.6736,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 90,
+            "class_a": "unknown",
+            "block_b": 129,
+            "class_b": "unknown",
+            "omega": 0.673,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 90,
+            "class_a": "unknown",
+            "block_b": 213,
+            "class_b": "unknown",
+            "omega": 0.6678,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 22,
+            "class_a": "unknown",
+            "block_b": 129,
+            "class_b": "unknown",
+            "omega": 0.6649,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 58,
+            "class_a": "Linear Slider",
+            "block_b": 87,
+            "class_b": "Linear Slider",
+            "omega": 0.6622,
+            "patch_jaccard": 0.0809,
+            "image_corr": 0.2892,
+            "n_active_a": 6153,
+            "n_active_b": 48108
+          },
+          {
+            "block_a": 90,
+            "class_a": "unknown",
+            "block_b": 241,
+            "class_b": "unknown",
+            "omega": 0.6615,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 37
+          },
+          {
+            "block_a": 53,
+            "class_a": "unknown",
+            "block_b": 213,
+            "class_b": "unknown",
+            "omega": 0.6603,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          },
+          {
+            "block_a": 156,
+            "class_a": "unknown",
+            "block_b": 213,
+            "class_b": "unknown",
+            "omega": 0.6529,
+            "patch_jaccard": 0.0,
+            "image_corr": 0.0,
+            "n_active_a": 0,
+            "n_active_b": 0
+          }
+        ],
+        "merged_cluster_reassembly": [
+          {
+            "blocks": [
+              194,
+              247
+            ],
+            "member_classes": [
+              "Packed Linear (LRH)",
+              "unknown"
+            ],
+            "n_union_active": 1377,
+            "combined_span_rank": 6,
+            "top3_var_explained": 0.8448,
+            "merged_class": "Packed Linear (LRH)",
+            "d_ext": 2.74,
+            "geo_stretch": 1.304,
+            "stretch_z": 0.12,
+            "branch_ratio": 0.526,
+            "h1_l1": 0.137,
+            "h1_z": 0.04,
+            "axis_nongauss_z": 35.74
+          },
+          {
+            "blocks": [
+              205,
+              253
+            ],
+            "member_classes": [
+              "Packed Linear (LRH)",
+              "Packed Linear (LRH)"
+            ],
+            "n_union_active": 3481,
+            "combined_span_rank": 6,
+            "top3_var_explained": 0.8231,
+            "merged_class": "Packed Linear (LRH)",
+            "d_ext": 2.604,
+            "geo_stretch": 1.299,
+            "stretch_z": -0.2,
+            "branch_ratio": 0.408,
+            "h1_l1": 0.1122,
+            "h1_z": -1.03,
+            "axis_nongauss_z": 18.08
+          },
+          {
+            "blocks": [
+              113,
+              237
+            ],
+            "member_classes": [
+              "Packed Linear (LRH)",
+              "Packed Linear (LRH)"
+            ],
+            "n_union_active": 7178,
+            "combined_span_rank": 6,
+            "top3_var_explained": 0.8867,
+            "merged_class": "Packed Linear (LRH)",
+            "d_ext": 2.499,
+            "geo_stretch": 1.303,
+            "stretch_z": 0.29,
+            "branch_ratio": 0.338,
+            "h1_l1": 0.1299,
+            "h1_z": 1.01,
+            "axis_nongauss_z": 16.83
+          },
+          {
+            "blocks": [
+              123,
+              136
+            ],
+            "member_classes": [
+              "Packed Linear (LRH)",
+              "Packed Linear (LRH)"
+            ],
+            "n_union_active": 4863,
+            "combined_span_rank": 6,
+            "top3_var_explained": 0.9078,
+            "merged_class": "Packed Linear (LRH)",
+            "d_ext": 2.736,
+            "geo_stretch": 1.312,
+            "stretch_z": 0.4,
+            "branch_ratio": 0.427,
+            "h1_l1": 0.1322,
+            "h1_z": 0.7,
+            "axis_nongauss_z": 16.21
+          },
+          {
+            "blocks": [
+              67,
+              224
+            ],
+            "member_classes": [
+              "Packed Linear (LRH)",
+              "Branching / Starburst"
+            ],
+            "n_union_active": 2553,
+            "combined_span_rank": 6,
+            "top3_var_explained": 0.8676,
+            "merged_class": "Branching / Starburst",
+            "d_ext": 2.81,
+            "geo_stretch": 1.427,
+            "stretch_z": 5.49,
+            "branch_ratio": 0.464,
+            "h1_l1": 0.0879,
+            "h1_z": -2.46,
+            "axis_nongauss_z": 103.75
+          }
+        ]
+      }
+    }
+  },
+  "runtime_sec": 30.63
+}
