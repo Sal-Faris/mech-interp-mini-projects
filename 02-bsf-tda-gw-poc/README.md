@@ -7,7 +7,7 @@ A mechanistic interpretability research sprint investigating **nonlinear geometr
 3. **Weight-Level Opcodes & Coordinated Neuron Cliques:** Proves downstream Pre-LN-folded MLP weights (`18×–101×` random, `Z = 13–105`) and Attention QK matrices (`4.1×–9.6×` null, `Z = 12–34`) actively read curved manifolds via **Local Spotlights**, **Two-Tip U-Cuts**, **C-Cut Ramps**, **Geometric AND-Gates**, **QK Similarity Matchers**, and **Rotation Lookups**, organized into causally sufficient neuron cliques (`1.3%–5.2%` of MLP neurons recovering up to `R² = 0.921`).
 4. **Manifold-Aware Circuits, Chart Compilation & Residual Peeling:** Typed bidirectional charts (`src/chart_compiler.py`), tangent-space Jacobian circuits, **Geodesic vs. Euclidean EAP-IG**, and **Iterative Residual Peeling** with anti-ghost joint refinement and unpeeled causal guardrails.
 
-See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-block dependency graph & jump motivations, **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–23), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the full theoretical roadmap.
+See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-block dependency graph & jump motivations, **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–24), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the full theoretical roadmap.
 
 ---
 
@@ -39,7 +39,7 @@ See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-bl
 │   ├── calib_atlas.py        # Synthetic ground-truth manifold generator
 │   └── verify_system.py      # 6-check automated regression & math verification suite
 ├── experiments/
-│   ├── mechanisms/           # Sprint 2–6 core mechanism, universality, circuits & bootstrap probes
+│   ├── mechanisms/           # Sprint 2–7 core mechanism, universality, circuits, transcoder & gauge probes
 │   │   ├── opcode_audit.py             # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
 │   │   ├── opcode_zoo_population.py    # Full 768-block population weight-opcode census (DINOv2/CLIP/GPT-2)
 │   │   ├── dinov2_l8_l9_shock.py       # DINOv2 L8->L9 shock forensics (Darcet register-outlier catch)
@@ -48,6 +48,9 @@ See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-bl
 │   │   ├── other_side_and_multi_shape.py # Dual-shape neuron cuts & emergent L->L+1 complexity audit
 │   │   ├── global_manifold_circuits.py # Global SO(2) manifold circuits vs. shattered 1D SAE graphs
 │   │   ├── closed_loop_bootstrap.py    # Closed-loop geometric hole completion & sleeping neuron wake-up
+│   │   ├── coupled_layer_transcoder.py # Coupled L->L+1 3D Geometric Transcoder vs. 1D SAE Transcoder
+│   │   ├── population_erasure_and_autointerp.py # 50-block erasure benchmark & output trajectory auto-interp
+│   │   ├── sheet_gauge_resolution.py   # Rotational gauge breaking & Manifold-ICA on visual 2D sheets
 │   │   ├── ov_opcodes.py           # Pre-LN Attention OV opcodes & variance-preserving averaging
 │   │   ├── neuron_cliques.py       # Goodfire-style modularity cliques + necessity & sufficiency
 │   │   ├── geodesic_eap_ig.py      # Geodesic vs. Euclidean straight-chord EAP-IG faithfulness

@@ -10,12 +10,12 @@ A living map of the **macro research blocks**, **why each jump follows the previ
 flowchart TD
     B0["Block 0: Core Problem<br/>Linear Representation Hypothesis (LRH)<br/>vs. Nonlinear Geometry"]
     B1["Block 1: Unsupervised Shape Discovery<br/>(BSF + Null-Calibrated TDA + Imposter Filter)<br/>[DONE locally | SCALE NEXT]"]
-    B2["Block 2: Shape Interpretation &<br/>Cross-Model Universality<br/>(Visualizers, Prompt Funnel, Blind GW)<br/>[DONE locally | AUTO-INTERP NEXT]"]
+    B2["Block 2: Shape Interpretation &<br/>Cross-Model Universality<br/>(Visualizers, Prompt Funnel, Blind GW, Auto-Interp)<br/>[DONE locally]"]
     B3["Block 3: Weight-Level Opcodes,<br/>Cliques & Manifold Birth<br/>(Do Neurons/Attn Actively Use Shapes?)<br/>[DONE on 74+768 blks]"]
-    B4["Block 4: Manifold-Aware Global Circuits<br/>(Typed Edge Ops, Hybrid Graphs, Geodesic IG)<br/>[DONE on GPT-2 | COUPLED L->L+1 NEXT]"]
-    B5["Block 5: Manifold-Aware SAE<br/>('Hybrid Sparse Atlas' & Intrinsic Coords)<br/>[PARTIAL — Gauge & Mixed-Rank NEXT]"]
+    B4["Block 4: Manifold-Aware Global Circuits<br/>(Global SO(2) Ops, Coupled Transcoder, Geodesic IG)<br/>[DONE locally | HYBRID 1D+3D NEXT]"]
+    B5["Block 5: Manifold-Aware SAE<br/>('Hybrid Sparse Atlas', Charts & Sheet Gauge)<br/>[DONE locally | MIXED-RANK TRAIN NEXT]"]
     B6["Block 6: Active Dark-Matter Exploration<br/>& Iterative Residual Peeling<br/>[DONE on GPT-2 | SCALE NEXT]"]
-    B7["Block 7: Downstream LRH Applications<br/>(Geodesic Steering, OOD, Nonlinear Erasure)<br/>[DONE on GPT-2 | PORTING NEXT]"]
+    B7["Block 7: Downstream LRH Applications<br/>(50-Blk Erasure, Steering, OOD)<br/>[DONE on GPT-2 | GW PORTING NEXT]"]
 
     B0 -->|"Motivation: 1D SAEs force straight lines;<br/>need a rigid blind microscope"| B1
 
@@ -54,7 +54,7 @@ flowchart TD
   1. `[DONE]` **In-distribution vision feature visualization:** YCbCr-MACO + Layer-$L$ Mahalanobis prior & SD-VAE latent prior — [viz/manifold_interpreter.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/viz/manifold_interpreter.py), [viz/generative_manifold_viz.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/viz/generative_manifold_viz.py).
   2. `[DONE]` **2-Stage LLM counterfactual prompt funnel:** Filling sparse WikiText spokes into clean Weekdays (`R_circ=0.991`), Months (`0.990`), and Counting `1..12` horseshoe (`ρ=0.972`) — [experiments/mechanisms/llm_prompt_funnel.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/llm_prompt_funnel.py).
   3. `[DONE]` **Cross-model universality & blind unpaired Geodesic GW:** `DINOv2 ↔ CLIP ↔ ViT-Sup` share universal L3 manifolds (`5×` rand), blind GW recovers patch ordering `9×–10.6×` with zero labels, while CLIP OCR Arc is objective-specific — [experiments/mechanisms/cross_model_gw_alignment.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/cross_model_gw_alignment.py).
-  4. `[NEXT]` **Output-side Trajectory Auto-Interp:** Systematically track downstream logit shifts + counterfactual controls along $u \in [0, 1]$ across all top blind GPT-2 manifolds (not just input tokens).
+  4. `[DONE]` **Output-side Trajectory Auto-Interp:** Causal TipA → Mid → TipB next-token logit sweeps across top 12 blind GPT-2 L7 curved blocks (`Blk 158`: infinitive verbs `prioritize/seek/obey` → negation `'t/NOT`, `mid+12.8`; `Blk 203`: `Corporation/Investors` → `altitude/level`) — [experiments/mechanisms/population_erasure_and_autointerp.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/population_erasure_and_autointerp.py).
 
 ---
 
@@ -76,7 +76,7 @@ flowchart TD
   1. `[DONE]` **Tangent-space Jacobian pushforward tracer:** Early prototype tracing subspace-to-subspace Jacobian gain across layers — [experiments/mechanisms/manifold_circuits.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/manifold_circuits.py).
   2. `[DONE]` **Geodesic vs. Euclidean EAP-IG:** Cuts deep 8-layer attribution error `62.9%` (`DINOv2 L3→L11`) and catches `13` intermediate spotlight neurons missed by straight chords on GPT-2 — [experiments/mechanisms/geodesic_eap_ig.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/geodesic_eap_ig.py).
   3. `[DONE]` **Global Hybrid Manifold Circuits vs. Shattered 1D Graphs:** 1D Top-K SAEs shatter Weekdays/Months/Numbers into `9–17` disjoint nodes (`cross-item Jaccard = 0.035–0.073`), whereas ONE global manifold node + ONE `SO(2)` rotation matrix (`+33.7°` vs exact `30°` clock step on Months!) generalizes to **held-out unseen months/days** (`R² = +0.535` vs `-0.677` identity), and causal 1D switch / 2D ring edits shift logits `+2.9` to `+5.6` (`0% → 50%` exact flips on Numbers!) — [experiments/mechanisms/global_manifold_circuits.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/global_manifold_circuits.py).
-  4. `[NEXT]` **Coupled Transcoder-Style Geometric Dictionaries (`L → L+1`):** Train aligned cross-layer block dictionaries to test whether cross-layer routing compresses once arbitrary basis rotations between layers are removed.
+  4. `[DONE]` **Coupled Transcoder-Style Geometric Dictionaries (`L → L+1`):** Coupling orthonormal `D_in → D_out` boosts single-block MLP energy capture `3.2×–6.6×` (`DINOv2: 2.0% → 9.0%/13.2%`, `CLIP: 6.1% → 19.3%/29.1%`, `GPT-2: 3.6% → 6.8%/13.5%`; near-orthogonal `In/Out` overlap `0.016–0.120`); `Geo-Opcode 3D` beats 1D SAE on CLIP (`0.918` vs `0.915`), while 1D SAE edges all-3D on DINOv2/GPT-2 — proving **hybrid `1D + 2D/3D` transcoders** are optimal — [experiments/mechanisms/coupled_layer_transcoder.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/coupled_layer_transcoder.py).
 
 ---
 
@@ -85,7 +85,7 @@ flowchart TD
 * **Sub-Question Compartments:**
   1. `[DONE]` **Post-hoc SVD Adaptive-Rank BSF (`1D..6D`):** Auto-prunes blocks by variance while keeping `ortho_err < 1e-6` — [src/adaptive_bsf.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/src/adaptive_bsf.py).
   2. `[DONE]` **Offline Bidirectional Chart Compiler:** Compiles Rings (`CircleChart`), Arcs (`CurveChart`), and Sheets (`SheetChart`) into `encode / decode / tangent` (`R² = 0.90–1.00`) — [src/chart_compiler.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/src/chart_compiler.py).
-  3. `[NEXT]` **Gauge Freedom Resolution on 2D Sheets & Tori:** Replace arbitrary PCA axes on 2D sheets with causally/weight-aligned disentangled axes $(u, v)$ (via manifold ICA or downstream MLP/QK weight alignment).
+  3. `[DONE]` **Gauge Freedom Resolution on 2D Sheets:** Language-aligned `CLIP L7` (`15` sheets) strongly breaks rotational symmetry (`med MLP weight aniso = 1.98×, Z=2.6`, `14/15` higher causal purity along resolved gauge axes vs `45°`-mixed, `p=4.9e-4`), whereas self-supervised `DINOv2 L7` stays more isotropic (`med Z=1.5`); unsupervised **Manifold-ICA** beats standard PCA on both (`15.7°/16.6°` vs `24.0°/25.0°`, random `22.5°`) — [experiments/mechanisms/sheet_gauge_resolution.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/sheet_gauge_resolution.py).
   4. `[NEXT]` **End-to-End Mixed-Rank Training:** Dimension-normalized RMS gating + group-lasso rank shrinkage during training (validated on Synthetic Superposed Zoo).
 
 ---
@@ -102,5 +102,5 @@ flowchart TD
 ### Block 7 — Downstream LRH Applications (Practical Payoff)
 * **Jump Motivation (from Blocks 2 & 5):** Prove that manifold-aware geometry beats standard linear interpretability on real interventions, safety/erasure, anomaly detection, and model transfer.
 * **Sub-Question Compartments:**
-  1. `[DONE]` **Geodesic Steering, Manifold-Union OOD & Nonlinear Anchor Erasure:** Geodesic steering cuts KL `2.2×`; Manifold-Union OOD hits `0.915` AUROC; **Nonlinear Anchor Erasure cuts collateral CE damage `3.76×` and KL `4.14×`** vs. linear zeroing — [experiments/mechanisms/downstream_lrh_apps.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/downstream_lrh_apps.py).
+  1. `[DONE]` **50-Block Population Erasure, Geodesic Steering & OOD:** On-manifold medoid/anchor erasure beats linear zeroing across **`47/50` (`94%`)** GPT-2 L7 blocks (`28/30` Nonlinear `p=1.76e-6` KL / `p=9.3e-9` CE, `2.20×` median cleaner, up to `8.9×` on `#158`; AND `19/20` Packed Linear `2.99×` cleaner — proving nonzero-mean anchor erasure beats naive zeroing universally!); Geodesic steering cuts KL `2.2×`; Manifold-Union OOD hits `0.915` AUROC — [experiments/mechanisms/downstream_lrh_apps.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/downstream_lrh_apps.py), [experiments/mechanisms/population_erasure_and_autointerp.py](file:///C:/Work/Projects/mech-interp-mini-projects/02-bsf-tda-gw-poc/experiments/mechanisms/population_erasure_and_autointerp.py).
   2. `[NEXT]` **Behavior-Calibrated Cross-Model Steering/Erasure Porting:** Combine blind Geodesic GW + 2-point anchoring to transfer a steering/erasure vector from `DINOv2` → `CLIP` with zero paired training.

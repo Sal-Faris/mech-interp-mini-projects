@@ -1,0 +1,1286 @@
+{
+  "part_a_summary": {
+    "n_nonlinear": 30,
+    "n_packed_linear": 20,
+    "nl_anchor_kl_wins": 28,
+    "nl_anchor_ce_wins": 28,
+    "lin_anchor_kl_wins": 19,
+    "nl_med_linear_kl": 0.1352,
+    "nl_med_anchor_kl": 0.0616,
+    "nl_med_kl_advantage_x": 2.2,
+    "nl_med_linear_dce": 0.1745,
+    "nl_med_anchor_dce": 0.081,
+    "lin_med_kl_advantage_x": 2.989,
+    "p_nl_anchor_beats_zero_kl": 1.7574815406371137e-06,
+    "p_nl_anchor_beats_zero_ce": 9.313225746154785e-09,
+    "p_nl_advantage_gt_linear": 0.9634468947015122
+  },
+  "part_a_all_blocks": [
+    {
+      "block_id": 32,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 176,
+      "origin_dist_z": 1.063,
+      "linear_zero_dce": 0.1912,
+      "anchor_erasure_dce": 0.0944,
+      "linear_zero_kl": 0.1254,
+      "anchor_erasure_kl": 0.0701,
+      "kl_advantage_x": 1.788,
+      "ce_advantage_x": 2.026,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 36,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 228,
+      "origin_dist_z": 1.868,
+      "linear_zero_dce": 0.4273,
+      "anchor_erasure_dce": 0.1275,
+      "linear_zero_kl": 0.2384,
+      "anchor_erasure_kl": 0.089,
+      "kl_advantage_x": 2.677,
+      "ce_advantage_x": 3.352,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 41,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 94,
+      "origin_dist_z": 0.431,
+      "linear_zero_dce": 0.3659,
+      "anchor_erasure_dce": 0.2067,
+      "linear_zero_kl": 0.3428,
+      "anchor_erasure_kl": 0.1824,
+      "kl_advantage_x": 1.879,
+      "ce_advantage_x": 1.77,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 48,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 53,
+      "origin_dist_z": 0.906,
+      "linear_zero_dce": 0.1376,
+      "anchor_erasure_dce": 0.078,
+      "linear_zero_kl": 0.1126,
+      "anchor_erasure_kl": 0.0509,
+      "kl_advantage_x": 2.211,
+      "ce_advantage_x": 1.764,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 63,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 94,
+      "origin_dist_z": 0.447,
+      "linear_zero_dce": 0.3005,
+      "anchor_erasure_dce": 0.243,
+      "linear_zero_kl": 0.565,
+      "anchor_erasure_kl": 0.3283,
+      "kl_advantage_x": 1.721,
+      "ce_advantage_x": 1.237,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 71,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 132,
+      "origin_dist_z": 1.1,
+      "linear_zero_dce": 0.0761,
+      "anchor_erasure_dce": 0.0402,
+      "linear_zero_kl": 0.0744,
+      "anchor_erasure_kl": 0.0265,
+      "kl_advantage_x": 2.81,
+      "ce_advantage_x": 1.894,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 73,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 74,
+      "origin_dist_z": 0.843,
+      "linear_zero_dce": 0.109,
+      "anchor_erasure_dce": 0.0149,
+      "linear_zero_kl": 0.1251,
+      "anchor_erasure_kl": 0.049,
+      "kl_advantage_x": 2.555,
+      "ce_advantage_x": 7.307,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 88,
+      "group": "Nonlinear",
+      "geometry_class": "Helix / 3D Curve",
+      "n_active": 86,
+      "origin_dist_z": 1.04,
+      "linear_zero_dce": 0.1635,
+      "anchor_erasure_dce": 0.1462,
+      "linear_zero_kl": 0.1357,
+      "anchor_erasure_kl": 0.1145,
+      "kl_advantage_x": 1.184,
+      "ce_advantage_x": 1.118,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 92,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 101,
+      "origin_dist_z": 0.954,
+      "linear_zero_dce": 0.2301,
+      "anchor_erasure_dce": 0.076,
+      "linear_zero_kl": 0.2683,
+      "anchor_erasure_kl": 0.0923,
+      "kl_advantage_x": 2.905,
+      "ce_advantage_x": 3.026,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 98,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 84,
+      "origin_dist_z": 1.178,
+      "linear_zero_dce": 0.1766,
+      "anchor_erasure_dce": 0.1162,
+      "linear_zero_kl": 0.146,
+      "anchor_erasure_kl": 0.0505,
+      "kl_advantage_x": 2.892,
+      "ce_advantage_x": 1.519,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 101,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 139,
+      "origin_dist_z": 0.842,
+      "linear_zero_dce": 0.1343,
+      "anchor_erasure_dce": 0.0746,
+      "linear_zero_kl": 0.0854,
+      "anchor_erasure_kl": 0.0485,
+      "kl_advantage_x": 1.761,
+      "ce_advantage_x": 1.799,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 118,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 90,
+      "origin_dist_z": 1.283,
+      "linear_zero_dce": 0.1369,
+      "anchor_erasure_dce": 0.1288,
+      "linear_zero_kl": 0.1105,
+      "anchor_erasure_kl": 0.059,
+      "kl_advantage_x": 1.873,
+      "ce_advantage_x": 1.063,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 125,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 95,
+      "origin_dist_z": 0.91,
+      "linear_zero_dce": 0.3525,
+      "anchor_erasure_dce": 0.1875,
+      "linear_zero_kl": 0.1803,
+      "anchor_erasure_kl": 0.1138,
+      "kl_advantage_x": 1.584,
+      "ce_advantage_x": 1.88,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 133,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 47,
+      "origin_dist_z": 0.539,
+      "linear_zero_dce": 0.1815,
+      "anchor_erasure_dce": 0.1935,
+      "linear_zero_kl": 0.1345,
+      "anchor_erasure_kl": 0.1437,
+      "kl_advantage_x": 0.936,
+      "ce_advantage_x": 0.938,
+      "anchor_wins_kl": false,
+      "anchor_wins_ce": false
+    },
+    {
+      "block_id": 137,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 158,
+      "origin_dist_z": 1.301,
+      "linear_zero_dce": 0.1768,
+      "anchor_erasure_dce": 0.0664,
+      "linear_zero_kl": 0.1348,
+      "anchor_erasure_kl": 0.0418,
+      "kl_advantage_x": 3.225,
+      "ce_advantage_x": 2.663,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 138,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 98,
+      "origin_dist_z": 0.443,
+      "linear_zero_dce": 0.1334,
+      "anchor_erasure_dce": 0.1163,
+      "linear_zero_kl": 0.1175,
+      "anchor_erasure_kl": 0.1175,
+      "kl_advantage_x": 1.0,
+      "ce_advantage_x": 1.147,
+      "anchor_wins_kl": false,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 158,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 209,
+      "origin_dist_z": 0.735,
+      "linear_zero_dce": 0.9167,
+      "anchor_erasure_dce": 0.1039,
+      "linear_zero_kl": 0.9519,
+      "anchor_erasure_kl": 0.1066,
+      "kl_advantage_x": 8.931,
+      "ce_advantage_x": 8.82,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 172,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 59,
+      "origin_dist_z": 0.582,
+      "linear_zero_dce": 0.0612,
+      "anchor_erasure_dce": 0.047,
+      "linear_zero_kl": 0.051,
+      "anchor_erasure_kl": 0.0452,
+      "kl_advantage_x": 1.129,
+      "ce_advantage_x": 1.303,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 187,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 79,
+      "origin_dist_z": 0.813,
+      "linear_zero_dce": -0.0186,
+      "anchor_erasure_dce": -0.0068,
+      "linear_zero_kl": 0.0593,
+      "anchor_erasure_kl": 0.0271,
+      "kl_advantage_x": 2.188,
+      "ce_advantage_x": 2.188,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": false
+    },
+    {
+      "block_id": 188,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 89,
+      "origin_dist_z": 1.36,
+      "linear_zero_dce": 0.1299,
+      "anchor_erasure_dce": 0.0841,
+      "linear_zero_kl": 0.0881,
+      "anchor_erasure_kl": 0.0321,
+      "kl_advantage_x": 2.743,
+      "ce_advantage_x": 1.544,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 190,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 125,
+      "origin_dist_z": 1.273,
+      "linear_zero_dce": 0.2402,
+      "anchor_erasure_dce": 0.2064,
+      "linear_zero_kl": 0.2192,
+      "anchor_erasure_kl": 0.1487,
+      "kl_advantage_x": 1.474,
+      "ce_advantage_x": 1.164,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 194,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 111,
+      "origin_dist_z": 0.746,
+      "linear_zero_dce": 0.1142,
+      "anchor_erasure_dce": 0.0516,
+      "linear_zero_kl": 0.1257,
+      "anchor_erasure_kl": 0.0507,
+      "kl_advantage_x": 2.477,
+      "ce_advantage_x": 2.215,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 203,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 69,
+      "origin_dist_z": 1.007,
+      "linear_zero_dce": 0.3672,
+      "anchor_erasure_dce": 0.1983,
+      "linear_zero_kl": 0.3238,
+      "anchor_erasure_kl": 0.2145,
+      "kl_advantage_x": 1.51,
+      "ce_advantage_x": 1.852,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 212,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 250,
+      "origin_dist_z": 1.231,
+      "linear_zero_dce": 0.1999,
+      "anchor_erasure_dce": 0.0264,
+      "linear_zero_kl": 0.1368,
+      "anchor_erasure_kl": 0.0329,
+      "kl_advantage_x": 4.161,
+      "ce_advantage_x": 7.576,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 217,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 79,
+      "origin_dist_z": 0.973,
+      "linear_zero_dce": 0.1098,
+      "anchor_erasure_dce": 0.0746,
+      "linear_zero_kl": 0.0908,
+      "anchor_erasure_kl": 0.0474,
+      "kl_advantage_x": 1.917,
+      "ce_advantage_x": 1.473,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 229,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 64,
+      "origin_dist_z": 0.185,
+      "linear_zero_dce": 0.0774,
+      "anchor_erasure_dce": 0.0633,
+      "linear_zero_kl": 0.0679,
+      "anchor_erasure_kl": 0.067,
+      "kl_advantage_x": 1.013,
+      "ce_advantage_x": 1.223,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 235,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 103,
+      "origin_dist_z": 0.901,
+      "linear_zero_dce": 0.1724,
+      "anchor_erasure_dce": 0.0585,
+      "linear_zero_kl": 0.223,
+      "anchor_erasure_kl": 0.0525,
+      "kl_advantage_x": 4.246,
+      "ce_advantage_x": 2.948,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 240,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 98,
+      "origin_dist_z": 0.799,
+      "linear_zero_dce": 0.1707,
+      "anchor_erasure_dce": 0.0501,
+      "linear_zero_kl": 0.2637,
+      "anchor_erasure_kl": 0.1103,
+      "kl_advantage_x": 2.391,
+      "ce_advantage_x": 3.404,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 254,
+      "group": "Nonlinear",
+      "geometry_class": "2D Sheet / Disk",
+      "n_active": 125,
+      "origin_dist_z": 1.955,
+      "linear_zero_dce": 0.3125,
+      "anchor_erasure_dce": 0.0718,
+      "linear_zero_kl": 0.2184,
+      "anchor_erasure_kl": 0.0641,
+      "kl_advantage_x": 3.405,
+      "ce_advantage_x": 4.353,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 255,
+      "group": "Nonlinear",
+      "geometry_class": "Curved Arc",
+      "n_active": 96,
+      "origin_dist_z": 1.09,
+      "linear_zero_dce": 0.2175,
+      "anchor_erasure_dce": 0.0857,
+      "linear_zero_kl": 0.1798,
+      "anchor_erasure_kl": 0.0561,
+      "kl_advantage_x": 3.204,
+      "ce_advantage_x": 2.539,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 20,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 205,
+      "origin_dist_z": 1.455,
+      "linear_zero_dce": 0.4976,
+      "anchor_erasure_dce": 0.0672,
+      "linear_zero_kl": 0.5375,
+      "anchor_erasure_kl": 0.0615,
+      "kl_advantage_x": 8.736,
+      "ce_advantage_x": 7.408,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 22,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 95,
+      "origin_dist_z": 0.835,
+      "linear_zero_dce": 0.0942,
+      "anchor_erasure_dce": 0.0461,
+      "linear_zero_kl": 0.19,
+      "anchor_erasure_kl": 0.1083,
+      "kl_advantage_x": 1.754,
+      "ce_advantage_x": 2.044,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 24,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 92,
+      "origin_dist_z": 1.087,
+      "linear_zero_dce": 0.1047,
+      "anchor_erasure_dce": 0.0647,
+      "linear_zero_kl": 0.0845,
+      "anchor_erasure_kl": 0.0379,
+      "kl_advantage_x": 2.227,
+      "ce_advantage_x": 1.617,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 30,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 127,
+      "origin_dist_z": 1.463,
+      "linear_zero_dce": 0.2485,
+      "anchor_erasure_dce": 0.0326,
+      "linear_zero_kl": 0.2523,
+      "anchor_erasure_kl": 0.0331,
+      "kl_advantage_x": 7.615,
+      "ce_advantage_x": 7.623,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 45,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 111,
+      "origin_dist_z": 1.136,
+      "linear_zero_dce": 0.2707,
+      "anchor_erasure_dce": 0.0927,
+      "linear_zero_kl": 0.2352,
+      "anchor_erasure_kl": 0.0538,
+      "kl_advantage_x": 4.374,
+      "ce_advantage_x": 2.919,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 100,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 136,
+      "origin_dist_z": 2.045,
+      "linear_zero_dce": 0.2488,
+      "anchor_erasure_dce": 0.0598,
+      "linear_zero_kl": 0.1229,
+      "anchor_erasure_kl": 0.0277,
+      "kl_advantage_x": 4.438,
+      "ce_advantage_x": 4.16,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 102,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 108,
+      "origin_dist_z": 0.885,
+      "linear_zero_dce": 0.1722,
+      "anchor_erasure_dce": 0.0249,
+      "linear_zero_kl": 0.2219,
+      "anchor_erasure_kl": 0.0726,
+      "kl_advantage_x": 3.056,
+      "ce_advantage_x": 6.923,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 113,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 86,
+      "origin_dist_z": 0.421,
+      "linear_zero_dce": 0.0757,
+      "anchor_erasure_dce": 0.0716,
+      "linear_zero_kl": 0.2019,
+      "anchor_erasure_kl": 0.1608,
+      "kl_advantage_x": 1.256,
+      "ce_advantage_x": 1.058,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 124,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 78,
+      "origin_dist_z": 1.034,
+      "linear_zero_dce": 0.2525,
+      "anchor_erasure_dce": 0.0808,
+      "linear_zero_kl": 0.2275,
+      "anchor_erasure_kl": 0.0605,
+      "kl_advantage_x": 3.759,
+      "ce_advantage_x": 3.125,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 126,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 161,
+      "origin_dist_z": 2.268,
+      "linear_zero_dce": 0.2645,
+      "anchor_erasure_dce": 0.05,
+      "linear_zero_kl": 0.3371,
+      "anchor_erasure_kl": 0.0427,
+      "kl_advantage_x": 7.895,
+      "ce_advantage_x": 5.285,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 145,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 59,
+      "origin_dist_z": 0.028,
+      "linear_zero_dce": 0.0084,
+      "anchor_erasure_dce": 0.0086,
+      "linear_zero_kl": 0.0905,
+      "anchor_erasure_kl": 0.0912,
+      "kl_advantage_x": 0.993,
+      "ce_advantage_x": 0.974,
+      "anchor_wins_kl": false,
+      "anchor_wins_ce": false
+    },
+    {
+      "block_id": 159,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 128,
+      "origin_dist_z": 0.866,
+      "linear_zero_dce": 0.2078,
+      "anchor_erasure_dce": 0.1115,
+      "linear_zero_kl": 0.1735,
+      "anchor_erasure_kl": 0.0666,
+      "kl_advantage_x": 2.605,
+      "ce_advantage_x": 1.864,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 166,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 213,
+      "origin_dist_z": 0.659,
+      "linear_zero_dce": 0.0774,
+      "anchor_erasure_dce": 0.0164,
+      "linear_zero_kl": 0.1195,
+      "anchor_erasure_kl": 0.1026,
+      "kl_advantage_x": 1.165,
+      "ce_advantage_x": 4.71,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 168,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 96,
+      "origin_dist_z": 1.061,
+      "linear_zero_dce": 0.1202,
+      "anchor_erasure_dce": 0.064,
+      "linear_zero_kl": 0.1315,
+      "anchor_erasure_kl": 0.045,
+      "kl_advantage_x": 2.922,
+      "ce_advantage_x": 1.879,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 169,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 81,
+      "origin_dist_z": 0.964,
+      "linear_zero_dce": 0.1474,
+      "anchor_erasure_dce": 0.0497,
+      "linear_zero_kl": 0.1072,
+      "anchor_erasure_kl": 0.056,
+      "kl_advantage_x": 1.916,
+      "ce_advantage_x": 2.967,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 182,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 208,
+      "origin_dist_z": 0.99,
+      "linear_zero_dce": 0.6315,
+      "anchor_erasure_dce": 0.0778,
+      "linear_zero_kl": 0.6279,
+      "anchor_erasure_kl": 0.1016,
+      "kl_advantage_x": 6.182,
+      "ce_advantage_x": 8.118,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 195,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 90,
+      "origin_dist_z": 0.889,
+      "linear_zero_dce": 0.1504,
+      "anchor_erasure_dce": 0.0383,
+      "linear_zero_kl": 0.1099,
+      "anchor_erasure_kl": 0.0594,
+      "kl_advantage_x": 1.852,
+      "ce_advantage_x": 3.927,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 197,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 122,
+      "origin_dist_z": 1.792,
+      "linear_zero_dce": -0.0379,
+      "anchor_erasure_dce": -0.1797,
+      "linear_zero_kl": 0.8899,
+      "anchor_erasure_kl": 0.15,
+      "kl_advantage_x": 5.932,
+      "ce_advantage_x": 5.932,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 213,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 268,
+      "origin_dist_z": 0.954,
+      "linear_zero_dce": 0.4248,
+      "anchor_erasure_dce": 0.1333,
+      "linear_zero_kl": 0.3862,
+      "anchor_erasure_kl": 0.0888,
+      "kl_advantage_x": 4.348,
+      "ce_advantage_x": 3.186,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    },
+    {
+      "block_id": 234,
+      "group": "Packed Linear",
+      "geometry_class": "Packed Linear (LRH)",
+      "n_active": 66,
+      "origin_dist_z": 0.806,
+      "linear_zero_dce": 0.9795,
+      "anchor_erasure_dce": 0.7873,
+      "linear_zero_kl": 1.0006,
+      "anchor_erasure_kl": 0.8044,
+      "kl_advantage_x": 1.244,
+      "ce_advantage_x": 1.244,
+      "anchor_wins_kl": true,
+      "anchor_wins_ce": true
+    }
+  ],
+  "part_b_output_autointerp": [
+    {
+      "block_id": 88,
+      "geometry_class": "Helix / 3D Curve",
+      "stretch_z": 69.98,
+      "kl_advantage_x": 1.184,
+      "input_tip_a": [
+        "au",
+        "h",
+        "add",
+        "ard"
+      ],
+      "input_mid": [
+        "<|endoftext|>",
+        "roph",
+        "ach",
+        "up"
+      ],
+      "input_tip_b": [
+        "be",
+        "been",
+        "being",
+        "have"
+      ],
+      "causal_output_tip_a": [
+        "itent",
+        "sylvania",
+        "ongyang",
+        "ciation"
+      ],
+      "causal_output_mid": [
+        "Sabha",
+        "srfAttach",
+        "not",
+        "still"
+      ],
+      "causal_output_tip_b": [
+        "fitting",
+        "held",
+        "avoided",
+        "counted"
+      ],
+      "mid_specific_logit_boost": -1.425,
+      "tip_to_tip_logit_rms": 4.805
+    },
+    {
+      "block_id": 158,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 27.85,
+      "kl_advantage_x": 8.931,
+      "input_tip_a": [
+        "to"
+      ],
+      "input_mid": [
+        "to",
+        "the",
+        "for",
+        "from"
+      ],
+      "input_tip_b": [
+        "may",
+        "can",
+        "might",
+        "also"
+      ],
+      "causal_output_tip_a": [
+        "prioritize",
+        "seek",
+        "obey",
+        "realize"
+      ],
+      "causal_output_mid": [
+        "soDeliveryDate",
+        "adolesc",
+        "breeding",
+        "Palest"
+      ],
+      "causal_output_tip_b": [
+        "'t",
+        "feas",
+        "NOT",
+        "adian"
+      ],
+      "mid_specific_logit_boost": 12.793,
+      "tip_to_tip_logit_rms": 21.987
+    },
+    {
+      "block_id": 190,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 26.51,
+      "kl_advantage_x": 1.474,
+      "input_tip_a": [
+        "begun",
+        "opened",
+        "began",
+        "start"
+      ],
+      "input_mid": [
+        "294",
+        "231",
+        "million",
+        "100"
+      ],
+      "input_tip_b": [
+        "amphib",
+        "opher",
+        "birds",
+        "fishes"
+      ],
+      "causal_output_tip_a": [
+        "anew",
+        "raining",
+        "airing",
+        "ional"
+      ],
+      "causal_output_mid": [
+        "isite",
+        "\u4ee3",
+        "ister",
+        "lain"
+      ],
+      "causal_output_tip_b": [
+        "carc",
+        "dogs",
+        "cub",
+        "paws"
+      ],
+      "mid_specific_logit_boost": 0.759,
+      "tip_to_tip_logit_rms": 6.459
+    },
+    {
+      "block_id": 203,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 21.76,
+      "kl_advantage_x": 1.51,
+      "input_tip_a": [
+        "Apple",
+        "Nations",
+        "Ford",
+        "CNN"
+      ],
+      "input_mid": [
+        "this",
+        "time",
+        "This",
+        "was"
+      ],
+      "input_tip_b": [
+        "high",
+        "upper",
+        "highest",
+        "highly"
+      ],
+      "causal_output_tip_a": [
+        "Corporation",
+        "Investors",
+        "Studios",
+        "Pictures"
+      ],
+      "causal_output_mid": [
+        "thens",
+        "ajor",
+        "adoes",
+        "pler"
+      ],
+      "causal_output_tip_b": [
+        "altitude",
+        "level",
+        "tide",
+        "temperature"
+      ],
+      "mid_specific_logit_boost": 2.735,
+      "tip_to_tip_logit_rms": 0.977
+    },
+    {
+      "block_id": 118,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 20.17,
+      "kl_advantage_x": 1.873,
+      "input_tip_a": [
+        "Africa",
+        "Pacific",
+        "Ocean",
+        "ipel"
+      ],
+      "input_mid": [
+        "<|endoftext|>",
+        "he"
+      ],
+      "input_tip_b": [
+        ",",
+        ")",
+        "(",
+        "\u2013"
+      ],
+      "causal_output_tip_a": [
+        "Basin",
+        "hurricanes",
+        "Warfare",
+        "Railroad"
+      ],
+      "causal_output_mid": [
+        "assed",
+        "outed",
+        "uable",
+        "porary"
+      ],
+      "causal_output_tip_b": [
+        "alike",
+        "chers",
+        "chery",
+        "respectively"
+      ],
+      "mid_specific_logit_boost": -7.869,
+      "tip_to_tip_logit_rms": 2.876
+    },
+    {
+      "block_id": 71,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 18.84,
+      "kl_advantage_x": 2.81,
+      "input_tip_a": [
+        "ling",
+        "coaching",
+        "breeding",
+        "Hunting"
+      ],
+      "input_mid": [
+        "clearing",
+        "being",
+        "weakening",
+        "directing"
+      ],
+      "input_tip_b": [
+        "The",
+        "In",
+        "Other",
+        "After"
+      ],
+      "causal_output_tip_a": [
+        "rods",
+        "poles",
+        "spree",
+        "fellows"
+      ],
+      "causal_output_mid": [
+        "anwhile",
+        "IOR",
+        "however",
+        "theless"
+      ],
+      "causal_output_tip_b": [
+        "\u0002",
+        "\ufffd",
+        "'\\x1e'",
+        "RandomRedditor"
+      ],
+      "mid_specific_logit_boost": -2.053,
+      "tip_to_tip_logit_rms": 7.092
+    },
+    {
+      "block_id": 63,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 18.34,
+      "kl_advantage_x": 1.721,
+      "input_tip_a": [
+        "eg",
+        "orp",
+        "abil",
+        "uh"
+      ],
+      "input_mid": [
+        "\"",
+        "(",
+        "\u2013",
+        "@"
+      ],
+      "input_tip_b": [
+        "-"
+      ],
+      "causal_output_tip_a": [
+        "Alban",
+        "Loll",
+        "Carbuncle",
+        "Giles"
+      ],
+      "causal_output_mid": [
+        "=-=-=-=-",
+        "\u05bc",
+        "oun",
+        "ategory"
+      ],
+      "causal_output_tip_b": [
+        "existent",
+        "establishment",
+        "tip",
+        "mining"
+      ],
+      "mid_specific_logit_boost": -3.487,
+      "tip_to_tip_logit_rms": 3.27
+    },
+    {
+      "block_id": 172,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 18.21,
+      "kl_advantage_x": 1.129,
+      "input_tip_a": [
+        "between"
+      ],
+      "input_mid": [
+        "by",
+        "of",
+        "endorsement",
+        "winning"
+      ],
+      "input_tip_b": [
+        "half",
+        "five",
+        "eighteen",
+        "tet"
+      ],
+      "causal_output_tip_a": [
+        "sexes",
+        "genders",
+        "extremes",
+        "combatants"
+      ],
+      "causal_output_mid": [
+        "itsch",
+        "Caption",
+        "given",
+        "obal"
+      ],
+      "causal_output_tip_b": [
+        "eenth",
+        "enium",
+        "teasp",
+        "ieth"
+      ],
+      "mid_specific_logit_boost": -1.494,
+      "tip_to_tip_logit_rms": 1.091
+    },
+    {
+      "block_id": 36,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 17.1,
+      "kl_advantage_x": 2.677,
+      "input_tip_a": [
+        "The",
+        "the",
+        "The",
+        "A"
+      ],
+      "input_mid": [
+        ".",
+        "@",
+        "An",
+        ","
+      ],
+      "input_tip_b": [
+        "ND",
+        "MT",
+        "US",
+        "JP"
+      ],
+      "causal_output_tip_a": [
+        "resemblance",
+        "irony",
+        "oret",
+        "discrepancy"
+      ],
+      "causal_output_mid": [
+        "diminishing",
+        "otherwise",
+        "ously",
+        "similarly"
+      ],
+      "causal_output_tip_b": [
+        "HO",
+        "BO",
+        "FR",
+        "PS"
+      ],
+      "mid_specific_logit_boost": -6.324,
+      "tip_to_tip_logit_rms": 5.393
+    },
+    {
+      "block_id": 188,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 13.1,
+      "kl_advantage_x": 2.743,
+      "input_tip_a": [
+        "seen",
+        "see",
+        "sees"
+      ],
+      "input_mid": [
+        "eye",
+        "looks",
+        "observers",
+        "of"
+      ],
+      "input_tip_b": [
+        "because",
+        "from",
+        "of",
+        "by"
+      ],
+      "causal_output_tip_a": [
+        "dust",
+        "firsthand",
+        "flashes",
+        "adow"
+      ],
+      "causal_output_mid": [
+        "quer",
+        "bats",
+        "cember",
+        "aroo"
+      ],
+      "causal_output_tip_b": [
+        "inexper",
+        "misunderstanding",
+        "circumstance",
+        "disagreements"
+      ],
+      "mid_specific_logit_boost": -1.904,
+      "tip_to_tip_logit_rms": 3.499
+    },
+    {
+      "block_id": 41,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 12.19,
+      "kl_advantage_x": 1.879,
+      "input_tip_a": [
+        "th",
+        "st"
+      ],
+      "input_mid": [
+        "first",
+        "third",
+        "final",
+        "second"
+      ],
+      "input_tip_b": [
+        "deemed",
+        "learned",
+        "felt",
+        "seen"
+      ],
+      "causal_output_tip_a": [
+        "Amendment",
+        "Century",
+        "Annual",
+        "Floor"
+      ],
+      "causal_output_mid": [
+        "hoop",
+        "tier",
+        "buildup",
+        "wave"
+      ],
+      "causal_output_tip_b": [
+        "ering",
+        "ered",
+        "loopholes",
+        "marks"
+      ],
+      "mid_specific_logit_boost": -4.309,
+      "tip_to_tip_logit_rms": 1.868
+    },
+    {
+      "block_id": 212,
+      "geometry_class": "Curved Arc",
+      "stretch_z": 9.86,
+      "kl_advantage_x": 4.161,
+      "input_tip_a": [
+        "as",
+        "to",
+        "considered",
+        "deemed"
+      ],
+      "input_mid": [
+        "that",
+        "had",
+        "the",
+        "was"
+      ],
+      "input_tip_b": [
+        "killed",
+        "corpse",
+        "funeral",
+        "died"
+      ],
+      "causal_output_tip_a": [
+        "favoring",
+        "Excellent",
+        "having",
+        "possessing"
+      ],
+      "causal_output_mid": [
+        "\u30ae",
+        "tits",
+        "Discuss",
+        "renegoti"
+      ],
+      "causal_output_tip_b": [
+        "bed",
+        "adder",
+        "uary",
+        "locked"
+      ],
+      "mid_specific_logit_boost": -2.1,
+      "tip_to_tip_logit_rms": 12.024
+    }
+  ]
+}
