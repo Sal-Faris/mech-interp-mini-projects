@@ -7,7 +7,7 @@ A mechanistic interpretability research sprint investigating **nonlinear geometr
 3. **Weight-Level Opcodes & Coordinated Neuron Cliques:** Proves downstream Pre-LN-folded MLP weights (`18×–101×` random, `Z = 13–105`) and Attention QK matrices (`4.1×–9.6×` null, `Z = 12–34`) actively read curved manifolds via **Local Spotlights**, **Two-Tip U-Cuts**, **C-Cut Ramps**, **Geometric AND-Gates**, **QK Similarity Matchers**, and **Rotation Lookups**, organized into causally sufficient neuron cliques (`1.3%–5.2%` of MLP neurons recovering up to `R² = 0.921`).
 4. **Manifold-Aware Circuits, Chart Compilation & Residual Peeling:** Typed bidirectional charts (`src/chart_compiler.py`), tangent-space Jacobian circuits, **Geodesic vs. Euclidean EAP-IG**, and **Iterative Residual Peeling** with anti-ghost joint refinement and unpeeled causal guardrails.
 
-See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-block dependency graph & jump motivations, **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–25), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the full theoretical roadmap.
+See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-block dependency graph & jump motivations, **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the Sprints 1–9 capstone synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–26), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the full theoretical roadmap.
 
 ---
 
@@ -19,7 +19,7 @@ See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-bl
 ├── run_llm_atlas.py          # Fixed-rank (3D) Blind Language Geometric Atlas CLI
 ├── run_unified_atlas.py      # Master v3 CLI: Overcomplete + Adaptive 1D..6D + H_2 + Imposter + --strip-registers
 ├── README.md                 # Executive overview & quickstart
-├── notes.md                  # Full chronological lab notebook (Sections 1–25)
+├── notes.md                  # Full chronological lab notebook (Sections 1–26)
 ├── requirements.txt          # Python dependencies
 ├── docs/
 │   ├── RESEARCH_GRAPH.md     # Living macro-block dependency graph, motivations & sub-questions
@@ -62,10 +62,11 @@ See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-bl
 │   │   ├── llm_prompt_funnel.py    # 2-Stage LLM counterfactual prompt funnel (cycles, horseshoe, Blk 158)
 │   │   ├── downstream_lrh_apps.py  # Geodesic steering, manifold-union OOD AUROC, & nonlinear erasure
 │   │   └── manifold_circuits.py    # Tangent-space pushforward Jacobian circuit tracer
-│   ├── audits/               # Causal, semantic, & methodological hardening audits
+│   ├── audits/               # Causal, semantic, multi-seed, & methodological hardening audits
 │   │   ├── causal_isonorm_audit.py
 │   │   ├── fastica_lrh_audit.py
 │   │   ├── imposter_audit.py
+│   │   ├── multiseed_stability_audit.py # 3-seed BSF stability, principal-axis lock & spare-axis split audit
 │   │   ├── negative_controls.py
 │   │   ├── rescore_and_audit.py
 │   │   └── split_audit.py

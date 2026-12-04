@@ -19,7 +19,7 @@ Requires `diffusers` (`pip install diffusers accelerate` — pre-configured in
 `colab_stage3.ipynb` for fast L4/A100 execution).
 
 Usage:
-    python src/generative_manifold_viz.py \\
+    python -m viz.generative_manifold_viz \\
         --model dinov2 --layer 11 --block 6 \\
         --ckpt outputs/unified_dinov2_v3_coco_g512_r6/checkpoints/adaptive_bsf_dinov2_l11_g512_r6.pt \\
         --dataset folder:/content/data/val2017 --n-images 5000 --geom "Flat 2D Sheet / Disk"
