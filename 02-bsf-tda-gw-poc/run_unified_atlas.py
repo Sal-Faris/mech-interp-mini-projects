@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import math
 import time
 from pathlib import Path
 from typing import Any, Dict, List
@@ -210,6 +211,8 @@ def run_unified_atlas(args: argparse.Namespace) -> None:
                 "n_fps": args.n_fps,
                 "n_null": args.n_null,
                 "max_samples": args.max_samples,
+                "strip_registers": bool(args.strip_registers),
+                "max_norm_ratio": float(args.max_norm_ratio),
             },
             "layers": {},
         }
@@ -252,17 +255,57 @@ def run_unified_atlas(args: argparse.Namespace) -> None:
 
         tL = time.time()
         print(f"\n--- {args.model.upper()} Layer {L}: DynamicAdaptiveBSF(G={args.n_groups}, b_max={args.max_rank}, k={args.l0}) ---", flush=True)
-        arr = np.load(bundles[L]["norm_path"])
-        flat = arr.reshape(-1, arr.shape[-1])
+        arr = np.load(bundles[L]["norm_path"]).astype(np.float32)
+        reg_meta = {"stripped": False, "n_stripped": 0, "pct_stripped": 0.0, "p99_over_median": 1.0}
+        if args.modality == "vision" and args.strip_registers:
+            raw = arr * np.float32(bundles[L]["global_rms"]) + bundles[L]["mu_pos"][None, :, :]
+            raw_flat = raw.reshape(-1, raw.shape[-1])
+            norms = np.linalg.norm(raw_flat, axis=-1)
+            med_norm = float(np.median(norms))
+            p99_ratio = float(np.percentile(norms, 99) / max(med_norm, 1e-8))
+            keep_mask = norms <= (args.max_norm_ratio * med_norm)
+            n_stripped = int((~keep_mask).sum())
+            pct_stripped = 100.0 * n_stripped / max(1, len(norms))
+            keep_2d = keep_mask.reshape(arr.shape[0], arr.shape[1])
+            mu_clean = np.zeros_like(bundles[L]["mu_pos"], dtype=np.float32)
+            for p_i in range(arr.shape[1]):
+                m_p = keep_2d[:, p_i]
+                mu_clean[p_i] = (
+                    raw[m_p, p_i].mean(axis=0, dtype=np.float64).astype(np.float32)
+                    if m_p.any()
+                    else bundles[L]["mu_pos"][p_i]
+                )
+            centered = (raw - mu_clean[None, :, :])[keep_2d]
+            rms_clean = math.sqrt(float(np.mean(np.sum(centered * centered, axis=-1, dtype=np.float64)))) / math.sqrt(
+                float(centered.shape[-1])
+            )
+            flat = np.ascontiguousarray(centered / np.float32(max(rms_clean, 1e-8)), dtype=np.float32)
+            ent_ids_layer = entity_ids_full[keep_mask]
+            reg_meta = {
+                "stripped": True,
+                "n_stripped": n_stripped,
+                "pct_stripped": round(pct_stripped, 3),
+                "p99_over_median": round(p99_ratio, 3),
+                "clean_global_rms": round(rms_clean, 4),
+            }
+            print(
+                f"  [RegisterFilter L{L}] raw p99/med={p99_ratio:.2f}x | stripped {n_stripped} ({pct_stripped:.2f}%) "
+                f"patches > {args.max_norm_ratio:.1f}x median | clean_rms={rms_clean:.4f}",
+                flush=True,
+            )
+            del raw, raw_flat, centered
+        else:
+            flat = arr.reshape(-1, arr.shape[-1])
+            ent_ids_layer = entity_ids_full
         del arr
 
         if args.max_samples > 0 and len(flat) > args.max_samples:
             sub_idx = rng.choice(len(flat), size=args.max_samples, replace=False)
             flat = np.ascontiguousarray(flat[sub_idx], dtype=np.float32)
-            ent_ids = entity_ids_full[sub_idx]
+            ent_ids = ent_ids_layer[sub_idx]
         else:
             flat = np.ascontiguousarray(flat, dtype=np.float32)
-            ent_ids = entity_ids_full
+            ent_ids = ent_ids_layer
 
         model, bsf_m = train_dynamic_adaptive_bsf(
             flat,
@@ -335,6 +378,7 @@ def run_unified_atlas(args: argparse.Namespace) -> None:
 
         report["layers"][str(L)] = {
             "layer": L,
+            "register_filter": reg_meta,
             "bsf_r2": bsf_m["r2"],
             "dead_blocks": dead_cnt,
             "n_eligible": len(scanned),
@@ -388,6 +432,8 @@ def main() -> None:
     p.add_argument("--n-fps", type=int, default=120)
     p.add_argument("--n-null", type=int, default=6)
     p.add_argument("--workers", type=int, default=None, help="CPU workers for H_2 scanner (auto on Linux, 1 on Windows)")
+    p.add_argument("--strip-registers", action="store_true", help="Vision only: strip extreme high-norm Darcet register patches (> max_norm_ratio * median) and re-normalize")
+    p.add_argument("--max-norm-ratio", type=float, default=3.0, help="Raw patch norm cutoff multiplier vs. layer median when --strip-registers is enabled")
     p.add_argument("--tag", type=str, default="v3_adaptive6d")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--force", action="store_true")

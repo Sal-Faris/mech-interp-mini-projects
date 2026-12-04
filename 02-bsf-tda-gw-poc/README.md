@@ -7,7 +7,7 @@ A mechanistic interpretability research sprint investigating **nonlinear geometr
 3. **Weight-Level Opcodes & Coordinated Neuron Cliques:** Proves downstream Pre-LN-folded MLP weights (`18×–101×` random, `Z = 13–105`) and Attention QK matrices (`4.1×–9.6×` null, `Z = 12–34`) actively read curved manifolds via **Local Spotlights**, **Two-Tip U-Cuts**, **C-Cut Ramps**, **Geometric AND-Gates**, **QK Similarity Matchers**, and **Rotation Lookups**, organized into causally sufficient neuron cliques (`1.3%–5.2%` of MLP neurons recovering up to `R² = 0.921`).
 4. **Manifold-Aware Circuits, Chart Compilation & Residual Peeling:** Typed bidirectional charts (`src/chart_compiler.py`), tangent-space Jacobian circuits, **Geodesic vs. Euclidean EAP-IG**, and **Iterative Residual Peeling** with anti-ghost joint refinement and unpeeled causal guardrails.
 
-See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Sprint 1–4 research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–21), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the theoretical framework & next-stage roadmap.
+See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Sprint 1–5 research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–22), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the theoretical framework & next-stage roadmap.
 
 ---
 
@@ -17,9 +17,9 @@ See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Spri
 02-bsf-tda-gw-poc/
 ├── run_atlas.py              # Fixed-rank (3D) Blind Vision Geometric Atlas CLI
 ├── run_llm_atlas.py          # Fixed-rank (3D) Blind Language Geometric Atlas CLI
-├── run_unified_atlas.py      # Master v3 CLI: Overcomplete + Adaptive 1D..6D + H_2 + Imposter Filter
+├── run_unified_atlas.py      # Master v3 CLI: Overcomplete + Adaptive 1D..6D + H_2 + Imposter + --strip-registers
 ├── README.md                 # Executive overview & quickstart
-├── notes.md                  # Full chronological lab notebook (Sections 1–21)
+├── notes.md                  # Full chronological lab notebook (Sections 1–22)
 ├── requirements.txt          # Python dependencies
 ├── docs/
 │   ├── EXECUTIVE_SUMMARY.md  # Full Sprint 1–4 synthesis, key findings & forensic caveats
@@ -38,10 +38,12 @@ See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Spri
 │   ├── calib_atlas.py        # Synthetic ground-truth manifold generator
 │   └── verify_system.py      # 6-check automated regression & math verification suite
 ├── experiments/
-│   ├── mechanisms/           # Sprint 2, 3 & 4 core mechanism & forensic probes
+│   ├── mechanisms/           # Sprint 2–5 core mechanism, universality & birth probes
 │   │   ├── opcode_audit.py         # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
 │   │   ├── opcode_zoo_population.py# Full 768-block population weight-opcode census (DINOv2/CLIP/GPT-2)
 │   │   ├── dinov2_l8_l9_shock.py   # DINOv2 L8->L9 shock forensics (Darcet register-outlier catch)
+│   │   ├── cross_model_gw_alignment.py # DINOv2<->CLIP<->ViT-Sup universality + blind unpaired geodesic GW
+│   │   ├── manifold_birth_and_opcodes.py # Residual decomposition (Attn vs MLP) & "Impossible in 1 Block" test
 │   │   ├── ov_opcodes.py           # Pre-LN Attention OV opcodes & variance-preserving averaging
 │   │   ├── neuron_cliques.py       # Goodfire-style modularity cliques + necessity & sufficiency
 │   │   ├── geodesic_eap_ig.py      # Geodesic vs. Euclidean straight-chord EAP-IG faithfulness
@@ -59,6 +61,7 @@ See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Spri
 │   │   └── split_audit.py
 │   └── sweeps/               # Depth, scaling, block-size, & higher-dim sweeps
 │       ├── layer_sweep_12L.py
+│       ├── dinov2_register_clean_12L.py # De-confounded 12-layer DINOv2 sweep (register-stripped <= 3x med)
 │       ├── sensitivity_sweep.py
 │       ├── higher_dim_probe.py
 │       ├── compare_cross_modal.py

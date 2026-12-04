@@ -1,0 +1,703 @@
+{
+  "layers": {
+    "3": {
+      "nl_counts": {
+        "dinov2": 43,
+        "clip": 25,
+        "vit_sup": 15
+      },
+      "pairs": {
+        "dinov2_vs_clip": {
+          "mean_best_r2_a_to_b": 0.2373,
+          "median_best_r2_a_to_b": 0.2325,
+          "max_r2": 0.3232,
+          "frac_strong_gt_0.30_pct": 4.7,
+          "frac_universal_gt_0.50_pct": 0.0,
+          "random_3d_null_r2": 0.045,
+          "top_matches": [
+            {
+              "blk_a": 193,
+              "cls_a": "Curved Arc",
+              "blk_b": 197,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.3232
+            },
+            {
+              "blk_a": 68,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 212,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.3086
+            },
+            {
+              "blk_a": 157,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 224,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2909
+            },
+            {
+              "blk_a": 24,
+              "cls_a": "Curved Arc",
+              "blk_b": 18,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2636
+            },
+            {
+              "blk_a": 5,
+              "cls_a": "Curved Arc",
+              "blk_b": 176,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2606
+            },
+            {
+              "blk_a": 17,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 111,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2567
+            },
+            {
+              "blk_a": 78,
+              "cls_a": "Curved Arc",
+              "blk_b": 146,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2551
+            },
+            {
+              "blk_a": 220,
+              "cls_a": "Curved Arc",
+              "blk_b": 78,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2533
+            }
+          ]
+        },
+        "dinov2_vs_vit_sup": {
+          "mean_best_r2_a_to_b": 0.1928,
+          "median_best_r2_a_to_b": 0.1958,
+          "max_r2": 0.2733,
+          "frac_strong_gt_0.30_pct": 0.0,
+          "frac_universal_gt_0.50_pct": 0.0,
+          "random_3d_null_r2": 0.0411,
+          "top_matches": [
+            {
+              "blk_a": 68,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 52,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2733
+            },
+            {
+              "blk_a": 41,
+              "cls_a": "Closed Ring (S1)",
+              "blk_b": 141,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.2582
+            },
+            {
+              "blk_a": 194,
+              "cls_a": "Curved Arc",
+              "blk_b": 14,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2426
+            },
+            {
+              "blk_a": 220,
+              "cls_a": "Curved Arc",
+              "blk_b": 158,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2317
+            },
+            {
+              "blk_a": 193,
+              "cls_a": "Curved Arc",
+              "blk_b": 3,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.2168
+            },
+            {
+              "blk_a": 229,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 0,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2124
+            },
+            {
+              "blk_a": 89,
+              "cls_a": "Curved Arc",
+              "blk_b": 13,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.2117
+            },
+            {
+              "blk_a": 106,
+              "cls_a": "Curved Arc",
+              "blk_b": 80,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.1901
+            }
+          ]
+        },
+        "clip_vs_vit_sup": {
+          "mean_best_r2_a_to_b": 0.2706,
+          "median_best_r2_a_to_b": 0.2689,
+          "max_r2": 0.3623,
+          "frac_strong_gt_0.30_pct": 36.0,
+          "frac_universal_gt_0.50_pct": 0.0,
+          "random_3d_null_r2": 0.0486,
+          "top_matches": [
+            {
+              "blk_a": 78,
+              "cls_a": "Curved Arc",
+              "blk_b": 55,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.3623
+            },
+            {
+              "blk_a": 212,
+              "cls_a": "Curved Arc",
+              "blk_b": 14,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.3324
+            },
+            {
+              "blk_a": 18,
+              "cls_a": "Curved Arc",
+              "blk_b": 13,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.3178
+            },
+            {
+              "blk_a": 176,
+              "cls_a": "Curved Arc",
+              "blk_b": 29,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.3157
+            },
+            {
+              "blk_a": 21,
+              "cls_a": "Curved Arc",
+              "blk_b": 80,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.3135
+            },
+            {
+              "blk_a": 255,
+              "cls_a": "Curved Arc",
+              "blk_b": 0,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2818
+            },
+            {
+              "blk_a": 92,
+              "cls_a": "Curved Arc",
+              "blk_b": 3,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.2711
+            },
+            {
+              "blk_a": 167,
+              "cls_a": "Curved Arc",
+              "blk_b": 201,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2578
+            }
+          ]
+        }
+      },
+      "objective_specific_audit": {
+        "dinov2_blk41": {
+          "source": "dinov2_L3_blk41",
+          "desc": "DINOv2 L3 Blk 41 (Color/Orientation Ring)",
+          "best_in_all256": {
+            "clip": {
+              "best_blk": 174,
+              "best_cls": "Packed Linear (LRH)",
+              "best_r2": 0.2823,
+              "best_nl_r2": 0.2724
+            },
+            "vit_sup": {
+              "best_blk": 82,
+              "best_cls": "Packed Linear (LRH)",
+              "best_r2": 0.3014,
+              "best_nl_r2": 0.258
+            }
+          }
+        },
+        "clip_blk34": {
+          "source": "clip_L3_blk34",
+          "desc": "CLIP L3 Blk 34 (Contrast Ring)",
+          "best_in_all256": {
+            "dinov2": {
+              "best_blk": 206,
+              "best_cls": "Unstructured / Null-Matched",
+              "best_r2": 0.2459,
+              "best_nl_r2": 0.216
+            },
+            "vit_sup": {
+              "best_blk": 82,
+              "best_cls": "Packed Linear (LRH)",
+              "best_r2": 0.3567,
+              "best_nl_r2": 0.2865
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "nl_counts": {
+        "dinov2": 18,
+        "clip": 26,
+        "vit_sup": 20
+      },
+      "pairs": {
+        "dinov2_vs_clip": {
+          "mean_best_r2_a_to_b": 0.0887,
+          "median_best_r2_a_to_b": 0.076,
+          "max_r2": 0.2099,
+          "frac_strong_gt_0.30_pct": 0.0,
+          "frac_universal_gt_0.50_pct": 0.0,
+          "random_3d_null_r2": 0.0147,
+          "top_matches": [
+            {
+              "blk_a": 62,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 176,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.2099
+            },
+            {
+              "blk_a": 88,
+              "cls_a": "Curved Arc",
+              "blk_b": 148,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.1271
+            },
+            {
+              "blk_a": 244,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 89,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0923
+            },
+            {
+              "blk_a": 164,
+              "cls_a": "Curved Arc",
+              "blk_b": 68,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0891
+            },
+            {
+              "blk_a": 74,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 23,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.085
+            },
+            {
+              "blk_a": 76,
+              "cls_a": "Curved Arc",
+              "blk_b": 190,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0768
+            },
+            {
+              "blk_a": 197,
+              "cls_a": "Curved Arc",
+              "blk_b": 243,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.0762
+            },
+            {
+              "blk_a": 86,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 151,
+              "cls_b": "Closed Ring (S1)",
+              "heldout_r2": 0.0619
+            }
+          ]
+        },
+        "dinov2_vs_vit_sup": {
+          "mean_best_r2_a_to_b": 0.0215,
+          "median_best_r2_a_to_b": 0.0214,
+          "max_r2": 0.0464,
+          "frac_strong_gt_0.30_pct": 0.0,
+          "frac_universal_gt_0.50_pct": 0.0,
+          "random_3d_null_r2": 0.0136,
+          "top_matches": [
+            {
+              "blk_a": 62,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 169,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.0464
+            },
+            {
+              "blk_a": 88,
+              "cls_a": "Curved Arc",
+              "blk_b": 173,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0459
+            },
+            {
+              "blk_a": 197,
+              "cls_a": "Curved Arc",
+              "blk_b": 121,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0314
+            },
+            {
+              "blk_a": 43,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 129,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.0307
+            },
+            {
+              "blk_a": 99,
+              "cls_a": "Curved Arc",
+              "blk_b": 248,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.028
+            },
+            {
+              "blk_a": 76,
+              "cls_a": "Curved Arc",
+              "blk_b": 157,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.0259
+            },
+            {
+              "blk_a": 74,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 45,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0234
+            },
+            {
+              "blk_a": 164,
+              "cls_a": "Curved Arc",
+              "blk_b": 104,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0231
+            }
+          ]
+        },
+        "clip_vs_vit_sup": {
+          "mean_best_r2_a_to_b": 0.0176,
+          "median_best_r2_a_to_b": 0.0171,
+          "max_r2": 0.0445,
+          "frac_strong_gt_0.30_pct": 0.0,
+          "frac_universal_gt_0.50_pct": 0.0,
+          "random_3d_null_r2": 0.0092,
+          "top_matches": [
+            {
+              "blk_a": 243,
+              "cls_a": "Curved Arc",
+              "blk_b": 169,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.0445
+            },
+            {
+              "blk_a": 19,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 191,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0274
+            },
+            {
+              "blk_a": 87,
+              "cls_a": "Curved Arc",
+              "blk_b": 45,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0267
+            },
+            {
+              "blk_a": 23,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 121,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0249
+            },
+            {
+              "blk_a": 176,
+              "cls_a": "Curved Arc",
+              "blk_b": 173,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.0213
+            },
+            {
+              "blk_a": 76,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 157,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.0188
+            },
+            {
+              "blk_a": 190,
+              "cls_a": "2D Sheet / Disk",
+              "blk_b": 248,
+              "cls_b": "Curved Arc",
+              "heldout_r2": 0.0178
+            },
+            {
+              "blk_a": 35,
+              "cls_a": "Curved Arc",
+              "blk_b": 104,
+              "cls_b": "2D Sheet / Disk",
+              "heldout_r2": 0.016
+            }
+          ]
+        }
+      },
+      "objective_specific_audit": {
+        "clip_blk237": {
+          "source": "clip_L7_blk237",
+          "desc": "CLIP L7 Blk 237 (OCR Text Arc \u2014 Objective-Specific?)",
+          "best_in_all256": {
+            "dinov2": {
+              "best_blk": 148,
+              "best_cls": "Packed Linear (LRH)",
+              "best_r2": 0.13,
+              "best_nl_r2": 0.0802
+            },
+            "vit_sup": {
+              "best_blk": 225,
+              "best_cls": "Packed Linear (LRH)",
+              "best_r2": 0.0534,
+              "best_nl_r2": 0.026
+            }
+          }
+        },
+        "clip_blk151": {
+          "source": "clip_L7_blk151",
+          "desc": "CLIP L7 Blk 151 (Foreground Arc)",
+          "best_in_all256": {
+            "dinov2": {
+              "best_blk": 69,
+              "best_cls": "Branching / Starburst",
+              "best_r2": 0.0948,
+              "best_nl_r2": 0.0708
+            },
+            "vit_sup": {
+              "best_blk": 230,
+              "best_cls": "Packed Linear (LRH)",
+              "best_r2": 0.034,
+              "best_nl_r2": 0.0071
+            }
+          }
+        },
+        "dinov2_blk238": {
+          "source": "dinov2_L7_blk238",
+          "desc": "DINOv2 L7 Blk 238 (Semantic Arc)",
+          "best_in_all256": {
+            "clip": {
+              "best_blk": 135,
+              "best_cls": "Branching / Starburst",
+              "best_r2": 0.0903,
+              "best_nl_r2": 0.0753
+            },
+            "vit_sup": {
+              "best_blk": 93,
+              "best_cls": "Unstructured / Null-Matched",
+              "best_r2": 0.0449,
+              "best_nl_r2": 0.0222
+            }
+          }
+        }
+      }
+    }
+  },
+  "gw_tests": [
+    {
+      "gw_dist": 0.0507,
+      "gw_sqrt": 0.2252,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.6547,
+      "null_recovery": 0.0615,
+      "recovery_gain_x": 10.64,
+      "blind_3d_r2": 0.2458,
+      "n_pts": 160,
+      "label": "MATCH L3: DINOV2 #193 <-> CLIP #197",
+      "kind": "matched",
+      "layer": 3,
+      "model_a": "dinov2",
+      "blk_a": 193,
+      "cls_a": "Curved Arc",
+      "model_b": "clip",
+      "blk_b": 197,
+      "cls_b": "Curved Arc",
+      "paired_r2": 0.3232,
+      "n_joint_active": 4
+    },
+    {
+      "gw_dist": 0.03927,
+      "gw_sqrt": 0.1982,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.6233,
+      "null_recovery": 0.0696,
+      "recovery_gain_x": 8.95,
+      "blind_3d_r2": 0.3266,
+      "n_pts": 160,
+      "label": "MATCH L3: DINOV2 #68 <-> VIT_SUP #52",
+      "kind": "matched",
+      "layer": 3,
+      "model_a": "dinov2",
+      "blk_a": 68,
+      "cls_a": "2D Sheet / Disk",
+      "model_b": "vit_sup",
+      "blk_b": 52,
+      "cls_b": "Curved Arc",
+      "paired_r2": 0.2733,
+      "n_joint_active": 5
+    },
+    {
+      "gw_dist": 0.08948,
+      "gw_sqrt": 0.2991,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.5385,
+      "null_recovery": 0.0532,
+      "recovery_gain_x": 10.12,
+      "blind_3d_r2": 0.1388,
+      "n_pts": 160,
+      "label": "MATCH L3: CLIP #78 <-> VIT_SUP #55",
+      "kind": "matched",
+      "layer": 3,
+      "model_a": "clip",
+      "blk_a": 78,
+      "cls_a": "Curved Arc",
+      "model_b": "vit_sup",
+      "blk_b": 55,
+      "cls_b": "2D Sheet / Disk",
+      "paired_r2": 0.3623,
+      "n_joint_active": 53
+    },
+    {
+      "gw_dist": 0.08163,
+      "gw_sqrt": 0.2857,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.53,
+      "null_recovery": 0.0555,
+      "recovery_gain_x": 9.56,
+      "blind_3d_r2": 0.1565,
+      "n_pts": 160,
+      "label": "MATCH L7: DINOV2 #62 <-> CLIP #176",
+      "kind": "matched",
+      "layer": 7,
+      "model_a": "dinov2",
+      "blk_a": 62,
+      "cls_a": "2D Sheet / Disk",
+      "model_b": "clip",
+      "blk_b": 176,
+      "cls_b": "Curved Arc",
+      "paired_r2": 0.2099,
+      "n_joint_active": 0
+    },
+    {
+      "gw_dist": 1.97531,
+      "gw_sqrt": 1.4055,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.1588,
+      "null_recovery": 0.0573,
+      "recovery_gain_x": 2.77,
+      "blind_3d_r2": -0.0532,
+      "n_pts": 160,
+      "label": "MATCH L7: DINOV2 #62 <-> VIT_SUP #169",
+      "kind": "matched",
+      "layer": 7,
+      "model_a": "dinov2",
+      "blk_a": 62,
+      "cls_a": "2D Sheet / Disk",
+      "model_b": "vit_sup",
+      "blk_b": 169,
+      "cls_b": "Curved Arc",
+      "paired_r2": 0.0464,
+      "n_joint_active": 1
+    },
+    {
+      "gw_dist": 2.20794,
+      "gw_sqrt": 1.4859,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.398,
+      "null_recovery": 0.0611,
+      "recovery_gain_x": 6.52,
+      "blind_3d_r2": -0.0327,
+      "n_pts": 160,
+      "label": "MATCH L7: CLIP #243 <-> VIT_SUP #169",
+      "kind": "matched",
+      "layer": 7,
+      "model_a": "clip",
+      "blk_a": 243,
+      "cls_a": "Curved Arc",
+      "model_b": "vit_sup",
+      "blk_b": 169,
+      "cls_b": "Curved Arc",
+      "paired_r2": 0.0445,
+      "n_joint_active": 2
+    },
+    {
+      "gw_dist": 0.10118,
+      "gw_sqrt": 0.3181,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.3158,
+      "null_recovery": 0.0713,
+      "recovery_gain_x": 4.43,
+      "blind_3d_r2": 0.141,
+      "n_pts": 160,
+      "label": "RING-RING L3: DINOv2 #41 <-> CLIP #34",
+      "kind": "ring_pair",
+      "layer": 3,
+      "model_a": "dinov2",
+      "blk_a": 41,
+      "cls_a": "Closed Ring (S1)",
+      "model_b": "clip",
+      "blk_b": 34,
+      "cls_b": "Packed Linear (LRH)",
+      "paired_r2": 0.1809,
+      "n_joint_active": 22
+    },
+    {
+      "gw_dist": 0.07241,
+      "gw_sqrt": 0.2691,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.3902,
+      "null_recovery": 0.0887,
+      "recovery_gain_x": 4.4,
+      "blind_3d_r2": 0.0388,
+      "n_pts": 160,
+      "label": "MISMATCH L7: CLIP OCR #237 <-> DINOv2 #238",
+      "kind": "mismatch",
+      "layer": 7,
+      "model_a": "clip",
+      "blk_a": 237,
+      "cls_a": "Packed Linear (LRH)",
+      "model_b": "dinov2",
+      "blk_b": 238,
+      "cls_b": "Unstructured / Null-Matched",
+      "paired_r2": 0.0382,
+      "n_joint_active": 9
+    },
+    {
+      "gw_dist": 0.10118,
+      "gw_sqrt": 0.3181,
+      "metric": "|Spearman rho|",
+      "blind_recovery": 0.3158,
+      "null_recovery": 0.0713,
+      "recovery_gain_x": 4.43,
+      "blind_3d_r2": 0.141,
+      "n_pts": 160,
+      "label": "NULL L3: DINOv2 Ring #41 <-> CLIP Linear #34",
+      "kind": "linear_null",
+      "layer": 3,
+      "model_a": "dinov2",
+      "blk_a": 41,
+      "cls_a": "Closed Ring (S1)",
+      "model_b": "clip",
+      "blk_b": 34,
+      "cls_b": "Packed Linear (LRH)",
+      "paired_r2": 0.1809,
+      "n_joint_active": 22
+    }
+  ]
+}
