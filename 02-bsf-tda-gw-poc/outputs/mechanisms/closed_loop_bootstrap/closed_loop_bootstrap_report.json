@@ -1,0 +1,443 @@
+{
+  "loop_a_months": {
+    "name": "Months Ring (3 Censored: Apr/May/Jun)",
+    "known_words": [
+      "January",
+      "February",
+      "March",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "censored_words": [
+      "April",
+      "May",
+      "June"
+    ],
+    "radar_top15": [
+      "June",
+      "April",
+      "May",
+      "Feb",
+      "Aug",
+      "Sept",
+      "Apr",
+      "Fool",
+      "Jan",
+      "Madness",
+      "Mai",
+      "Ave",
+      "Nov",
+      "Jun",
+      "Bass"
+    ],
+    "censored_recovered": [
+      "June",
+      "April",
+      "May"
+    ],
+    "recovery_rate": 1.0,
+    "hit_ranks": {
+      "June": 1,
+      "April": 2,
+      "May": 3
+    },
+    "accepted_words": [
+      "June",
+      "April",
+      "May",
+      "Aug",
+      "Apr",
+      "Mai",
+      "Jun",
+      "Bass"
+    ],
+    "gap_before_deg": 78.3,
+    "gap_after_deg": 69.7,
+    "h1_before": 0.2582,
+    "h1_after": 0.2586,
+    "hole_mid_rad": 4.2602,
+    "r_med": 10.5578,
+    "U_known": [
+      [
+        -9.258910087014257,
+        3.907736444583578
+      ],
+      [
+        -12.205507109373531,
+        1.3405808079077315
+      ],
+      [
+        -12.323990733779038,
+        -5.7321885112909285
+      ],
+      [
+        2.4050913885692946,
+        -10.221429881978455
+      ],
+      [
+        5.9119922048509626,
+        -10.866531121827773
+      ],
+      [
+        10.141293314545909,
+        -2.9362590567753015
+      ],
+      [
+        8.86024572471946,
+        3.8740582126942567
+      ],
+      [
+        5.992261231507424,
+        10.213694450164702
+      ],
+      [
+        0.477524065973772,
+        10.420338656522198
+      ]
+    ],
+    "U_accepted": [
+      [
+        0.6831501001715115,
+        -4.653100056068823
+      ],
+      [
+        -4.908478113826382,
+        -2.8730901490162943
+      ],
+      [
+        -2.458293003810274,
+        -3.447465993208806
+      ],
+      [
+        4.041051067532752,
+        -14.925610167939226
+      ],
+      [
+        -2.9598626511760093,
+        -3.8337780725422688
+      ],
+      [
+        -4.473836501230177,
+        -6.145523588939834
+      ],
+      [
+        1.3150315393273897,
+        -6.900300004535891
+      ],
+      [
+        -8.662087143835878,
+        -3.863143641253327
+      ]
+    ]
+  },
+  "loop_a_weekdays": {
+    "name": "Weekdays Ring (2 Censored: Wed/Thu)",
+    "known_words": [
+      "Monday",
+      "Tuesday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "censored_words": [
+      "Wednesday",
+      "Thursday"
+    ],
+    "radar_top15": [
+      "morning",
+      "afternoon",
+      "evening",
+      "night",
+      "mornings",
+      "evenings",
+      "nights",
+      "midday",
+      "Day",
+      "noon",
+      "Thursday",
+      "weekday",
+      "week",
+      "commute",
+      "Wednesday"
+    ],
+    "censored_recovered": [
+      "Thursday",
+      "Wednesday"
+    ],
+    "recovery_rate": 1.0,
+    "hit_ranks": {
+      "Thursday": 11,
+      "Wednesday": 15
+    },
+    "accepted_words": [
+      "Thursday",
+      "Wednesday"
+    ],
+    "gap_before_deg": 96.6,
+    "gap_after_deg": 89.2,
+    "h1_before": 0.2139,
+    "h1_after": 0.2815,
+    "hole_mid_rad": 4.2685,
+    "r_med": 13.1945,
+    "U_known": [
+      [
+        -10.042262212473597,
+        4.652760591067527
+      ],
+      [
+        -13.212393361566118,
+        -3.8511167572339993
+      ],
+      [
+        5.67220410142654,
+        -13.44145146972086
+      ],
+      [
+        12.19944035742349,
+        0.5933023586964543
+      ],
+      [
+        5.383011115189686,
+        12.046505277190878
+      ]
+    ],
+    "U_accepted": [
+      [
+        -0.9266398058555778,
+        -10.515107017909427
+      ],
+      [
+        -6.977582750366374,
+        -4.2408888913223075
+      ]
+    ]
+  },
+  "loop_b_sleeping_neurons": {
+    "n_sleeping_found_in_3072": 25,
+    "n_tested": 12,
+    "n_woke_up": 2,
+    "median_surge_vs_wikitext_x": 0.46,
+    "neurons": [
+      {
+        "neuron_id": 262,
+        "wikitext_fire_pct": 0.0125,
+        "wikitext_24k_peak": 0.82,
+        "ctrl_peak": -0.035,
+        "bootstrap_peak": 1.821,
+        "surge_vs_wikitext_x": 2.22,
+        "weight_top_cos": 0.343,
+        "trigger_words": [
+          "hotline",
+          "paramedics",
+          "liaison",
+          "Izzy",
+          "confidential"
+        ],
+        "best_trigger": "hotline",
+        "woke_up": true
+      },
+      {
+        "neuron_id": 2876,
+        "wikitext_fire_pct": 0.0208,
+        "wikitext_24k_peak": 0.746,
+        "ctrl_peak": -0.014,
+        "bootstrap_peak": 0.675,
+        "surge_vs_wikitext_x": 0.9,
+        "weight_top_cos": 0.283,
+        "trigger_words": [
+          "beginner",
+          "beginners",
+          "calculator",
+          "Yourself",
+          "yourself"
+        ],
+        "best_trigger": "Yourself",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 2259,
+        "wikitext_fire_pct": 0.0125,
+        "wikitext_24k_peak": 0.65,
+        "ctrl_peak": -0.023,
+        "bootstrap_peak": 0.982,
+        "surge_vs_wikitext_x": 1.51,
+        "weight_top_cos": 0.281,
+        "trigger_words": [
+          "toggle",
+          "grep",
+          "plugin",
+          "installed",
+          "menus"
+        ],
+        "best_trigger": "grep",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 2991,
+        "wikitext_fire_pct": 0.0125,
+        "wikitext_24k_peak": 1.286,
+        "ctrl_peak": -0.021,
+        "bootstrap_peak": -0.158,
+        "surge_vs_wikitext_x": -0.12,
+        "weight_top_cos": 0.28,
+        "trigger_words": [
+          "Please",
+          "Join",
+          "eBook",
+          "Learn",
+          "Submit"
+        ],
+        "best_trigger": "Join",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 702,
+        "wikitext_fire_pct": 0.0083,
+        "wikitext_24k_peak": 0.615,
+        "ctrl_peak": -0.08,
+        "bootstrap_peak": 0.289,
+        "surge_vs_wikitext_x": 0.47,
+        "weight_top_cos": 0.278,
+        "trigger_words": [
+          "your",
+          "Your",
+          "yourself",
+          "Yourself",
+          "you"
+        ],
+        "best_trigger": "you",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 2305,
+        "wikitext_fire_pct": 0.0042,
+        "wikitext_24k_peak": 0.512,
+        "ctrl_peak": -0.042,
+        "bootstrap_peak": -0.154,
+        "surge_vs_wikitext_x": -0.3,
+        "weight_top_cos": 0.269,
+        "trigger_words": [
+          "blog",
+          "explains",
+          "quoted",
+          "excerpt",
+          "explain"
+        ],
+        "best_trigger": "excerpt",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 2124,
+        "wikitext_fire_pct": 0.025,
+        "wikitext_24k_peak": 1.288,
+        "ctrl_peak": 0.363,
+        "bootstrap_peak": 2.694,
+        "surge_vs_wikitext_x": 2.09,
+        "weight_top_cos": 0.262,
+        "trigger_words": [
+          "constructor",
+          "objects",
+          "variable",
+          "bool",
+          "object"
+        ],
+        "best_trigger": "bool",
+        "woke_up": true
+      },
+      {
+        "neuron_id": 1579,
+        "wikitext_fire_pct": 0.0417,
+        "wikitext_24k_peak": 0.783,
+        "ctrl_peak": -0.096,
+        "bootstrap_peak": -0.062,
+        "surge_vs_wikitext_x": -0.08,
+        "weight_top_cos": 0.246,
+        "trigger_words": [
+          "illum",
+          "appre",
+          "Seller",
+          "Contribut",
+          "Yahoo"
+        ],
+        "best_trigger": "appre",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 2148,
+        "wikitext_fire_pct": 0.0375,
+        "wikitext_24k_peak": 1.023,
+        "ctrl_peak": -0.049,
+        "bootstrap_peak": 0.469,
+        "surge_vs_wikitext_x": 0.46,
+        "weight_top_cos": 0.244,
+        "trigger_words": [
+          "insights",
+          "suggestions",
+          "critiques",
+          "tips",
+          "Tips"
+        ],
+        "best_trigger": "Tips",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 2200,
+        "wikitext_fire_pct": 0.0417,
+        "wikitext_24k_peak": 0.924,
+        "ctrl_peak": -0.002,
+        "bootstrap_peak": 0.086,
+        "surge_vs_wikitext_x": 0.09,
+        "weight_top_cos": 0.241,
+        "trigger_words": [
+          "aren",
+          "are",
+          "crave",
+          "yourselves",
+          "recommends"
+        ],
+        "best_trigger": "crave",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 2651,
+        "wikitext_fire_pct": 0.0333,
+        "wikitext_24k_peak": 1.187,
+        "ctrl_peak": -0.124,
+        "bootstrap_peak": -0.092,
+        "surge_vs_wikitext_x": -0.08,
+        "weight_top_cos": 0.232,
+        "trigger_words": [
+          "Lastly",
+          "Edit",
+          "Another",
+          "Finally",
+          "meanwhile"
+        ],
+        "best_trigger": "Edit",
+        "woke_up": false
+      },
+      {
+        "neuron_id": 1691,
+        "wikitext_fire_pct": 0.0083,
+        "wikitext_24k_peak": 0.572,
+        "ctrl_peak": -0.038,
+        "bootstrap_peak": 0.369,
+        "surge_vs_wikitext_x": 0.65,
+        "weight_top_cos": 0.226,
+        "trigger_words": [
+          "terminology",
+          "recap",
+          "summarize",
+          "readers",
+          "disclaimer"
+        ],
+        "best_trigger": "terminology",
+        "woke_up": false
+      }
+    ]
+  }
+}

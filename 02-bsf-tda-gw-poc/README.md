@@ -7,7 +7,7 @@ A mechanistic interpretability research sprint investigating **nonlinear geometr
 3. **Weight-Level Opcodes & Coordinated Neuron Cliques:** Proves downstream Pre-LN-folded MLP weights (`18×–101×` random, `Z = 13–105`) and Attention QK matrices (`4.1×–9.6×` null, `Z = 12–34`) actively read curved manifolds via **Local Spotlights**, **Two-Tip U-Cuts**, **C-Cut Ramps**, **Geometric AND-Gates**, **QK Similarity Matchers**, and **Rotation Lookups**, organized into causally sufficient neuron cliques (`1.3%–5.2%` of MLP neurons recovering up to `R² = 0.921`).
 4. **Manifold-Aware Circuits, Chart Compilation & Residual Peeling:** Typed bidirectional charts (`src/chart_compiler.py`), tangent-space Jacobian circuits, **Geodesic vs. Euclidean EAP-IG**, and **Iterative Residual Peeling** with anti-ghost joint refinement and unpeeled causal guardrails.
 
-See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Sprint 1–5 research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–22), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the theoretical framework & next-stage roadmap.
+See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-block dependency graph & jump motivations, **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–23), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the full theoretical roadmap.
 
 ---
 
@@ -22,7 +22,8 @@ See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Spri
 ├── notes.md                  # Full chronological lab notebook (Sections 1–22)
 ├── requirements.txt          # Python dependencies
 ├── docs/
-│   ├── EXECUTIVE_SUMMARY.md  # Full Sprint 1–4 synthesis, key findings & forensic caveats
+│   ├── RESEARCH_GRAPH.md     # Living macro-block dependency graph, motivations & sub-questions
+│   ├── EXECUTIVE_SUMMARY.md  # Full research synthesis, key findings & forensic caveats
 │   └── RESEARCH_ROADMAP.md   # Theoretical roadmap (Opcodes, Cliques, Geodesic Circuits, Peeling)
 ├── notebooks/
 │   └── colab_stage3.ipynb    # Turnkey Colab Pro launcher (COCO val2017, FineWeb-Edu, G=512-1024, SD-VAE)
@@ -38,12 +39,15 @@ See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Spri
 │   ├── calib_atlas.py        # Synthetic ground-truth manifold generator
 │   └── verify_system.py      # 6-check automated regression & math verification suite
 ├── experiments/
-│   ├── mechanisms/           # Sprint 2–5 core mechanism, universality & birth probes
-│   │   ├── opcode_audit.py         # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
-│   │   ├── opcode_zoo_population.py# Full 768-block population weight-opcode census (DINOv2/CLIP/GPT-2)
-│   │   ├── dinov2_l8_l9_shock.py   # DINOv2 L8->L9 shock forensics (Darcet register-outlier catch)
+│   ├── mechanisms/           # Sprint 2–6 core mechanism, universality, circuits & bootstrap probes
+│   │   ├── opcode_audit.py             # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
+│   │   ├── opcode_zoo_population.py    # Full 768-block population weight-opcode census (DINOv2/CLIP/GPT-2)
+│   │   ├── dinov2_l8_l9_shock.py       # DINOv2 L8->L9 shock forensics (Darcet register-outlier catch)
 │   │   ├── cross_model_gw_alignment.py # DINOv2<->CLIP<->ViT-Sup universality + blind unpaired geodesic GW
 │   │   ├── manifold_birth_and_opcodes.py # Residual decomposition (Attn vs MLP) & "Impossible in 1 Block" test
+│   │   ├── other_side_and_multi_shape.py # Dual-shape neuron cuts & emergent L->L+1 complexity audit
+│   │   ├── global_manifold_circuits.py # Global SO(2) manifold circuits vs. shattered 1D SAE graphs
+│   │   ├── closed_loop_bootstrap.py    # Closed-loop geometric hole completion & sleeping neuron wake-up
 │   │   ├── ov_opcodes.py           # Pre-LN Attention OV opcodes & variance-preserving averaging
 │   │   ├── neuron_cliques.py       # Goodfire-style modularity cliques + necessity & sufficiency
 │   │   ├── geodesic_eap_ig.py      # Geodesic vs. Euclidean straight-chord EAP-IG faithfulness
