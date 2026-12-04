@@ -37,11 +37,15 @@ See **[notes.md](notes.md)** for the full chronological research log (Sections 1
 │   ├── calib_atlas.py        # Synthetic ground-truth manifold generator
 │   └── verify_system.py      # 6-check automated regression & math verification suite
 ├── experiments/
-│   ├── mechanisms/           # Sprint 2 core mechanism probes
+│   ├── mechanisms/           # Sprint 2 & 3 core mechanism probes
 │   │   ├── opcode_audit.py       # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
+│   │   ├── ov_opcodes.py         # Pre-LN Attention OV opcodes & variance-preserving averaging
 │   │   ├── neuron_cliques.py     # Goodfire-style modularity cliques + necessity & sufficiency
 │   │   ├── geodesic_eap_ig.py    # Geodesic vs. Euclidean straight-chord EAP-IG faithfulness
 │   │   ├── residual_peeling.py   # Pass-2 residual peeling + anti-ghost joint refine + unpeeled causal
+│   │   ├── active_dark_matter.py # Weight-driven QK key, AND-gate partner, & W_U output radar
+│   │   ├── llm_prompt_funnel.py  # 2-Stage LLM counterfactual prompt funnel (cycles, horseshoe, Blk 158)
+│   │   ├── downstream_lrh_apps.py# Geodesic steering, manifold-union OOD AUROC, & nonlinear erasure
 │   │   └── manifold_circuits.py  # Tangent-space pushforward Jacobian circuit tracer
 │   ├── audits/               # Causal, semantic, & methodological hardening audits
 │   │   ├── causal_isonorm_audit.py

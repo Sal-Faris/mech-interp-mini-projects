@@ -1,0 +1,83 @@
+{
+  "app1_steering": {
+    "steps": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "geodesic_ood": [
+      1.066,
+      0.918,
+      0.898,
+      0.965,
+      1.136
+    ],
+    "linear_ood": [
+      1.067,
+      0.998,
+      1.168,
+      1.372,
+      1.529
+    ],
+    "geodesic_kl": [
+      0.0561,
+      0.4205,
+      0.8902,
+      0.6051,
+      0.5373
+    ],
+    "linear_kl": [
+      0.0633,
+      0.4172,
+      0.8377,
+      1.0645,
+      1.1887
+    ],
+    "geodesic_modal_pct": [
+      0.03,
+      0.21,
+      0.57,
+      0.04,
+      0.02
+    ],
+    "linear_modal_pct": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.01
+    ]
+  },
+  "app2_ood_auroc": {
+    "vision_patch_shuffled": {
+      "bsf_manifold_auroc": 0.5599,
+      "global_pca_auroc": 0.4486,
+      "l2_norm_auroc": 0.5715
+    },
+    "vision_noisy_corrupt": {
+      "bsf_manifold_auroc": 0.6324,
+      "global_pca_auroc": 0.4119,
+      "l2_norm_auroc": 0.7083
+    },
+    "llm_shuffled_syntax": {
+      "bsf_manifold_auroc": 0.6287,
+      "global_pca_auroc": 0.5199,
+      "l2_norm_auroc": 0.5369
+    },
+    "llm_random_tokens": {
+      "bsf_manifold_auroc": 0.9146,
+      "global_pca_auroc": 0.7581,
+      "l2_norm_auroc": 0.6558
+    }
+  },
+  "app3_erasure": {
+    "anchor_retraction_ood": 0.892,
+    "linear_zeroing_ood": 0.881,
+    "anchor_retraction_ce_delta": 0.6511,
+    "linear_zeroing_ce_delta": 2.4495,
+    "anchor_retraction_kl": 0.573,
+    "linear_zeroing_kl": 2.3715
+  }
+}
