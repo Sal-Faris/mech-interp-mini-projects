@@ -47,7 +47,7 @@ from run_atlas import (
     _run_block,
 )
 from src.bsf_train import GrassmannianBSF, encode_blocks
-from src.manifold_viz_batch import _COLOR_CORR_NORM, _jitter_and_scale
+from viz.manifold_viz_batch import _COLOR_CORR_NORM, _jitter_and_scale
 from src.natural_data import load_center_cropped_224, load_imagenette_subset
 from src.tda_filter import preprocess_cloud
 

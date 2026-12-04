@@ -52,8 +52,8 @@ from run_atlas import (
 )
 from src.adaptive_bsf import DynamicAdaptiveBSF, encode_dynamic_adaptive
 from src.bsf_train import GrassmannianBSF, encode_blocks
-from src.manifold_viz_batch import _jitter_and_scale
-from src.manifold_viz_in_dist import (
+from viz.manifold_viz_batch import _jitter_and_scale
+from viz.manifold_viz_in_dist import (
     _crop_around_patch,
     compute_natural_mahalanobis_stats,
     mahalanobis_ood_score,

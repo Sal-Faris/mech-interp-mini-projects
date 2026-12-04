@@ -42,7 +42,7 @@ from run_atlas import (
     plot_depth_periodic_table,
 )
 from src.bsf_train import GrassmannianBSF, encode_blocks
-from src.compare_models import plot_dinov2_vs_clip
+from experiments.sweeps.compare_models import plot_dinov2_vs_clip
 from src.geom_scanner import (
     CLASS_ORDER,
     classify_geometry,
