@@ -7,7 +7,7 @@ A mechanistic interpretability research sprint investigating **nonlinear geometr
 3. **Weight-Level Opcodes & Coordinated Neuron Cliques:** Proves downstream Pre-LN-folded MLP weights (`18×–101×` random, `Z = 13–105`) and Attention QK matrices (`4.1×–9.6×` null, `Z = 12–34`) actively read curved manifolds via **Local Spotlights**, **Two-Tip U-Cuts**, **C-Cut Ramps**, **Geometric AND-Gates**, **QK Similarity Matchers**, and **Rotation Lookups**, organized into causally sufficient neuron cliques (`1.3%–5.2%` of MLP neurons recovering up to `R² = 0.921`).
 4. **Manifold-Aware Circuits, Chart Compilation & Residual Peeling:** Typed bidirectional charts (`src/chart_compiler.py`), tangent-space Jacobian circuits, **Geodesic vs. Euclidean EAP-IG**, and **Iterative Residual Peeling** with anti-ghost joint refinement and unpeeled causal guardrails.
 
-See **[notes.md](notes.md)** for the full chronological research log (Sections 1–19) and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the theoretical framework & next-stage roadmap.
+See **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the full Sprint 1–4 research synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–21), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the theoretical framework & next-stage roadmap.
 
 ---
 
@@ -19,9 +19,10 @@ See **[notes.md](notes.md)** for the full chronological research log (Sections 1
 ├── run_llm_atlas.py          # Fixed-rank (3D) Blind Language Geometric Atlas CLI
 ├── run_unified_atlas.py      # Master v3 CLI: Overcomplete + Adaptive 1D..6D + H_2 + Imposter Filter
 ├── README.md                 # Executive overview & quickstart
-├── notes.md                  # Full chronological lab notebook (Sections 1–19)
+├── notes.md                  # Full chronological lab notebook (Sections 1–21)
 ├── requirements.txt          # Python dependencies
 ├── docs/
+│   ├── EXECUTIVE_SUMMARY.md  # Full Sprint 1–4 synthesis, key findings & forensic caveats
 │   └── RESEARCH_ROADMAP.md   # Theoretical roadmap (Opcodes, Cliques, Geodesic Circuits, Peeling)
 ├── notebooks/
 │   └── colab_stage3.ipynb    # Turnkey Colab Pro launcher (COCO val2017, FineWeb-Edu, G=512-1024, SD-VAE)
@@ -37,16 +38,18 @@ See **[notes.md](notes.md)** for the full chronological research log (Sections 1
 │   ├── calib_atlas.py        # Synthetic ground-truth manifold generator
 │   └── verify_system.py      # 6-check automated regression & math verification suite
 ├── experiments/
-│   ├── mechanisms/           # Sprint 2 & 3 core mechanism probes
-│   │   ├── opcode_audit.py       # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
-│   │   ├── ov_opcodes.py         # Pre-LN Attention OV opcodes & variance-preserving averaging
-│   │   ├── neuron_cliques.py     # Goodfire-style modularity cliques + necessity & sufficiency
-│   │   ├── geodesic_eap_ig.py    # Geodesic vs. Euclidean straight-chord EAP-IG faithfulness
-│   │   ├── residual_peeling.py   # Pass-2 residual peeling + anti-ghost joint refine + unpeeled causal
-│   │   ├── active_dark_matter.py # Weight-driven QK key, AND-gate partner, & W_U output radar
-│   │   ├── llm_prompt_funnel.py  # 2-Stage LLM counterfactual prompt funnel (cycles, horseshoe, Blk 158)
-│   │   ├── downstream_lrh_apps.py# Geodesic steering, manifold-union OOD AUROC, & nonlinear erasure
-│   │   └── manifold_circuits.py  # Tangent-space pushforward Jacobian circuit tracer
+│   ├── mechanisms/           # Sprint 2, 3 & 4 core mechanism & forensic probes
+│   │   ├── opcode_audit.py         # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
+│   │   ├── opcode_zoo_population.py# Full 768-block population weight-opcode census (DINOv2/CLIP/GPT-2)
+│   │   ├── dinov2_l8_l9_shock.py   # DINOv2 L8->L9 shock forensics (Darcet register-outlier catch)
+│   │   ├── ov_opcodes.py           # Pre-LN Attention OV opcodes & variance-preserving averaging
+│   │   ├── neuron_cliques.py       # Goodfire-style modularity cliques + necessity & sufficiency
+│   │   ├── geodesic_eap_ig.py      # Geodesic vs. Euclidean straight-chord EAP-IG faithfulness
+│   │   ├── residual_peeling.py     # Pass-2 residual peeling + anti-ghost joint refine + unpeeled causal
+│   │   ├── active_dark_matter.py   # Weight-driven QK key, AND-gate partner, & W_U output radar
+│   │   ├── llm_prompt_funnel.py    # 2-Stage LLM counterfactual prompt funnel (cycles, horseshoe, Blk 158)
+│   │   ├── downstream_lrh_apps.py  # Geodesic steering, manifold-union OOD AUROC, & nonlinear erasure
+│   │   └── manifold_circuits.py    # Tangent-space pushforward Jacobian circuit tracer
 │   ├── audits/               # Causal, semantic, & methodological hardening audits
 │   │   ├── causal_isonorm_audit.py
 │   │   ├── fastica_lrh_audit.py
