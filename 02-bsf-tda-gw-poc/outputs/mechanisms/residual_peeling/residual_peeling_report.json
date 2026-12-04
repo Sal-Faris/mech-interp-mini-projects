@@ -1,0 +1,142 @@
+[
+  {
+    "label": "DINOv2 Layer 7",
+    "model": "dinov2",
+    "layer": 7,
+    "r2_pass1": 0.4957,
+    "r2_pass2_on_residual": 0.1176,
+    "r2_joint_refined": 0.5138,
+    "r2_gain": 0.0181,
+    "pass2_subspace_survival_count": 22,
+    "pass2_mean_retention": 0.621,
+    "pass2_class_counts": {
+      "Closed Ring (S1)": 5,
+      "Helix / 3D Curve": 0,
+      "Curved Arc": 0,
+      "Branching / Starburst": 35,
+      "2D Sheet / Disk": 0,
+      "Discrete Clusters": 0,
+      "Linear Slider": 0,
+      "Packed Linear (LRH)": 21,
+      "Unstructured / Null-Matched": 3
+    },
+    "n_new_surviving_nonlinear": 0,
+    "causal_peel_wins": 4,
+    "causal_peel_total": 5,
+    "causal_peel_blocks": [
+      {
+        "peel_block_id": 317,
+        "geometry_class": "Branching / Starburst",
+        "retention": 0.654,
+        "dcos_on_manifold": 0.00079,
+        "dcos_iso_off": 0.00041,
+        "beats_iso_off": true
+      },
+      {
+        "peel_block_id": 300,
+        "geometry_class": "Packed Linear (LRH)",
+        "retention": 0.717,
+        "dcos_on_manifold": 0.00074,
+        "dcos_iso_off": 0.00267,
+        "beats_iso_off": false
+      },
+      {
+        "peel_block_id": 293,
+        "geometry_class": "Branching / Starburst",
+        "retention": 0.651,
+        "dcos_on_manifold": 0.00326,
+        "dcos_iso_off": -0.00209,
+        "beats_iso_off": true
+      },
+      {
+        "peel_block_id": 313,
+        "geometry_class": "Unstructured / Null-Matched",
+        "retention": 0.657,
+        "dcos_on_manifold": 0.00654,
+        "dcos_iso_off": 0.00072,
+        "beats_iso_off": true
+      },
+      {
+        "peel_block_id": 276,
+        "geometry_class": "Branching / Starburst",
+        "retention": 0.708,
+        "dcos_on_manifold": 0.00368,
+        "dcos_iso_off": -0.00071,
+        "beats_iso_off": true
+      }
+    ],
+    "causal_floor_pass1_l11_dist": 0.1497,
+    "causal_floor_pass2_l11_dist": 0.1246,
+    "elapsed_s": 69.0
+  },
+  {
+    "label": "GPT-2 Layer 7",
+    "model": "gpt2",
+    "layer": 7,
+    "r2_pass1": 0.5991,
+    "r2_pass2_on_residual": 0.1331,
+    "r2_joint_refined": 0.6297,
+    "r2_gain": 0.0306,
+    "pass2_subspace_survival_count": 44,
+    "pass2_mean_retention": 0.676,
+    "pass2_class_counts": {
+      "Closed Ring (S1)": 1,
+      "Helix / 3D Curve": 0,
+      "Curved Arc": 2,
+      "Branching / Starburst": 16,
+      "2D Sheet / Disk": 1,
+      "Discrete Clusters": 1,
+      "Linear Slider": 0,
+      "Packed Linear (LRH)": 41,
+      "Unstructured / Null-Matched": 2
+    },
+    "n_new_surviving_nonlinear": 2,
+    "causal_peel_wins": 5,
+    "causal_peel_total": 5,
+    "causal_peel_blocks": [
+      {
+        "peel_block_id": 298,
+        "geometry_class": "Curved Arc",
+        "retention": 0.758,
+        "dcos_on_manifold": 0.00973,
+        "dcos_iso_off": 0.00595,
+        "beats_iso_off": true
+      },
+      {
+        "peel_block_id": 291,
+        "geometry_class": "2D Sheet / Disk",
+        "retention": 0.738,
+        "dcos_on_manifold": 0.00353,
+        "dcos_iso_off": 0.00124,
+        "beats_iso_off": true
+      },
+      {
+        "peel_block_id": 256,
+        "geometry_class": "Packed Linear (LRH)",
+        "retention": 0.713,
+        "dcos_on_manifold": 0.00718,
+        "dcos_iso_off": 0.0022,
+        "beats_iso_off": true
+      },
+      {
+        "peel_block_id": 266,
+        "geometry_class": "Packed Linear (LRH)",
+        "retention": 0.709,
+        "dcos_on_manifold": 0.00429,
+        "dcos_iso_off": 0.00273,
+        "beats_iso_off": true
+      },
+      {
+        "peel_block_id": 284,
+        "geometry_class": "Packed Linear (LRH)",
+        "retention": 0.725,
+        "dcos_on_manifold": 0.02415,
+        "dcos_iso_off": 0.00504,
+        "beats_iso_off": true
+      }
+    ],
+    "causal_floor_pass1_l11_dist": 0.0474,
+    "causal_floor_pass2_l11_dist": 0.0445,
+    "elapsed_s": 72.2
+  }
+]

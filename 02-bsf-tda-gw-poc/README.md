@@ -1,69 +1,79 @@
-# 02 — De-superposed TDA + Restricted Optimal Transport (BSF + PH + GW)
+# Blind Geometric Atlas — Research Sprint (BSF + TDA + Opcodes + Manifold Circuits)
 
-A clean, readable Phase 1 mechanistic interpretability proof-of-concept testing whether:
+A mechanistic interpretability research sprint investigating **nonlinear geometric representations in Vision and Language Transformers** (`DINOv2-base`, `CLIP ViT-B/16`, `Supervised ViT-B/16`, `GPT-2 Small`), bridging:
 
-1. **Unmixing superposed manifolds (BSF):** A 3D Grassmannian Block-Sparse Featurizer (`GrassmannianBSF`) can separate overlapping low-dimensional concept manifolds into orthonormal 3D subspaces ($D_g D_g^T = I_3$).
-2. **Automated loop detection (PH + Radial-Shell Null):** Persistent Homology (`ripser`) calibrated against a covariance-matched radial-shell null can separate genuine cyclic $S^1$ manifolds from open arcs, 1D intervals, discrete clusters, and Block Top-K annulus artifacts.
-3. **Unpaired geometric alignment (GW):** Multi-start Euclidean and geodesic Gromov-Wasserstein optimal transport (`POT`) can match topologically equivalent manifolds without paired samples.
+1. **Unsupervised Manifold Discovery (`GrassmannianBSF` & `DynamicAdaptiveBSF`, `1D..6D`):** Orthonormal block-sparse featurizers with Polar SVD retraction and dynamic SVD rank-pruning (`src/bsf_train.py`, `src/adaptive_bsf.py`).
+2. **Null-Calibrated Higher-Dim & Imposter-Hardened Scanning (`H_0 + H_1 + H_2` + `k`-Ray Cone Filter):** Separates genuine `2-Tori (T^2)`, `Hollow 2-Spheres (S^2)`, `Closed Rings (S^1)`, `Curved 2D/3D Surfaces`, and `Curved Arcs` from `2-ray L-shapes`, `k-ray linear starbursts`, `Packed Multi-Linear (LRH)`, and radial-shell null artifacts (`src/geom_scanner.py`, `src/unified_scanner.py`).
+3. **Weight-Level Opcodes & Coordinated Neuron Cliques:** Proves downstream Pre-LN-folded MLP weights (`18×–101×` random, `Z = 13–105`) and Attention QK matrices (`4.1×–9.6×` null, `Z = 12–34`) actively read curved manifolds via **Local Spotlights**, **Two-Tip U-Cuts**, **C-Cut Ramps**, **Geometric AND-Gates**, **QK Similarity Matchers**, and **Rotation Lookups**, organized into causally sufficient neuron cliques (`1.3%–5.2%` of MLP neurons recovering up to `R² = 0.921`).
+4. **Manifold-Aware Circuits, Chart Compilation & Residual Peeling:** Typed bidirectional charts (`src/chart_compiler.py`), tangent-space Jacobian circuits, **Geodesic vs. Euclidean EAP-IG**, and **Iterative Residual Peeling** with anti-ghost joint refinement and unpeeled causal guardrails.
 
-See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every file, full Phase 1A & 1B results, and our diagnostic findings on DINOv2 Layer 8.
+See **[notes.md](notes.md)** for the full chronological research log (Sections 1–19) and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the theoretical framework & next-stage roadmap.
 
-## Project Layout
+---
+
+## Research-Sprint Directory Layout
 
 ```text
 02-bsf-tda-gw-poc/
-├── run_poc.py          # Phase 1: Toy math gate (1A) + Synthetic DINOv2 PoC (1B)
-├── run_atlas.py        # Blind Natural-Image Geometric Atlas (DINOv2, CLIP, ViT-Sup, SigLIP)
-├── run_llm_atlas.py    # Blind Natural-Language Geometric Atlas (GPT-2, Pythia-160M)
-├── colab_stage3.ipynb  # Turnkey Colab Pro Stage 3 launcher (COCO val2017, FineWeb, G=512-1024, 12L)
-├── notes.md            # Beginner-friendly walkthrough + all Phase 1, Stage 2, & Stress-Test findings
-├── requirements.txt    # Python dependencies
-├── src/
-│   ├── toy_check.py    # Phase 1A: Pure-math sanity check (6 superposed 3D manifolds)
-│   ├── synth_data.py   # Phase 1B Step 1: 1,000 synthetic RGB stimuli + 16x16 fg_mask
-│   ├── extract_acts.py # Phase 1B Step 2: Frozen DINOv2-base layer 8 sharded caching
-│   ├── bsf_train.py    # Phase 1B Step 3: Local GrassmannianBSF + polar retraction
-│   ├── tda_filter.py   # Phase 1B Step 4: Outlier trim, FPS, Ripser PH, radial-shell null, probes
-│   ├── gw_eval.py      # Phase 1B Step 5: Multi-start Euclidean + geodesic GW & circular align
-│   ├── diagnose_1b.py  # Deep diagnostic script for DINOv2 variance, splitting, & image-mean hue
-│   ├── geom_scanner.py # Calibrated 9-class geometric + directional non-Gaussianity (LRH) scanner
-│   ├── calib_atlas.py  # Step 0 calibration benchmark verifying scanner on 10 known shapes
-│   ├── natural_data.py # Swap-ready dataset loader ('imagenette' or 'folder:<path>')
-│   ├── compare_models.py       # Head-to-head DINOv2 vs. CLIP periodic tables + cross-model GW
-│   ├── compare_cross_modal.py  # 4-Model Cross-Modal Atlas comparison (DINOv2, CLIP, ViT-Sup, GPT-2)
-│   ├── rescore_and_audit.py    # Fast re-scoring of cached checkpoints + L7 causal LRH vs. Null audit
-│   ├── split_audit.py          # Sibling-block overlap (Omega_gh) & merged-manifold reassembly audit
-│   ├── causal_isonorm_audit.py # Full-population iso-norm Curve-vs-Chord + CLIP/GPT-2 logit readouts
-│   ├── fastica_lrh_audit.py    # 3-component FastICA semantic validation of Packed Linear (LRH) blocks
-│   ├── negative_controls.py    # Random-input & untrained-model Layer 7 negative controls
-│   ├── sensitivity_sweep.py    # Overcompleteness (G=512), block-size (b=2/3/4), & 3-seed sweep
-│   ├── manifold_viz_and_probes.py # Fourier Manifold Feature Viz + GPT-2 calendar & task-loss ablation
-│   ├── adaptive_bsf.py         # Dynamic SVD Rank-Pruning Adaptive-Rank BSF (b_g in {1, 2, 3})
-│   ├── chart_compiler.py       # Typed bidirectional chart compiler (S1/Curve/Sheet) & geodesic steering
-│   ├── manifold_circuits.py    # Tangent-space pushforward Jacobian manifold-to-manifold circuit tracer
-│   └── verify_system.py        # Fast 6-check automated sanity/regression verification suite
+├── run_atlas.py              # Fixed-rank (3D) Blind Vision Geometric Atlas CLI
+├── run_llm_atlas.py          # Fixed-rank (3D) Blind Language Geometric Atlas CLI
+├── run_unified_atlas.py      # Master v3 CLI: Overcomplete + Adaptive 1D..6D + H_2 + Imposter Filter
+├── README.md                 # Executive overview & quickstart
+├── notes.md                  # Full chronological lab notebook (Sections 1–19)
+├── requirements.txt          # Python dependencies
+├── docs/
+│   └── RESEARCH_ROADMAP.md   # Theoretical roadmap (Opcodes, Cliques, Geodesic Circuits, Peeling)
+├── notebooks/
+│   └── colab_stage3.ipynb    # Turnkey Colab Pro launcher (COCO val2017, FineWeb-Edu, G=512-1024, SD-VAE)
+├── src/                      # Core reusable library (11 modules)
+│   ├── bsf_train.py          # GrassmannianBSF with exact Polar SVD retraction
+│   ├── adaptive_bsf.py       # Dynamic SVD Rank-Pruning Adaptive-Rank BSF (1D..6D)
+│   ├── tda_filter.py         # FPS preprocessing & covariance-matched radial-shell null
+│   ├── geom_scanner.py       # 9-class calibrated 3D geometric + directional negentropy scanner
+│   ├── unified_scanner.py    # 1D..6D H_0+H_1+H_2 + generalized k-ray imposter scanner (multicore)
+│   ├── chart_compiler.py     # Bidirectional CircleChart / CurveChart / SheetChart + geodesic steering
+│   ├── gw_eval.py            # Multi-start Euclidean & geodesic Gromov-Wasserstein alignment
+│   ├── natural_data.py       # Swap-ready dataset loader ('imagenette' or 'folder:<path>')
+│   ├── calib_atlas.py        # Synthetic ground-truth manifold generator
+│   └── verify_system.py      # 6-check automated regression & math verification suite
+├── experiments/
+│   ├── mechanisms/           # Sprint 2 core mechanism probes
+│   │   ├── opcode_audit.py       # Pre-LN MLP weights, multiplexing, 1D tuning curves, QK M_g scan
+│   │   ├── neuron_cliques.py     # Goodfire-style modularity cliques + necessity & sufficiency
+│   │   ├── geodesic_eap_ig.py    # Geodesic vs. Euclidean straight-chord EAP-IG faithfulness
+│   │   ├── residual_peeling.py   # Pass-2 residual peeling + anti-ghost joint refine + unpeeled causal
+│   │   └── manifold_circuits.py  # Tangent-space pushforward Jacobian circuit tracer
+│   ├── audits/               # Causal, semantic, & methodological hardening audits
+│   │   ├── causal_isonorm_audit.py
+│   │   ├── fastica_lrh_audit.py
+│   │   ├── imposter_audit.py
+│   │   ├── negative_controls.py
+│   │   ├── rescore_and_audit.py
+│   │   └── split_audit.py
+│   └── sweeps/               # Depth, scaling, block-size, & higher-dim sweeps
+│       ├── layer_sweep_12L.py
+│       ├── sensitivity_sweep.py
+│       ├── higher_dim_probe.py
+│       ├── compare_cross_modal.py
+│       └── compare_models.py
+├── viz/                      # Manifold feature visualization & natural-prior interpreters
+│   ├── generative_manifold_viz.py  # Pretrained SD-VAE latent-space natural-image prior visualizer
+│   ├── manifold_interpreter.py     # General YCbCr-MACO + Layer-L Mahalanobis interpreter
+│   ├── manifold_viz_in_dist.py     # Real-photo counterfactual morph + MACO comparison
+│   ├── manifold_viz_batch.py       # Color-decorrelated multi-scale Fourier gallery
+│   └── manifold_viz_and_probes.py  # Initial Fourier viz + GPT-2 calendar circles & ablation
+├── archive/phase1_poc/       # Early Phase 1A/1B proof-of-concept scripts
 └── outputs/
-    ├── gate1a_toy_report.json
-    ├── gate1a_toy_clouds.png
-    ├── phase1b_sample_stimuli.png
-    ├── gate1b_dinov2_leaderboard.json
-    ├── gate1b_top_blocks_3d.png
-    ├── gate1b_gw_matrix.json
-    ├── gate1b_gw_coupling.png
-    ├── gate1b_diagnostic_hue_and_top.png
-    ├── step0_scanner_calibration.json / .png
-    ├── atlas_dinov2_v2_g256/  # DINOv2 9-class census, depth chart, & patch galleries
-    ├── atlas_clip_v2_g256/    # CLIP 9-class census, depth chart, & patch galleries
-    ├── atlas_vit_sup_v2_g256/ # Supervised ViT-B/16 census, depth chart, & patch galleries
-    ├── atlas_gpt2_v2_g256/    # GPT-2 Small census, depth chart, & token-context galleries
-    ├── dinov2_vs_clip_comparison.png
-    ├── dinov2_vs_clip_gw_report.json
-    ├── cross_modal_4model_atlas.png
-    ├── cross_modal_summary.json
-    ├── packed_linear_audit.json
-    ├── split_audit_report.json
-    └── cache/          # Ignored by git: cached activations (.npy) & BSF checkpoints (.pt)
+    ├── atlases/              # 4-model censuses, unified v3 runs, depth tables, patch galleries
+    ├── audits/               # Iso-norm causal, FastICA, imposter audit, negative controls
+    ├── sweeps/               # All-12-layer sweep, sensitivity sweep, 6D higher-dim probe
+    ├── mechanisms/           # Opcodes, neuron cliques, geodesic EAP-IG, peeling, charts, circuits
+    ├── viz/                  # Manifold feature visualization galleries
+    ├── archive_phase1/       # Early Phase 1A/1B artifacts
+    └── cache/                # Gitignored: cached activations (.npy), datasets, checkpoints (.pt)
 ```
+
+---
 
 ## Quick Start
 
@@ -71,33 +81,17 @@ See **[notes.md](notes.md)** for a plain-English walkthrough of the math, every 
 # Activate the local virtual environment
 .\.venv\Scripts\Activate.ps1
 
-# 1. Run the fast automated system verification suite (5 checks, ~25s)
+# 1. Run automated verification (6 core checks + 8-shape 6D/H2/imposter calibration)
 python -m src.verify_system
+python run_unified_atlas.py --calibrate
 
-# 2. Run Phase 1A (30-second math gate) or full Phase 1A + 1B
-python run_poc.py --phase1a-only
-python run_poc.py
+# 2. Run the Unified Overcomplete Adaptive-Rank Atlas v3 (1D..6D + H_2 + Imposter Filter)
+python run_unified_atlas.py --modality vision --model dinov2 --layers 11 --n-groups 256 --max-rank 6 --tag v3_g256_r6
+python run_unified_atlas.py --modality language --model gpt2 --layers 7 --n-groups 256 --max-rank 6 --tag v3_g256_r6
 
-# 3. Run the Blind Natural-Image & Language Geometric Atlases (resumable per layer!)
-python run_atlas.py --model dinov2  --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
-python run_atlas.py --model clip    --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
-python run_atlas.py --model vit_sup --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
-python run_llm_atlas.py --model gpt2 --n-sequences 1600 --n-groups 256 --l0 6 --tag v2_g256
-
-# 4. Run cross-modal comparison, Packed Linear causal audit, & split-reassembly audit
-python -m src.compare_cross_modal
-python -m src.compare_models
-python -m src.rescore_and_audit
-python -m src.split_audit
-
-# 5. Swap-ready scaling examples (any folder, all layers, dense patches, SigLIP)
-python run_atlas.py --model dinov2 --dataset folder:D:\datasets\imagenet\val --layers 1 2 3 4 5 6 7 8 9 10 11 --n-images 10000 --all-patches --tag imagenet_full
-python run_atlas.py --model siglip --n-images 3000 --n-groups 256 --l0 6 --tag v2_g256
+# 3. Run Sprint 2 Mechanism Experiments (Opcodes, Cliques, Geodesic EAP-IG, Residual Peeling)
+python -m experiments.mechanisms.opcode_audit
+python -m experiments.mechanisms.neuron_cliques
+python -m experiments.mechanisms.geodesic_eap_ig
+python -m experiments.mechanisms.residual_peeling
 ```
-
-## Phase 1 Summary
-
-- **Phase 1A (Pure Math Gate): PASSED** — Exact 1-to-1 recovery of all 6 manifolds (`capture = 0.983–0.995`, $R^2 = 0.964$). `circle_sym` ($Z_{H_1} = 25.17$) and `circle_warp` ($Z_{H_1} = 18.26$) rank #1 and #2; `disk_2d` ($Z_{H_1} = 0.69$), `line_1d` ($0.30$), `blobs_4` ($-2.90$), and `arc_open` ($-14.40$) are cleanly rejected. Unpaired Geodesic GW matches `circle_sym` $\leftrightarrow$ `circle_warp` at `0.0108` with circular coherence $R_{\text{circ}} = 0.982$ (7×–26× below controls).
-- **Phase 1B (DINOv2-base Layer 8): NEEDS INSPECTION (Diagnostic Findings Logged)** — BSF reached $R^2 = 0.765$ with 0/192 dead blocks and **unsupervisedly isolated a pure global Hue subspace (Block 36, firing on 75.4% of foreground patches)**. Diagnostics revealed *two specific mechanisms*:
-  1. **Patch-level Hue is a filled 2D HSV disk** (boundary patches pull inward toward gray; `polar_rad R^2 = 0.477`), which immediately snaps into a sharp **$S^1$ color wheel ($Z_{H_1} = +18.19$, Hue $R^2 = 0.867$)** when averaged per image.
-  2. **Layer-8 Orientation suffers feature splitting by shape & frequency** across 8+ narrow-arc blocks (`0.7%–2.9%` of patches each), preventing a single closed orientation loop at Layer 8.

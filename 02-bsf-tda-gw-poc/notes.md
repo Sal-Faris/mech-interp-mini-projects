@@ -457,3 +457,36 @@ Wired every validated upgrade into one unified, multicore-capable pipeline (`src
   - **`DINOv2 L11` (`outputs/unified_dinov2_v3_overcomplete_g256_r6/`):** **`R² = 0.8562`**, pruned ranks `1D:5, 2D:17, 3D:76, 4D:108, 5D:42, 6D:8`, **`Unstructured = 0.41%`** (`1/245`), **Hardened `True NL = 22.0%`** (`45` Flat 2D Sheets, `7` Curved 3D+, `1` Curved 2D Surface, and `1` preliminary `H_2` cavity candidate `Blk 181 (3D), h2_z = 4.54, d_int = 2.63` — thicker than an ideal thin sphere), with **`11` linear-ray imposters caught**.
   - **`GPT-2 L7` (`outputs/unified_gpt2_v3_overcomplete_g256_r6/`):** **`R² = 0.6142`** (up from `0.530` at 1× complete), pruned ranks `1D:2, 2D:5, 3D:25, 4D:56, 5D:91, 6D:77`, **`Linear + Packed Multi-Linear = 91.4%`** (with **`16` multi-ray imposters caught**), **Hardened `True NL = 8.6%`** (`3` Curved 2D Surfaces, `17` Curved 3D+, `2` Flat 2D Sheets, `0` `T^2`/`S^2`), and **`0.0%` Unstructured**.
 - **Turnkey Colab Pro Upgrade (`colab_stage3.ipynb`):** Ready anytime to scale `run_unified_atlas.py` to `G=512–1024, max_rank=6` across COCO `val2017` & FineWeb-Edu plus **SD-VAE latent-space generative manifold visualization** (`src/generative_manifold_viz.py`).
+
+## 19. Research Sprint 2: Weight-Level Opcodes, Coordinated Cliques, Geodesic EAP-IG & Residual Peeling
+
+Reorganized the repository into a clean research-sprint architecture (`src/`, `experiments/{mechanisms,audits,sweeps}/`, `viz/`, `docs/RESEARCH_ROADMAP.md`, `notebooks/`, `outputs/{atlases,audits,sweeps,mechanisms,viz,archive_phase1,cache}/`) and executed all **4 top-priority mechanism experiments** from the Roadmap:
+
+### A. Weight-Level "Opcodes" & Pre-LN Downstream Reading (`experiments/mechanisms/opcode_audit.py`, `outputs/mechanisms/opcode_audit/opcode_audit_summary.png`)
+Tested 7 blindly-discovered rings and curved arcs across all 4 models (`DINOv2`, `CLIP`, `ViT-Sup`, `GPT-2`), folding exact Pre-LN gains ($\gamma_{\text{LN}}$) into downstream Block $L+1$ MLP and Attention QK weights:
+- **Kills the "Passive Diaconis Byproduct" Objection:** Downstream MLP weights lock directly onto our blindly-discovered 3D subspaces at **`18.4×–101.0×` random baseline (`Z = 12.7` to `Z = 104.6` vs. 100 random orthonormal 3D subspaces!)**:
+  - `CLIP L7 OCR Arc → L8 MLP`: **`39.5%`** single-neuron weight energy (`101.0×` rand, **`Z = 104.6`**), `top10 = 9.64×` null (`Z = 144.8`), `write_align = 46.7%`!
+  - `DINOv2 L3 Color Wheel → L4 MLP`: **`20.2%`** (`51.6×` rand, `Z = 50.5`), `18/20` top neurons are sharp **Local Spotlights (Bandpass)** + `18` Geometric AND-Gates!
+  - `CLIP L3 Contrast Ring → L4 MLP`: **`19.9%`** (`51.0×` rand, `Z = 59.9`), `15/20` **Local Spotlights** + `17` AND-Gates!
+  - `GPT-2 L7 to→not→might → L8 MLP`: **`18.1%`** (`46.4×` rand, `Z = 42.4`), `5` **Local Spotlights** + `2` **Two-Tip U-Cuts** (`n585` fires on `"to"` and `"might"` while shutting off to `0.00` on `"not"`—impossible in 1 neuron on a 1D line!) + `10` C-Cuts + `14` AND-Gates, `write_align = 38.6%`!
+- **Pre-LN-Folded Attention QK Matrices ($M_g^{(h)} = D_g \tilde{W}_Q^{(h)\top} \tilde{W}_K^{(h)} D_g^\top$):** Strongly enriched across `4–11/12` heads (`4.1×–9.6×` null, `Z = 11.8–34.4`):
+  - `CLIP L3 Contrast Ring`: `10/12` heads enriched, max **`9.57×` null (`Z = 34.4`, `rotation_offset`)**!
+  - `DINOv2 L3 Color Wheel`: `8/12` heads enriched, max **`7.94×` null (`Z = 34.2`, `similarity_matching`)**!
+  - `CLIP L7 Causal Ring`: Circulant Gram **`R² = 0.688`**, max **`6.19×` null (`Z = 19.8`, `similarity_matching`)**!
+  - `ViT-Sup L7 Arc`: `11/12` heads enriched, max **`4.14×` null (`Z = 11.8`, `rotation_offset`)**; `GPT-2 L3 Arc`: max **`4.66×` null (`Z = 18.0`, `similarity_matching`)**.
+- **Multiplexing Nuance:** Across all 3,072 neurons in a layer, the median neuron spreads 80% of its weight energy across `107–130/256` BSF subspaces (vs. `130–132` random)—proving heavily multiplexed bulk neurons paired with a razor-sharp specialist AND-gate tail.
+
+### B. Coordinated Neuron Cliques (`experiments/mechanisms/neuron_cliques.py`, `outputs/mechanisms/neuron_cliques/neuron_cliques_summary.png`)
+Using exact counterfactual manifold-induced MLP attribution (`MLP(x) - MLP(x^{no-g})`) + PPMI co-occurrence graphs + modularity community detection on a 50/50 discovery/held-out split:
+- **`CLIP L7 Causal Ring → L8 MLP`:** A **single clique of `41/3,072` neurons (`1.33%` of MLP)** achieves **`0.772` within-layer cosine sufficiency (`11.2×` random!)** and **`0.758` necessity drop (`14.1×` random!)**; the top-3 cliques (`3.5%` of MLP) recover **`R² = 0.921` (`cos = 0.817`)** of the entire 3,072-neuron MLP's manifold response!
+- **`ViT-Sup L7 → L8` (`5.2%` MLP):** `Suff cos = 0.778 (R² = 0.691)` vs. `0.266` rand; **`DINOv2 L3 → L4` (`4.2%` MLP):** `Suff cos = 0.709 (R² = 0.515)` vs. `0.234` rand; **`GPT-2 L7 → L8` (`4.1%` MLP):** `Suff cos = 0.584 (R² = 0.365)` vs. `0.159` rand (Top-1 clique `4.0×` rand).
+
+### C. Geodesic EAP-IG vs. Euclidean Straight-Chord EAP-IG (`experiments/mechanisms/geodesic_eap_ig.py`, `outputs/mechanisms/geodesic_eap_ig/geodesic_eap_ig_summary.png`)
+Benchmarked 32 Layer-$L+1$ MLP neuron-group edges against exact ground-truth causal patching into Layer 11:
+- **Deep Multi-Layer Curved Circuits (`DINOv2 L3 Color Wheel → L11`, 8 layers):** Geodesic EAP-IG cuts relative attribution error by **`62.9%`** (`3.458 → 1.285`) and nearly doubles faithfulness correlation (`Pearson r: 0.352 → 0.638`, `4.2%` midpoint hinge flips).
+- **Short-Range Late Circuits (`L7 → L11`, 4 layers):** Honest caveat—Euclidean EAP-IG already matches endpoint patching closely over 4 late layers (`r = 0.909–0.994`), *yet* straight chords miss **`13` intermediate spotlight neurons** (`4.2%` midpoint hinge flips) on `GPT-2 L7 to→not→might` that fire strictly along the curved geodesic.
+
+### D. Iterative Residual Peeling with Mandatory Guardrails (`experiments/mechanisms/residual_peeling.py`, `outputs/mechanisms/residual_peeling/residual_peeling_summary.png`)
+Trained Pass-2 `G=64` BSF on Pass-1 residuals $r^{(1)} = x - \hat{x}_1$, merged into `G=320` and **jointly refined on raw $x$** (Guardrail #1), then ran **unpeeled L7→L11 iso-norm causal verification** (Guardrail #3):
+- **`DINOv2 L7`:** Proved why Guardrail #1 is mandatory—all `5` Pass-2 rings found on $r^{(1)}$ in isolation drifted during joint refinement (`retention < 0.65`, ghost subtraction artifacts killed!). Only `22/64` subspaces survived (`R²: 0.4957 → 0.5138`), yet `4/5` surviving blocks beat Iso-Norm Off on the unpeeled net and cut residual causal noise-floor L11 distance by **`16.8%`** (`0.1497 → 0.1246`).
+- **`GPT-2 L7`:** **`44/64` (`69%`)** of Pass-2 subspaces survived joint refinement (`R²: 0.5991 → 0.6297`, `+0.0306`), yielding **`2` genuinely new surviving nonlinear manifolds** (`Blk 298 [Curved Arc, ret=0.76]` and `Blk 291 [2D Sheet, ret=0.74]`). On the **unpeeled frozen GPT-2**, **`5/5` (100%)** of tested Pass-2 blocks beat exact Iso-Norm Off-Manifold (`Blk 298: +0.00973 vs +0.00595`, `Blk 291: +0.00353 vs +0.00124`), and causal residual floor ticked down `0.0474 → 0.0445`.
