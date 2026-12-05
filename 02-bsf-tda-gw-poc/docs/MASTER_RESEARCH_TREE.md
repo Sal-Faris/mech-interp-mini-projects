@@ -104,14 +104,18 @@ flowchart TD
 <details>
 <summary><b>Expand Branch 2: Two-Sided Squeeze, Complete Periodic Table of 8 Families & Low-Level Mechanics</b></summary>
 
-#### 2.1 `[P1 | DONE -> FORMALIZE]` Low-Level Mechanics & Allowed Opcode ISA
-- **Exact Manifold Birth (`DONE`):** `0.00`-error residual decomposition (`165` manifolds) proved **MLPs drive `92.4%`** of 1D curve bend (`p=1.6e-27`, `8.4x` Attn), **2D sheets draw `1.93x` (`~5x` CLIP)** more Attention OV bend (`p=0.022`), and **`80%` undergo `BYPASS_NOP`** at `L+1` (`experiments/mechanisms/manifold_birth_and_opcodes.py`).
-- **Observed Single-Block Opcodes (`DONE`):**
-  - *Tropical Geometry / ReLU-GELU Hyperplane Cuts:* `HORSESHOE_RANGE_CUT` (Local Spotlight), `HORSESHOE_EXTREMES_CUT` (Two-Tip U-Cut, e.g. `GPT-2 n585`, impossible in 1 neuron on a 1D line), `MONOTONE_RAMP` (C-Cut), `HYBRID_AND_GATE` (manifold × orthogonal 1D flag).
-  - *Lie / Bilinear / Convex Attention Opcodes:* `PHASE_ROTATE(S¹, Δθ)` (`SO(2)`), `QK_SIMILARITY_MATCH` / `QK_PHASE_LOOKUP`, `OV_VARIANCE_PRESERVING_MIX` (`7/7` manifolds keep 50/50 tip blends separable from mid-apex, `ov_opcodes.py`).
-  - *`[AI-SUGGESTED]` Spherical Normalization Opcode (`NORM_GAIN_GATE`):* Treat `LayerNorm / RMSNorm` as an explicit global divisive-normalization gate where high-norm orthogonal features (e.g., register outliers or attention sinks) modulate all other subspaces simultaneously.
+#### 2.1 `[P1 | DONE -> FORMALIZE]` General Operation Sufficiency -> Transformer ISA Specialization
+*Follows a 3-tier abstraction ladder: **(1) Architecture-agnostic primitives** required by any finite-width noisy vector computer -> **(2) Exact Transformer ISA specialization** (`MLP + Attn + Norm + Residual`) -> **(3) Recursive motif abstraction** (grouping co-occurring primitives into higher-level idioms via Branch `3.3`).*
+
+- **6 Sufficient Operation Families (Backed by RASP, Compiler Liveness Analysis & String Diagrams):**
+  1. **Memory Lifecycle (Residual Bus / Liveness `[birth_L, death_L]`):** `ALLOC / WRITE` (`0 -> v`), `BYPASS / HOLD` (`v -> v`, skip-layer wire; `~80%` at `L+1`), `UPDATE` (`v -> v + Δv`), and **`FREE / GARBAGE-COLLECT`** (`v -> 0` via `-v` cancellation neurons/heads — mathematically necessary once sequential scratchpad variables exceed width `d`!).
+  2. **Cross-Token Routing (Attention):** `COPY / FETCH` (1-hot pointer), `BROADCAST` (1->many global mode), `AGGREGATE / REDUCE` (pooling / `OV_VARIANCE_PRESERVING_MIX`, `7/7` verified), `BIND / ADDRESS` (QK content-addressable lookup `qᵀ M k`).
+  3. **In-Place Geometric Transforms:** `SYMMETRY / GROUP ACTION` (`SO(2)` / `SO(3)` / permutation), `BEND / KERNEL LIFT` (MLP 1D curve birth: `92.4%` MLP vs Attn, `p=1.6e-27`), `PROJECT / QUOTIENT` (many-to-one abstraction).
+  4. **Control Flow & Gating:** `CUT / RANGE TEST` (Tropical MLP cuts: `HORSESHOE_RANGE_CUT`, `EXTREMES_CUT` e.g. `GPT-2 n585`, `THRESHOLD`), `SWITCH / HYBRID_AND_GATE`, `WINNER-TAKE-ALL` (Softmax / lateral inhibition), `[AI-SUGGESTED]` `GLOBAL GAIN GATE` (`LayerNorm / RMSNorm` divisive normalization).
+  5. **Analog Reliability & Sync:** `DENOISE / SNAP-TO-ATTRACTOR`, `REDUNDANT / BACKUP PATH` (Hydra resilience), `ALIGN / SYNCHRONIZE`.
+  6. **Boundary I/O:** `LIFT / ENCODE` (`W_E` + early layers), `READOUT / DECODE` (`W_U` / final head).
 - **Coordinated Communities (`PARTIAL`):** Within-layer sufficient neuron cliques (`1.3%–5.2%` of MLP recovering up to `R² = 0.921`, `neuron_cliques.py`) & dual-shape polysemantic cuts (`other_side_and_multi_shape.py`).
-  - *Next (`[P2 | IDEA]`):* **Partial-action coordination** (one cut of neuron A coordinating with one cut of neuron B) + **skip-layer communities** (`L -> L+k` via `BYPASS_NOP`).
+  - *Next (`[P2 | IDEA]`):* **Residual Liveness & Active Garbage Collection (`FREE`) audit** across all layers (finding transient subspaces that spike and get actively cancelled, like DINOv2 L9->L12 registers); **partial-action coordination** + **skip-layer communities** (`L -> L+k`).
 
 #### 2.2 `[P2 | IDEA]` Two-Sided Squeeze & Gradient-Descent Optimality Proofs
 - **Why these shapes and not arbitrary manifolds?**
@@ -122,6 +126,7 @@ flowchart TD
   - *Dynamic L2/AdamW implicit bias:* Extend minimum-norm / margin proofs (known for `S¹` modular arithmetic — Gromov 2023, Morwani et al. 2024) to **horseshoes (`RANGE_CUT`)** and **factorization (`S¹ ⊕ S¹` over `T²`)**.
 - **Anomaly Detector Payoff:** Once this Periodic Table is fixed, **any real-model subspace outside the table lights up automatically as a high-priority scientific anomaly**.
 - **`[AI-SUGGESTED]` Developmental Geometry (Training Checkpoints):** Track manifolds across public training checkpoints (e.g., Pythia's 154 steps) to watch the exact phase transition where a line bends into a curve/ring — testing optimality empirically and reading circuits before late-training polysemantic cramming.
+- **Superposition Real-Estate Economics (`[P2 | IDEA]`):** Quantify what governs which features earn clean orthogonal VIP subspaces vs. getting packed into noisy superposition (testing scaling laws in `frequency × Hessian/loss sensitivity`).
 
 #### 2.3 `[P2 | IDEA]` First-Principles Periodic Table of 8 Irreducible Geometric Families
 *(Working backwards from math -> concrete frontier behaviors that 1D LRH misses!)*
@@ -179,6 +184,7 @@ flowchart TD
 - **`4.2` `[P3 | PARTIAL]` Multi-Step CEGIS ("Neptune") Dark-Matter Triangulation:**
   - *Already proven (1-step):* Zero-hint differential Logit-Lens hole radar recovered censored `June (#1), April (#2), May (#3)` out of 50,257 tokens and woke up sleeping L8 neurons (`'hotline'`, `'bool'`, `'grep'`, `closed_loop_bootstrap.py`); anti-ghost residual peeling killed `5/5` ghosts on DINOv2 while rescuing `2` real Pass-2 GPT-2 manifolds (`residual_peeling.py`).
   - *Full CEGIS Loop (`[IDEA]`):* Synthesizer proposes Geometric IR `P` -> Verifier inspects `W_res` + known I/O constraints to deduce what *must* exist upstream/downstream -> synthesizes counterexample `x*` where `M(x*) != P(x*)` -> feeds `x*` back into Branch 1 until `||W_res||` is drained! *(Safety payoff: triangulating rare or deliberately hidden tendencies from weight constraints.)*
+  - *Ground-Truth Sub-Test (`[P2 | IDEA]`):* **Data-Free Sleeper-Trigger Forensics on `ΔW`** — plant a known secret trigger via a small LoRA (`ΔW`), and test whether weight-only backward/forward triangulation recovers the unseen trigger directly from `ΔW` without ever running the trigger prompt!
 - **`4.3` `[P2 | IDEA]` Weight-Bootstrapped Redundancy & Synergy Detection (Solving the Hydra Effect):**
   - *Problem:* Standard single-component causal ablation gives false negatives when backup circuits compensate (redundancy) or require a partner (synergy).
   - *Solution:* Use partial weight reconstruction + **Partial Information Decomposition (PID: Unique / Redundant / Synergistic)** to enumerate the candidate compensating set *upfront*, then run **joint / combinatorial ablations** on that exact set!
@@ -206,6 +212,7 @@ flowchart TD
 - **`5.4` `[P3 | PARTIAL]` Downstream LRH Apps & Control Theory on Semantic Manifolds:**
   - *Already proven (`DONE`):* Geodesic steering cuts KL `2.2x`; Manifold-Union OOD hits `0.915` AUROC (`downstream_lrh_apps.py`); Medoid anchor erasure beats naive zeroing on `47/50` (`94%`) blocks — *including `19/20` linear controls* (`population_erasure_and_autointerp.py`, proving nonzero-mean anchoring wins universally!).
   - *Next (`[P3 | IDEA]`):* Apply formal **Control Barrier Functions (CBFs)** and feedback stabilization inside deterministic intrinsic coordinates to prevent drift on high-level safety manifolds.
+  - *Predicting Activation Steering Failure (`[P2 | IDEA]`):* Measure the exact critical step size `α*` where linear steering (`h + α v`) leaves the data manifold and flips unintended downstream ReLU/GELU neurons (`0 -> active`), and test whether local tangent-space steering extends safe steering range `2x–5x`.
   - *`[AI-SUGGESTED]` Live Trajectory Drift Monitor:* Test whether hallucinations, sycophancy, or jailbreaks show up as measurable off-manifold drift (or belief-simplex jumps) across depth at test time.
 
 </details>
