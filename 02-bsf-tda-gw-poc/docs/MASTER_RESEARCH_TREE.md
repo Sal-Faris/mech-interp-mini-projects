@@ -37,7 +37,7 @@ flowchart TD
 ## Zoom Level 1 — Priority Queue & Master Index
 
 **Priority Key:** `P0` Build/Fix Immediately (Foundation) · `P1` High-Leverage Next Core Milestones · `P2` Paper / Frontier Wedges · `P3` Long-Term Moonshots  
-**Status Key:** `[DONE]` Proven locally · `[PARTIAL]` Prototyped / needs scale or clean rewrite · `[NEXT]` Ready to build · `[IDEA]` First-principles hypothesis
+**Status Key:** `[DONE]` Proven locally · `[PARTIAL]` Prototyped / needs scale or clean rewrite · `[NEXT]` Ready to build · `[IDEA]` First-principles hypothesis · `[AI-SUGGESTED]` Unadopted AI idea (tucked in `<details>` only until you adopt or delete it)
 
 | Priority | Item | Branch | Status | Why Now |
 |---|---|---|---|---|
@@ -109,6 +109,7 @@ flowchart TD
 - **Observed Single-Block Opcodes (`DONE`):**
   - *Tropical Geometry / ReLU-GELU Hyperplane Cuts:* `HORSESHOE_RANGE_CUT` (Local Spotlight), `HORSESHOE_EXTREMES_CUT` (Two-Tip U-Cut, e.g. `GPT-2 n585`, impossible in 1 neuron on a 1D line), `MONOTONE_RAMP` (C-Cut), `HYBRID_AND_GATE` (manifold × orthogonal 1D flag).
   - *Lie / Bilinear / Convex Attention Opcodes:* `PHASE_ROTATE(S¹, Δθ)` (`SO(2)`), `QK_SIMILARITY_MATCH` / `QK_PHASE_LOOKUP`, `OV_VARIANCE_PRESERVING_MIX` (`7/7` manifolds keep 50/50 tip blends separable from mid-apex, `ov_opcodes.py`).
+  - *`[AI-SUGGESTED]` Spherical Normalization Opcode (`NORM_GAIN_GATE`):* Treat `LayerNorm / RMSNorm` as an explicit global divisive-normalization gate where high-norm orthogonal features (e.g., register outliers or attention sinks) modulate all other subspaces simultaneously.
 - **Coordinated Communities (`PARTIAL`):** Within-layer sufficient neuron cliques (`1.3%–5.2%` of MLP recovering up to `R² = 0.921`, `neuron_cliques.py`) & dual-shape polysemantic cuts (`other_side_and_multi_shape.py`).
   - *Next (`[P2 | IDEA]`):* **Partial-action coordination** (one cut of neuron A coordinating with one cut of neuron B) + **skip-layer communities** (`L -> L+k` via `BYPASS_NOP`).
 
@@ -120,6 +121,7 @@ flowchart TD
   - *Static neuron-count proof:* 2D horseshoe cuts range-spotlight neuron cost `3 -> 1` and extremes cut `2 -> 1`; `S¹` cuts cyclic cost by $O(N)$.
   - *Dynamic L2/AdamW implicit bias:* Extend minimum-norm / margin proofs (known for `S¹` modular arithmetic — Gromov 2023, Morwani et al. 2024) to **horseshoes (`RANGE_CUT`)** and **factorization (`S¹ ⊕ S¹` over `T²`)**.
 - **Anomaly Detector Payoff:** Once this Periodic Table is fixed, **any real-model subspace outside the table lights up automatically as a high-priority scientific anomaly**.
+- **`[AI-SUGGESTED]` Developmental Geometry (Training Checkpoints):** Track manifolds across public training checkpoints (e.g., Pythia's 154 steps) to watch the exact phase transition where a line bends into a curve/ring — testing optimality empirically and reading circuits before late-training polysemantic cramming.
 
 #### 2.3 `[P2 | IDEA]` First-Principles Periodic Table of 8 Irreducible Geometric Families
 *(Working backwards from math -> concrete frontier behaviors that 1D LRH misses!)*
@@ -173,6 +175,7 @@ flowchart TD
   2. **Dataset-Independent Dark-Matter Upper Bound (`||W_res||_op`):** Spectral/operator norm upper-bounds how much unexplained weights can *ever* perturb *any* input ($\|W_{\text{res}} x\| \le \|W_{\text{res}}\|_{\text{op}} \|x\|$) — even adversarial or unelicited inputs! Also supplies the formal error budget $\epsilon$ for Branch `5.2` grafting.
   3. **Compiled-Only Replacement Test (Zeroing `W_res`):** Literally **delete `W_res`** and run the model with *only* `W_decompiled` to separate dead null-space noise from live dark matter.
   4. **MDL Rate-Distortion Frontier (Anti-Cheating Guardrail):** Plot **Weight & Replacement Completeness** vs. **IR Description Length (bits / blocks)** so you can't cheat by declaring `W_decompiled = W`.
+  - *`[AI-SUGGESTED]` Tractable Stepping Stone — Differential Weight Accounting on `ΔW`:* Apply `ΔW = ΔW_decompiled + ΔW_res` to a fine-tuning / RLHF / LoRA delta (`W_ft - W_base`) first — same basis, much smaller delta, immediate safety model-diffing payoff! *(Cross-links to `5.2`.)*
 - **`4.2` `[P3 | PARTIAL]` Multi-Step CEGIS ("Neptune") Dark-Matter Triangulation:**
   - *Already proven (1-step):* Zero-hint differential Logit-Lens hole radar recovered censored `June (#1), April (#2), May (#3)` out of 50,257 tokens and woke up sleeping L8 neurons (`'hotline'`, `'bool'`, `'grep'`, `closed_loop_bootstrap.py`); anti-ghost residual peeling killed `5/5` ghosts on DINOv2 while rescuing `2` real Pass-2 GPT-2 manifolds (`residual_peeling.py`).
   - *Full CEGIS Loop (`[IDEA]`):* Synthesizer proposes Geometric IR `P` -> Verifier inspects `W_res` + known I/O constraints to deduce what *must* exist upstream/downstream -> synthesizes counterexample `x*` where `M(x*) != P(x*)` -> feeds `x*` back into Branch 1 until `||W_res||` is drained! *(Safety payoff: triangulating rare or deliberately hidden tendencies from weight constraints.)*
@@ -203,5 +206,6 @@ flowchart TD
 - **`5.4` `[P3 | PARTIAL]` Downstream LRH Apps & Control Theory on Semantic Manifolds:**
   - *Already proven (`DONE`):* Geodesic steering cuts KL `2.2x`; Manifold-Union OOD hits `0.915` AUROC (`downstream_lrh_apps.py`); Medoid anchor erasure beats naive zeroing on `47/50` (`94%`) blocks — *including `19/20` linear controls* (`population_erasure_and_autointerp.py`, proving nonzero-mean anchoring wins universally!).
   - *Next (`[P3 | IDEA]`):* Apply formal **Control Barrier Functions (CBFs)** and feedback stabilization inside deterministic intrinsic coordinates to prevent drift on high-level safety manifolds.
+  - *`[AI-SUGGESTED]` Live Trajectory Drift Monitor:* Test whether hallucinations, sycophancy, or jailbreaks show up as measurable off-manifold drift (or belief-simplex jumps) across depth at test time.
 
 </details>
