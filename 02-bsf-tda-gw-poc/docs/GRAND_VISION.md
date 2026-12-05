@@ -55,7 +55,7 @@ flowchart TD
     ST4 --> ST5
 ```
 
-*(See [CLEAN_REWRITE_ARCHITECTURE.md](CLEAN_REWRITE_ARCHITECTURE.md) for the low-level Stage-1 tensor dataflow and 19 pluggable extension probes.)*
+*(See [CLEAN_REWRITE_ARCHITECTURE.md](CLEAN_REWRITE_ARCHITECTURE.md) for the low-level Stage-1 tensor dataflow & extension probes, and [PERIODIC_TABLE_AND_HYPOTHESES.md](PERIODIC_TABLE_AND_HYPOTHESES.md) for the first-principles Periodic Table of 8 geometric families, optimality proofs, and testable frontier hypotheses.)*
 
 ---
 

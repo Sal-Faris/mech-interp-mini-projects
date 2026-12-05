@@ -23,6 +23,7 @@ See **[docs/GRAND_VISION.md](docs/GRAND_VISION.md)** for the consolidated 5-stag
 ├── requirements.txt          # Python dependencies
 ├── docs/
 │   ├── GRAND_VISION.md       # Consolidated 5-stage Geometric Neural Decompilation & weight-accounting vision
+│   ├── PERIODIC_TABLE_AND_HYPOTHESES.md # First-principles Periodic Table of 8 geometries & frontier hypotheses
 │   ├── CLEAN_REWRITE_ARCHITECTURE.md # Clean from-scratch Core Engine + 19 extension probes diagram
 │   ├── RESEARCH_GRAPH.md     # Living macro-block dependency graph, motivations & sub-questions
 │   ├── EXECUTIVE_SUMMARY.md  # Full research synthesis, key findings & forensic caveats
