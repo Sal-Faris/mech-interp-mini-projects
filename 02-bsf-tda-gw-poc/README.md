@@ -7,7 +7,7 @@ A mechanistic interpretability research sprint investigating **nonlinear geometr
 3. **Weight-Level Opcodes & Coordinated Neuron Cliques:** Proves downstream Pre-LN-folded MLP weights (`18×–101×` random, `Z = 13–105`) and Attention QK matrices (`4.1×–9.6×` null, `Z = 12–34`) actively read curved manifolds via **Local Spotlights**, **Two-Tip U-Cuts**, **C-Cut Ramps**, **Geometric AND-Gates**, **QK Similarity Matchers**, and **Rotation Lookups**, organized into causally sufficient neuron cliques (`1.3%–5.2%` of MLP neurons recovering up to `R² = 0.921`).
 4. **Manifold-Aware Circuits, Chart Compilation & Residual Peeling:** Typed bidirectional charts (`src/chart_compiler.py`), tangent-space Jacobian circuits, **Geodesic vs. Euclidean EAP-IG**, and **Iterative Residual Peeling** with anti-ghost joint refinement and unpeeled causal guardrails.
 
-See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-block dependency graph & jump motivations, **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the Sprints 1–9 capstone synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–26), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the full theoretical roadmap.
+See **[docs/GRAND_VISION.md](docs/GRAND_VISION.md)** for the consolidated 5-stage Geometric Neural Decompilation vision & weight-accounting framework, **[docs/CLEAN_REWRITE_ARCHITECTURE.md](docs/CLEAN_REWRITE_ARCHITECTURE.md)** for the clean from-scratch pipeline blueprint, **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-block dependency graph, **[docs/EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)** for the Sprints 1–9 capstone synthesis, **[notes.md](notes.md)** for the chronological lab notebook (Sections 1–26), and **[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md)** for the full theoretical roadmap.
 
 ---
 
@@ -22,6 +22,8 @@ See **[docs/RESEARCH_GRAPH.md](docs/RESEARCH_GRAPH.md)** for the living macro-bl
 ├── notes.md                  # Full chronological lab notebook (Sections 1–26)
 ├── requirements.txt          # Python dependencies
 ├── docs/
+│   ├── GRAND_VISION.md       # Consolidated 5-stage Geometric Neural Decompilation & weight-accounting vision
+│   ├── CLEAN_REWRITE_ARCHITECTURE.md # Clean from-scratch Core Engine + 19 extension probes diagram
 │   ├── RESEARCH_GRAPH.md     # Living macro-block dependency graph, motivations & sub-questions
 │   ├── EXECUTIVE_SUMMARY.md  # Full research synthesis, key findings & forensic caveats
 │   └── RESEARCH_ROADMAP.md   # Theoretical roadmap (Opcodes, Cliques, Geodesic Circuits, Peeling)
